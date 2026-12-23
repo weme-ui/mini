@@ -23,6 +23,11 @@ function assetUrl(path: string) {
   return `${siteBase}${path.replace(/^\//, '')}`
 }
 
+function withMiniThemeAttr(html: string) {
+  if (/\sdata-theme=/.test(html)) return html
+  return html.replace(/<html\b/, '<html data-theme="mini"')
+}
+
 const guideSidebar = getGuideSidebar(docsDir)
 const componentSidebar = getComponentSidebar()
 const firstGuide = firstGuideLink(docsDir)
@@ -90,6 +95,9 @@ export default defineConfig<ThemeConfig>({
   transformHead() {
     return umamiHead
   },
+  transformHtml(code) {
+    return withMiniThemeAttr(code)
+  },
   transformPageData(pageData) {
     const name = pageData.params?.name
     if (!name) return
@@ -128,6 +136,7 @@ export default defineConfig<ThemeConfig>({
     optimizeDeps: {
       include: [
         '@iconify/vue',
+        '@weme-ui/utilities',
         'clsx',
         'defu',
         'motion-v',
@@ -138,6 +147,15 @@ export default defineConfig<ThemeConfig>({
       exclude: ['vitepress'],
     },
     plugins: [
+      {
+        name: 'weme-docs-theme-attr',
+        transformIndexHtml: {
+          order: 'pre',
+          handler(html) {
+            return withMiniThemeAttr(html)
+          },
+        },
+      },
       UnoCSS(),
       docsShikiPlugin(repoRoot),
       {
