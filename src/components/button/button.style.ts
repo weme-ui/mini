@@ -17,7 +17,9 @@ export const useButtonStyle = createVariants({
       lg: { root: 'h-10 text-base', icon: 'size-4.5' },
     },
     scalable: {
-      true: { root: 'transition-all duration-200 ease-out aria-[pressed=true]:scale-97' },
+      true: {
+        root: 'transition-[colors,transform] duration-200 ease-out aria-[pressed=true]:scale-97',
+      },
     },
     loading: {
       true: { root: 'is-loading', icon: 'animate-spin' },

@@ -12,7 +12,7 @@ describe('button', () => {
     expect(ui.root()).toContain('gap-sm')
     expect(ui.root()).toContain('rounded')
     expect(ui.root()).toContain('bg-inverted')
-    expect(ui.root()).toContain('transition-all')
+    expect(ui.root()).toContain('transition-[colors,transform]')
     expect(ui.root()).toContain('aria-[pressed=true]:scale-97')
     expect(ui.icon()).toContain('size-4')
   })
