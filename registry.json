@@ -60,6 +60,89 @@
       ]
     },
     {
+      "name": "button",
+      "title": "Button",
+      "description": "Used to trigger an action or event.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button/button.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button/button.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button/button.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button/button.uno.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/button/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/square.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/loading.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/button/button.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
       "name": "icon",
       "title": "Icon",
       "description": "Used to display an icon.",
