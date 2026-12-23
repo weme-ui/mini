@@ -135,12 +135,6 @@ export default defineConfig(({ mode }) => {
       apply: 'serve',
     },
 
-    // https://github.com/vitest-dev/vitest
-    test: {
-      include: ['test/**/*.test.ts'],
-      environment: 'jsdom',
-    },
-
     plugins: [
       ...plugins,
 
