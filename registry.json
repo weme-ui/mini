@@ -267,6 +267,69 @@
         "docs.category": "general",
         "docs.categoryLabel": "General"
       }
+    },
+    {
+      "name": "icon-stack",
+      "title": "Icon Stack",
+      "description": "Displays an icon on a stacked isometric base.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-stack/icon-stack.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-stack/icon-stack.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-stack/icon-stack.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-stack/icon-stack-layer.vue"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/icon-stack/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-stack/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-stack/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-stack/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-stack/examples/content.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/icon-stack/icon-stack.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
     }
   ]
 }
