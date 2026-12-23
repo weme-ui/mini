@@ -42,7 +42,7 @@ export default <UserExtendUnoConfig<Theme>>{
         if (hasParseableColor(color)) {
           const classNames: string[] = [
             `bg-transparent hover:bg-${color}-4 focus-visible:(outline-${color}-7 z-raised)`,
-            `b-(~ ${color}-4) hover:b-${color}-5`,
+            `b-(~ ${color}-4) hover:b-${color}-6`,
           ]
 
           if (isThemeNeutralColor(color)) {

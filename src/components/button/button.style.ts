@@ -60,7 +60,7 @@ export const useButtonStyle = createVariants({
       variant: 'outline',
       color: 'default',
       class: {
-        root: 'b b-default text-highlighted hover:(bg-elevated b-elevated) focus-visible:(outline-accent-7 z-raised)',
+        root: 'b b-default text-highlighted hover:(bg-muted b-elevated) focus-visible:(outline-accent-7 z-raised)',
       },
     },
     {
