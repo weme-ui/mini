@@ -1,0 +1,31 @@
+import type { ClassValue } from 'clsx'
+import type { VariantProps } from 'tailwind-variants'
+import { clsx } from 'clsx'
+import { extendTailwindMerge, validators } from 'tailwind-merge'
+import { createTV } from 'tailwind-variants/lite'
+
+export { type VariantProps }
+
+const twMerge = extendTailwindMerge<any>({
+  extend: {
+    theme: {
+      text: [(value: string) => !Number.isNaN(Number(value))],
+    },
+    classGroups: {
+      btn: [{ btn: [validators.isAny] }],
+      box: [{ box: [validators.isAny] }],
+      anchor: [{ anchor: [validators.isAny] }],
+    },
+    conflictingClassGroups: {
+      'outline-color': ['outline-style'],
+    },
+  },
+})
+
+export const createVariants = createTV({
+  twMerge,
+})
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
