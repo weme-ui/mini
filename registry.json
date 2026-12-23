@@ -24,7 +24,7 @@
     {
       "name": "utils",
       "title": "Utils",
-      "description": "Shared Utilities for Weme UI Slim Components.",
+      "description": "Shared Utilities for Weme UI Mini Components.",
       "type": "util",
       "when": "on-init",
       "files": [
@@ -42,6 +42,20 @@
           "type": "util",
           "kind": "test",
           "path": "src/utils/styles.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-mini",
+      "title": "Mini Theme",
+      "description": "The default mini theme for Weme UI",
+      "type": "theme",
+      "when": "on-depended",
+      "files": [
+        {
+          "type": "theme",
+          "kind": "file",
+          "path": "src/themes/mini.theme.ts"
         }
       ]
     }
