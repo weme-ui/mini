@@ -46,6 +46,24 @@
       ]
     },
     {
+      "name": "style",
+      "title": "Style",
+      "description": "Shared UnoCSS box shortcuts for Mini components.",
+      "type": "component",
+      "when": "on-init",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/style/box.uno.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "utilities",
+        "docs.categoryLabel": "Utilities"
+      }
+    },
+    {
       "name": "theme-mini",
       "title": "Mini Theme",
       "description": "The default mini theme for Weme UI",
@@ -326,6 +344,64 @@
         }
       ],
       "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
+      "name": "icon-tile",
+      "title": "Icon Tile",
+      "description": "Displays an icon inside a square tile.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-tile/icon-tile.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-tile/icon-tile.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-tile/icon-tile.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/icon-tile/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-tile/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-tile/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-tile/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-tile/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/icon-tile/icon-tile.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon", "style"],
       "meta": {
         "docs.category": "general",
         "docs.categoryLabel": "General"
