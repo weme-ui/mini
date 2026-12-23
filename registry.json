@@ -143,6 +143,84 @@
       }
     },
     {
+      "name": "button-group",
+      "title": "Button Group",
+      "description": "Groups related buttons together.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button-group/button-group.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button-group/button-group.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/button-group/button-group.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/button-group/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/orientation.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/gap.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/separator.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/button-group/button-group.test.ts"
+        }
+      ],
+      "registryDependencies": ["button"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
       "name": "icon",
       "title": "Icon",
       "description": "Used to display an icon.",
