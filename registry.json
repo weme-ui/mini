@@ -1,0 +1,49 @@
+{
+  "$schema": "https://weme-ui.github.io/weme-ui/registry.schema.json",
+  "name": "weme-ui/mini",
+  "description": "The mini registry of Weme UI",
+  "version": "1.0.0",
+  "homepage": "https://github.com/weme-ui/mini",
+  "repository": "https://github.com/weme-ui/mini.git",
+  "issues": "https://github.com/weme-ui/mini/issues",
+  "contributors": ["Luo Yi <luoyi@mouji.com>"],
+  "access": "public",
+  "devDependencies": [
+    "@typescript/typescript6",
+    "@vueuse/core",
+    "@weme-ui/unocss-preset",
+    "@weme-ui/utilities",
+    "clsx",
+    "defu",
+    "reka-ui",
+    "tailwind-merge",
+    "tailwind-variants",
+    "unocss"
+  ],
+  "items": [
+    {
+      "name": "utils",
+      "title": "Utils",
+      "description": "Shared Utilities for Weme UI Slim Components.",
+      "type": "util",
+      "when": "on-init",
+      "files": [
+        {
+          "type": "util",
+          "kind": "file",
+          "path": "src/utils/props.ts"
+        },
+        {
+          "type": "util",
+          "kind": "file",
+          "path": "src/utils/styles.ts"
+        },
+        {
+          "type": "util",
+          "kind": "test",
+          "path": "src/utils/styles.test.ts"
+        }
+      ]
+    }
+  ]
+}
