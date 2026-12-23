@@ -2,8 +2,8 @@
 import type { Plugin } from 'vite'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { highlightCode, renderHighlightedMarkdown } from './highlight-code'
-import { buildComponentPage, getDocItems } from './registry'
+import { highlightCode, renderHighlightedMarkdown } from './highlight-code.ts'
+import { buildComponentPage, getDocItems } from './registry.ts'
 
 const VIRTUAL_ID = 'virtual:docs-highlighted'
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`

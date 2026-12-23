@@ -1,5 +1,5 @@
 import type { DefaultTheme, Header } from 'vitepress'
-import type { ApiRow } from './markdown'
+import type { ApiRow } from './markdown.ts'
 import { applyTokenShortKeys } from '@weme-ui/utilities'
 import registryJson from '../../../registry.json' with { type: 'json' }
 import {

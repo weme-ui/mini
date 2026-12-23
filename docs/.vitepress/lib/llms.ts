@@ -1,11 +1,11 @@
 import type { Connect, Plugin, ViteDevServer } from 'vite'
 import type { DefaultTheme } from 'vitepress'
-import type { ExampleRef, RegistryItem } from './registry'
+import type { ExampleRef, RegistryItem } from './registry.ts'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { getGuidePages, GUIDE_BASE } from './guide'
-import { extractLead, splitMarkdownH2, splitReadmeFrontmatter, stripLeadingH1 } from './markdown'
-import { getComponentSidebar, getDocItems, resolveExamples } from './registry'
+import { getGuidePages, GUIDE_BASE } from './guide.ts'
+import { extractLead, splitMarkdownH2, splitReadmeFrontmatter, stripLeadingH1 } from './markdown.ts'
+import { getComponentSidebar, getDocItems, resolveExamples } from './registry.ts'
 
 export interface LlmsPage {
   path: string

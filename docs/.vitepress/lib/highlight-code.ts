@@ -1,6 +1,6 @@
 import type { BundledLanguage, Highlighter, SpecialLanguage } from 'shiki'
 import { createHighlighter } from 'shiki'
-import { parseMarkdownFences, renderMarkdownBlocks } from './markdown'
+import { parseMarkdownFences, renderMarkdownBlocks } from './markdown.ts'
 
 const LIGHT_THEME = 'github-light' as const
 const DARK_THEME = 'github-dark' as const
