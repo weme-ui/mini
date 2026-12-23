@@ -58,6 +58,54 @@
           "path": "src/themes/mini.theme.ts"
         }
       ]
+    },
+    {
+      "name": "icon",
+      "title": "Icon",
+      "description": "Used to display an icon.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon/icon.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/icon/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon/examples/color.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/icon/icon.test.ts"
+        }
+      ],
+      "dependencies": ["@iconify/vue"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
     }
   ]
 }
