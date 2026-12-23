@@ -12,7 +12,7 @@ const delegated = reactiveOmit(props, 'name', 'class')
   <Icon
     v-bind="delegated"
     :data-slot="$attrs['data-slot'] || 'icon'"
-    :icon="name ?? icon"
+    :icon="name"
     :class="cn('outline-none shrink-0 pointer-events-none', props.class)"
   />
 </template>
