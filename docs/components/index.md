@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Components
-description: Browse Slim components.
+description: Browse Mini components.
 sidebar: false
 aside: false
 ---
