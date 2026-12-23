@@ -239,6 +239,63 @@
       }
     },
     {
+      "name": "chip",
+      "title": "Chip",
+      "description": "A status dot with an optional label.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chip/chip.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chip/chip.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chip/chip.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/chip/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chip/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chip/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chip/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chip/examples/animate.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/chip/chip.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
       "name": "icon",
       "title": "Icon",
       "description": "Used to display an icon.",
@@ -402,6 +459,58 @@
         }
       ],
       "registryDependencies": ["icon", "style"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
+      "name": "float",
+      "title": "Float",
+      "description": "Pins content to the edge or corner of a parent.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/float/float.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/float/float.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/float/float.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/float/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/float/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/float/examples/placements.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/float/examples/offset.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/float/float.test.ts"
+        }
+      ],
       "meta": {
         "docs.category": "general",
         "docs.categoryLabel": "General"
