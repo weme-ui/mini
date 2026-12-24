@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { installationHtml, usageHtml } from 'virtual:docs-highlighted'
+import { withBase } from 'vitepress'
 import CopyOrDownloadAsMarkdownButtons from 'vitepress-plugin-llms/vitepress-components/CopyOrDownloadAsMarkdownButtons.vue'
 import { computed } from 'vue'
 import { renderInlineMarkdown, renderMarkdown } from '../../lib/markdown'
@@ -66,7 +67,10 @@ function html(source: string) {
         class="component-lead"
         v-html="renderInlineMarkdown(page.lead || page.description)"
       />
-      <div v-if="page.dependencies.length" class="doc-dependencies">
+      <div
+        v-if="page.dependencies.length || page.registryDependencies.length"
+        class="doc-dependencies"
+      >
         <a
           v-for="dependency in page.dependencies"
           :key="dependency"
@@ -75,6 +79,13 @@ function html(source: string) {
           target="_blank"
           rel="noreferrer"
           >{{ dependency }}</a
+        >
+        <a
+          v-for="dependency in page.registryDependencies"
+          :key="dependency.name"
+          class="doc-dependency"
+          :href="withBase(dependency.href)"
+          >{{ dependency.name }}</a
         >
       </div>
     </header>

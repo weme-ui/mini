@@ -61,12 +61,18 @@ export interface TypeSection {
   rows: ApiRow[]
 }
 
+export interface RegistryDependencyLink {
+  name: string
+  href: string
+}
+
 export interface ComponentPageModel {
   name: string
   title: string
   description: string
   lead: string
   dependencies: string[]
+  registryDependencies: RegistryDependencyLink[]
   installationMarkdown: string
   usageMarkdown: string
   usageExample?: ExampleRef
@@ -186,6 +192,19 @@ export function composableHref(name: string): string {
 
 export function itemHref(item: RegistryItem): string {
   return item.type === 'composable' ? composableHref(item.name) : componentHref(item.name)
+}
+
+export function resolvePageRegistryDependencies(
+  item: RegistryItem,
+  config: RegistryConfig = registry,
+): RegistryDependencyLink[] {
+  const links: RegistryDependencyLink[] = []
+  for (const name of item.registryDependencies ?? []) {
+    const dep = findRegistryItem(name, config)
+    if (!dep) continue
+    links.push({ name: dep.name, href: itemHref(dep) })
+  }
+  return links
 }
 
 export function firstComponentLink(config: RegistryConfig = registry): string {
@@ -349,6 +368,7 @@ export function buildComponentPage(
 ): ComponentPageModel {
   const { dependencies: frontmatterDependencies, body } = splitReadmeFrontmatter(readme)
   const dependencies = resolvePageDependencies(item, config, frontmatterDependencies)
+  const registryDependencies = resolvePageRegistryDependencies(item, config)
   const stripped = stripLeadingH1(body)
   const lead = extractLead(stripped)
   const sections = sectionMap(body)
@@ -449,6 +469,7 @@ export function buildComponentPage(
     description: item.description || '',
     lead,
     dependencies,
+    registryDependencies,
     installationMarkdown,
     usageMarkdown,
     usageExample,
