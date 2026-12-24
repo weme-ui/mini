@@ -1,0 +1,35 @@
+# Link Overlay
+
+覆盖层链接。默认是 `a`。用 `before` 铺满最近的带 `relative` 的父级，整块都能点。
+
+## Installation
+
+```bash
+pnpm dlx @weme-ui/weme-ui add weme-ui/mini/link-overlay
+```
+
+## Usage
+
+## Props
+
+| 属性      | 说明                                      | 类型                 | 默认值  |
+| --------- | ----------------------------------------- | -------------------- | ------- |
+| `as`      | 渲染为的元素或组件（Reka UI `Primitive`） | `AsTag \| Component` | `'a'`   |
+| `asChild` | 合并到子元素上渲染（Reka UI composition） | `boolean`            | `false` |
+| `class`   | 根节点额外 class                          | `any`                | —       |
+
+## Slots
+
+| 插槽      | 说明     |
+| --------- | -------- |
+| `default` | 链接内容 |
+
+## Accessibility
+
+默认是原生 `a`（Reka UI `Primitive`），`data-slot="link-overlay"`。根节点是 `static`，`before` 绝对定位铺满父级。父级需要 `relative`。
+
+### Keyboard Interactions
+
+| Key     | Description                    |
+| ------- | ------------------------------ |
+| `Enter` | 激活链接（`as` 为原生 `a` 时） |

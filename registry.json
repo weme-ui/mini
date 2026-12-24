@@ -696,6 +696,116 @@
       }
     },
     {
+      "name": "link",
+      "title": "Link",
+      "description": "Navigates with Vue Router and styles an anchor.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link/link.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link/link.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link/link.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link/link.uno.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/link/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link/examples/external.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/link/link.test.ts"
+        }
+      ],
+      "dependencies": ["vue-router"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
+      "name": "link-overlay",
+      "title": "Link Overlay",
+      "description": "Makes a whole relative parent clickable through an overlay link.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link-overlay/link-overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link-overlay/link-overlay.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/link-overlay/link-overlay.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/link-overlay/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link-overlay/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link-overlay/examples/as-child.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/link-overlay/link-overlay.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
       "name": "use-kbd",
       "title": "useKbd",
       "description": "Maps key names to display symbols.",
