@@ -465,6 +465,118 @@
       }
     },
     {
+      "name": "icon-toggle",
+      "title": "Icon Toggle",
+      "description": "Switches between two icons with a motion preset.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-toggle/icon-toggle.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-toggle/icon-toggle.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/icon-toggle/icon-toggle.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/icon-toggle/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-toggle/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-toggle/examples/motions.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-toggle/examples/active.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/icon-toggle/icon-toggle.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
+      "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "Displays a keyboard key or shortcut.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/kbd/kbd.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/kbd/kbd.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/kbd/kbd.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/kbd/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/kbd/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/kbd/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/kbd/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/kbd/examples/keys.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/kbd/kbd.test.ts"
+        }
+      ],
+      "registryDependencies": ["use-kbd"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
       "name": "float",
       "title": "Float",
       "description": "Pins content to the edge or corner of a parent.",
@@ -514,6 +626,33 @@
       "meta": {
         "docs.category": "data",
         "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "use-kbd",
+      "title": "useKbd",
+      "description": "Maps key names to display symbols.",
+      "type": "composable",
+      "files": [
+        {
+          "type": "composable",
+          "kind": "file",
+          "path": "src/composables/use-kbd.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-kbd.md"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-kbd.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "composables",
+        "docs.categoryLabel": "Composables"
       }
     }
   ]
