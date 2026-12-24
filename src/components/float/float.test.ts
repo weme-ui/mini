@@ -8,7 +8,8 @@ describe('float', () => {
   it('applies the default top-right placement', () => {
     const classes = useFloatStyle({})
     expect(classes).toContain('absolute')
-    expect(classes).toContain('flex-center')
+    expect(classes).toContain('flex-(~ center)')
+    expect(classes).toContain('size-fit')
     expect(classes).toContain('inset-bs-$offset-y')
     expect(classes).toContain('inset-e-$offset-x')
     expect(classes).toContain('-translate-y-[50%]')
@@ -38,6 +39,8 @@ describe('float', () => {
 
       expect(wrapper.attributes('data-slot')).toBe('float')
       expect(wrapper.element.tagName).toBe('DIV')
+      expect(wrapper.attributes('class')).toContain('flex-(~ center)')
+      expect(wrapper.classes()).toContain('size-fit')
       expect(wrapper.attributes('style')).toContain('--offset: 0')
       expect(wrapper.attributes('style')).toContain('--offset-x: 0')
       expect(wrapper.attributes('style')).toContain('--offset-y: 0')
