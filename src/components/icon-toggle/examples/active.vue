@@ -1,0 +1,16 @@
+<script lang="ts" setup>
+import IconToggle from '../icon-toggle.vue'
+</script>
+
+<template>
+  <div class="flex items-center gap-3">
+    <IconToggle default-icon="ri:star-line" active-icon="ri:star-fill" aria-label="Star" />
+    <IconToggle
+      default-icon="ri:star-line"
+      active-icon="ri:star-fill"
+      active
+      aria-label="Star"
+      class="data-[active]:text-info"
+    />
+  </div>
+</template>
