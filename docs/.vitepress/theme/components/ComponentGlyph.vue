@@ -292,6 +292,11 @@ defineProps<{
       <span class="g-spark is-sm" />
     </div>
 
+    <div v-else-if="name === 'icon-toggle'" class="g-toggle">
+      <span class="g-spark is-off" />
+      <span class="g-spark is-on" />
+    </div>
+
     <div v-else-if="name === 'badge'" class="g-badge">
       <span class="g-badge-dot" />
       <i class="g-bar" />
