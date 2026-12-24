@@ -3,7 +3,18 @@ import { presetWemeUI } from '@weme-ui/unocss-preset'
 import { defineConfig } from 'unocss'
 
 export default defineConfig<Theme>({
-  presets: [presetWemeUI()],
+  presets: [
+    presetWemeUI({
+      cssVars: {
+        scrollbar: {
+          size: '6px',
+          color: 'neutral.3',
+          'thumb-color': 'neutral.8',
+          'thumb-hover-color': 'neutral.9',
+        },
+      },
+    }),
+  ],
 
   content: {
     pipeline: {

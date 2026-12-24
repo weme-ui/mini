@@ -644,6 +644,66 @@
       }
     },
     {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "description": "Scrolls overflow content with custom scrollbars.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/scroll-area/scroll-area.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/scroll-area/scroll-area.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/scroll-area/scroll-area.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/scroll-area/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/scroll-area/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/scroll-area/examples/orientation.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/scroll-area/examples/always.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/scroll-area/scroll-area.test.ts"
+        }
+      ],
+      "cssVars": {
+        "scrollbar": {
+          "size": "6px",
+          "color": "neutral.3",
+          "thumb-color": "neutral.8",
+          "thumb-hover-color": "neutral.9"
+        }
+      },
+      "meta": {
+        "docs.category": "layout",
+        "docs.categoryLabel": "Layout"
+      }
+    },
+    {
       "name": "float",
       "title": "Float",
       "description": "Pins content to the edge or corner of a parent.",
