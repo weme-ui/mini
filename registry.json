@@ -806,6 +806,60 @@
       }
     },
     {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Shows the current path as a list of links.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/breadcrumb/breadcrumb.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/breadcrumb/breadcrumb.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/breadcrumb/breadcrumb.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/breadcrumb/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/separator-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/breadcrumb/breadcrumb.test.ts"
+        }
+      ],
+      "dependencies": ["vue-router"],
+      "registryDependencies": ["icon", "link"],
+      "meta": {
+        "docs.category": "navigation",
+        "docs.categoryLabel": "Navigation"
+      }
+    },
+    {
       "name": "use-kbd",
       "title": "useKbd",
       "description": "Maps key names to display symbols.",
