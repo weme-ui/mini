@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { installationHtml, usageHtml } from 'virtual:docs-highlighted'
+import { installationHtml, sourceHtml, usageHtml } from 'virtual:docs-highlighted'
 import { withBase } from 'vitepress'
 import CopyOrDownloadAsMarkdownButtons from 'vitepress-plugin-llms/vitepress-components/CopyOrDownloadAsMarkdownButtons.vue'
 import { computed } from 'vue'
@@ -90,99 +90,109 @@ function html(source: string) {
       </div>
     </header>
 
-    <h2 :id="headingId('Installation')">Installation</h2>
-    <div
-      class="doc-install"
-      v-html="installationHtml[page.name] || html(page.installationMarkdown)"
-    />
-
-    <template v-if="page.usageExample">
-      <h2 :id="headingId('Usage')">Usage</h2>
-      <ExamplePreview :path="page.usageExample.path" />
-    </template>
-    <template v-else-if="page.usageMarkdown">
-      <h2 :id="headingId('Usage')">Usage</h2>
-      <div class="doc-install" v-html="usageHtml[page.name] || html(page.usageMarkdown)" />
-    </template>
-
-    <template v-if="page.featureExamples.length">
-      <h2 :id="headingId('Examples')">Examples</h2>
-      <template v-for="example in page.featureExamples" :key="example.path">
-        <h3 :id="headingId(example.title)">
-          {{ example.title }}
-        </h3>
-        <ExamplePreview :path="example.path" />
-      </template>
-    </template>
-
-    <template v-if="page.propsRows.length">
-      <h2 :id="headingId('Props')">Props</h2>
-      <ApiTable kind="props" :items="page.propsRows" />
-    </template>
-
-    <template v-if="page.eventsRows.length">
-      <h2 :id="headingId('Events')">Events</h2>
-      <ApiTable kind="events" :items="page.eventsRows" />
-    </template>
-
-    <template v-if="page.slotsRows.length">
-      <h2 :id="headingId('Slots')">Slots</h2>
-      <ApiTable kind="slots" :items="page.slotsRows" />
-    </template>
-
-    <template v-if="page.parametersRows.length">
-      <h2 :id="headingId('Parameters')">Parameters</h2>
-      <ApiTable kind="parameters" :items="page.parametersRows" />
-    </template>
-
-    <template v-if="page.returnsMarkdown || page.returnsRows.length">
-      <h2 :id="headingId('Returns')">Returns</h2>
-      <div v-if="page.returnsMarkdown" v-html="html(page.returnsMarkdown)" />
-      <ApiTable v-if="page.returnsRows.length" kind="fields" :items="page.returnsRows" />
-    </template>
-
-    <template v-for="section in page.exportSections" :key="section.title">
-      <h2 :id="headingId(section.title)">
-        {{ section.title }}
-      </h2>
-      <div v-if="section.markdown" v-html="html(section.markdown)" />
-      <ApiTable v-if="section.rows.length" :kind="section.tableKind" :items="section.rows" />
-    </template>
-
-    <template v-if="page.typeSections.length">
-      <h2 :id="headingId('Types')">Types</h2>
-      <template v-for="section in page.typeSections" :key="section.title">
-        <h3 :id="headingId(section.title)">
-          {{ section.title }}
-        </h3>
-        <div v-if="section.markdown" v-html="html(section.markdown)" />
-        <ApiTable v-if="section.rows.length" kind="fields" :items="section.rows" />
-      </template>
-    </template>
-
-    <template v-if="page.cssVarRows.length">
-      <h2 :id="headingId('CSS Variables')">CSS Variables</h2>
-      <div v-if="page.cssVarIntro" v-html="html(page.cssVarIntro)" />
-      <ApiTable kind="css-vars" :items="page.cssVarRows" />
-      <div v-if="page.cssVarNote" v-html="html(page.cssVarNote)" />
-    </template>
-
-    <template v-if="page.accessibilityMarkdown || page.keyboardRows.length">
-      <h2 :id="headingId('Accessibility')">Accessibility</h2>
-      <div v-if="page.accessibilityMarkdown" v-html="html(page.accessibilityMarkdown)" />
-      <template v-if="page.keyboardRows.length">
-        <h3 :id="headingId('Keyboard Interactions')">Keyboard Interactions</h3>
-        <ApiTable kind="keyboard" :items="page.keyboardRows" />
-      </template>
-    </template>
-
-    <template v-if="page.sourceFiles.length">
-      <h2 :id="headingId('Files')">Files</h2>
-      <ul class="doc-files">
-        <li v-for="file in page.sourceFiles" :key="file.path">
+    <template v-if="page.sourceOnly">
+      <div v-for="file in page.sourceFiles" :key="file.path" class="doc-source">
+        <p class="doc-source-path">
           <code>{{ file.path }}</code>
-        </li>
-      </ul>
+        </p>
+        <div class="doc-install" v-html="sourceHtml[file.path] || ''" />
+      </div>
+    </template>
+    <template v-else>
+      <h2 :id="headingId('Installation')">Installation</h2>
+      <div
+        class="doc-install"
+        v-html="installationHtml[page.name] || html(page.installationMarkdown)"
+      />
+
+      <template v-if="page.usageExample">
+        <h2 :id="headingId('Usage')">Usage</h2>
+        <ExamplePreview :path="page.usageExample.path" />
+      </template>
+      <template v-else-if="page.usageMarkdown">
+        <h2 :id="headingId('Usage')">Usage</h2>
+        <div class="doc-install" v-html="usageHtml[page.name] || html(page.usageMarkdown)" />
+      </template>
+
+      <template v-if="page.featureExamples.length">
+        <h2 :id="headingId('Examples')">Examples</h2>
+        <template v-for="example in page.featureExamples" :key="example.path">
+          <h3 :id="headingId(example.title)">
+            {{ example.title }}
+          </h3>
+          <ExamplePreview :path="example.path" />
+        </template>
+      </template>
+
+      <template v-if="page.propsRows.length">
+        <h2 :id="headingId('Props')">Props</h2>
+        <ApiTable kind="props" :items="page.propsRows" />
+      </template>
+
+      <template v-if="page.eventsRows.length">
+        <h2 :id="headingId('Events')">Events</h2>
+        <ApiTable kind="events" :items="page.eventsRows" />
+      </template>
+
+      <template v-if="page.slotsRows.length">
+        <h2 :id="headingId('Slots')">Slots</h2>
+        <ApiTable kind="slots" :items="page.slotsRows" />
+      </template>
+
+      <template v-if="page.parametersRows.length">
+        <h2 :id="headingId('Parameters')">Parameters</h2>
+        <ApiTable kind="parameters" :items="page.parametersRows" />
+      </template>
+
+      <template v-if="page.returnsMarkdown || page.returnsRows.length">
+        <h2 :id="headingId('Returns')">Returns</h2>
+        <div v-if="page.returnsMarkdown" v-html="html(page.returnsMarkdown)" />
+        <ApiTable v-if="page.returnsRows.length" kind="fields" :items="page.returnsRows" />
+      </template>
+
+      <template v-for="section in page.exportSections" :key="section.title">
+        <h2 :id="headingId(section.title)">
+          {{ section.title }}
+        </h2>
+        <div v-if="section.markdown" v-html="html(section.markdown)" />
+        <ApiTable v-if="section.rows.length" :kind="section.tableKind" :items="section.rows" />
+      </template>
+
+      <template v-if="page.typeSections.length">
+        <h2 :id="headingId('Types')">Types</h2>
+        <template v-for="section in page.typeSections" :key="section.title">
+          <h3 :id="headingId(section.title)">
+            {{ section.title }}
+          </h3>
+          <div v-if="section.markdown" v-html="html(section.markdown)" />
+          <ApiTable v-if="section.rows.length" kind="fields" :items="section.rows" />
+        </template>
+      </template>
+
+      <template v-if="page.cssVarRows.length">
+        <h2 :id="headingId('CSS Variables')">CSS Variables</h2>
+        <div v-if="page.cssVarIntro" v-html="html(page.cssVarIntro)" />
+        <ApiTable kind="css-vars" :items="page.cssVarRows" />
+        <div v-if="page.cssVarNote" v-html="html(page.cssVarNote)" />
+      </template>
+
+      <template v-if="page.accessibilityMarkdown || page.keyboardRows.length">
+        <h2 :id="headingId('Accessibility')">Accessibility</h2>
+        <div v-if="page.accessibilityMarkdown" v-html="html(page.accessibilityMarkdown)" />
+        <template v-if="page.keyboardRows.length">
+          <h3 :id="headingId('Keyboard Interactions')">Keyboard Interactions</h3>
+          <ApiTable kind="keyboard" :items="page.keyboardRows" />
+        </template>
+      </template>
+
+      <template v-if="page.sourceFiles.length">
+        <h2 :id="headingId('Files')">Files</h2>
+        <ul class="doc-files">
+          <li v-for="file in page.sourceFiles" :key="file.path">
+            <code>{{ file.path }}</code>
+          </li>
+        </ul>
+      </template>
     </template>
   </div>
 
@@ -261,6 +271,20 @@ function html(source: string) {
 .doc-dependency:focus-visible {
   outline: 2px solid var(--accent-9);
   outline-offset: 2px;
+}
+
+.doc-source {
+  margin: 0.9rem 0 0;
+}
+
+.doc-source-path {
+  margin: 0 0 0.5rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+}
+
+.doc-source :deep(div[class*='language-'] > pre) {
+  max-height: min(28rem, 70vh);
 }
 
 .doc-files {

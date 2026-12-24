@@ -5,7 +5,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { getGuidePages, GUIDE_BASE } from './guide.ts'
 import { extractLead, splitMarkdownH2, splitReadmeFrontmatter, stripLeadingH1 } from './markdown.ts'
-import { getComponentSidebar, getDocItems, resolveExamples } from './registry.ts'
+import {
+  getComponentSidebar,
+  getDocItems,
+  itemHasDoc,
+  itemSourceFiles,
+  resolveExamples,
+  sourceFileLang,
+} from './registry.ts'
 
 export interface LlmsPage {
   path: string
@@ -77,6 +84,16 @@ function fillReadmeExamples(body: string, examples: ExampleRef[], repoRoot: stri
 }
 
 export function buildLlmsMarkdown(item: RegistryItem, repoRoot: string) {
+  if (!itemHasDoc(item)) {
+    return itemSourceFiles(item)
+      .map((file) => {
+        const lang = sourceFileLang(file.path) || 'txt'
+        return [`\`${file.path}\``, '', fence(lang, readRepoFile(repoRoot, file.path))].join('\n')
+      })
+      .join('\n\n')
+      .trim()
+  }
+
   const docFile = item.files.find((file) => file.kind === 'doc')
   const { body } = splitReadmeFrontmatter(readRepoFile(repoRoot, docFile?.path))
   return fillReadmeExamples(body, resolveExamples(item), repoRoot).trim()

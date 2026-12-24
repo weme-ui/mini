@@ -3,7 +3,13 @@ import type { Plugin } from 'vite'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { highlightCode, renderHighlightedMarkdown } from './highlight-code.ts'
-import { buildComponentPage, getDocItems } from './registry.ts'
+import {
+  buildComponentPage,
+  getDocItems,
+  itemHasDoc,
+  itemSourceFiles,
+  sourceFileLang,
+} from './registry.ts'
 
 const VIRTUAL_ID = 'virtual:docs-highlighted'
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`
@@ -46,6 +52,7 @@ export function docsShikiPlugin(repoRoot: string): Plugin {
       if (id === RESOLVED_VIRTUAL_ID) {
         const installationHtml: Record<string, string> = {}
         const usageHtml: Record<string, string> = {}
+        const sourceHtml: Record<string, string> = {}
         for (const item of getDocItems()) {
           const docFile = item.files.find((file) => file.kind === 'doc')
           if (docFile?.path) this.addWatchFile(resolve(repoRoot, docFile.path))
@@ -53,11 +60,22 @@ export function docsShikiPlugin(repoRoot: string): Plugin {
           installationHtml[item.name] = await renderHighlightedMarkdown(page.installationMarkdown)
           if (page.usageMarkdown)
             usageHtml[item.name] = await renderHighlightedMarkdown(page.usageMarkdown)
+          if (!itemHasDoc(item)) {
+            for (const file of itemSourceFiles(item)) {
+              const abs = resolve(repoRoot, file.path)
+              this.addWatchFile(abs)
+              sourceHtml[file.path] = await highlightCode(
+                readRepoFile(repoRoot, file.path),
+                sourceFileLang(file.path),
+              )
+            }
+          }
         }
         this.addWatchFile(resolve(repoRoot, 'registry.json'))
         return [
           `export const installationHtml = ${JSON.stringify(installationHtml)}`,
           `export const usageHtml = ${JSON.stringify(usageHtml)}`,
+          `export const sourceHtml = ${JSON.stringify(sourceHtml)}`,
         ].join('\n')
       }
 

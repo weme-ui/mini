@@ -16,7 +16,12 @@ function readReadme(path?: string) {
 }
 
 export default {
-  watch: ['../../registry.json', '../../src/components/**/README.md', '../../src/composables/*.md'],
+  watch: [
+    '../../registry.json',
+    '../../src/components/**/README.md',
+    '../../src/components/style/**',
+    '../../src/composables/*.md',
+  ],
   paths() {
     return getComponentItems().map((item) => ({
       params: {

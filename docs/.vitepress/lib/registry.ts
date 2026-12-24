@@ -73,6 +73,7 @@ export interface ComponentPageModel {
   lead: string
   dependencies: string[]
   registryDependencies: RegistryDependencyLink[]
+  sourceOnly: boolean
   installationMarkdown: string
   usageMarkdown: string
   usageExample?: ExampleRef
@@ -128,6 +129,20 @@ export function getComposableItems(config: RegistryConfig = registry): RegistryI
 
 export function getDocItems(config: RegistryConfig = registry): RegistryItem[] {
   return config.items.filter((item) => item.type === 'component' || item.type === 'composable')
+}
+
+export function itemHasDoc(item: RegistryItem): boolean {
+  return item.files.some((file) => file.kind === 'doc')
+}
+
+export function itemSourceFiles(item: RegistryItem): RegistryFile[] {
+  return item.files.filter((file) => !file.kind || file.kind === 'file')
+}
+
+export function sourceFileLang(path: string): string {
+  const base = path.split('/').pop() || path
+  const dot = base.lastIndexOf('.')
+  return dot >= 0 ? base.slice(dot + 1) : ''
 }
 
 export function getRegistryItem(
@@ -375,10 +390,11 @@ export function buildComponentPage(
   const examples = resolveExamples(item)
   const usageExample = examples.find((example) => example.name === 'usage')
   const featureExamples = examples.filter((example) => example.name !== 'usage')
-  const sourceFiles = item.files.filter((file) => !file.kind || file.kind === 'file')
+  const sourceFiles = itemSourceFiles(item)
+  const sourceOnly = !itemHasDoc(item)
 
   let installationMarkdown = sections.get('installation')?.trim() || ''
-  if (!installationMarkdown) {
+  if (!sourceOnly && !installationMarkdown) {
     installationMarkdown = [
       '```bash',
       `pnpm dlx @weme-ui/weme-ui add mini/${item.name}`,
@@ -438,7 +454,7 @@ export function buildComponentPage(
   const outline: Header[] = []
   const used = new Map<string, number>()
 
-  pushHeader(outline, used, 'Installation', 2)
+  if (!sourceOnly) pushHeader(outline, used, 'Installation', 2)
   if (usageExample || usageMarkdown) pushHeader(outline, used, 'Usage', 2)
   if (featureExamples.length) {
     const examplesHeader = pushHeader(outline, used, 'Examples', 2)
@@ -461,7 +477,7 @@ export function buildComponentPage(
     if (keyboardRows.length)
       pushHeader(outline, used, 'Keyboard Interactions', 3, accessibilityHeader)
   }
-  if (sourceFiles.length) pushHeader(outline, used, 'Files', 2)
+  if (!sourceOnly && sourceFiles.length) pushHeader(outline, used, 'Files', 2)
 
   return {
     name: item.name,
@@ -470,6 +486,7 @@ export function buildComponentPage(
     lead,
     dependencies,
     registryDependencies,
+    sourceOnly,
     installationMarkdown,
     usageMarkdown,
     usageExample,
