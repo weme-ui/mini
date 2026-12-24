@@ -26,7 +26,7 @@ export const useChipStyle = createVariants({
     },
     animate: {
       true: {
-        wrapper: 'relative before:(absolute rounded-full block content-[""] inset-0 animate-ping)',
+        wrapper: 'relative before:(absolute block content-empty inset-0 rounded-full animate-ping)',
       },
     },
   },
