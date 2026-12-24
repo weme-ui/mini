@@ -46,16 +46,32 @@
       ]
     },
     {
-      "name": "style",
-      "title": "Style",
+      "name": "box-style",
+      "title": "Box Style",
       "description": "Shared UnoCSS box shortcuts for Mini components.",
       "type": "component",
-      "when": "on-init",
       "files": [
         {
           "type": "component",
           "kind": "file",
           "path": "src/components/style/box.uno.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "utilities",
+        "docs.categoryLabel": "Utilities"
+      }
+    },
+    {
+      "name": "scroll-fade-style",
+      "title": "Scroll Fade Style",
+      "description": "Shared UnoCSS scroll fade shortcuts for Mini components.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/style/scroll-fade.css"
         }
       ],
       "meta": {
@@ -458,7 +474,7 @@
           "path": "src/components/icon-tile/icon-tile.test.ts"
         }
       ],
-      "registryDependencies": ["icon", "style"],
+      "registryDependencies": ["icon", "box-style"],
       "meta": {
         "docs.category": "data",
         "docs.categoryLabel": "Data Display"
