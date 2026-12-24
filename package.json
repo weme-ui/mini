@@ -44,7 +44,7 @@
     "motion-v": "^2.15.0",
     "reka-ui": "^2.12.0",
     "tailwind-merge": "^3.7.3",
-    "tailwind-variants": "^4.1.0"
+    "tailwind-variants": "^4.2.0"
   },
   "devDependencies": {
     "@testing-library/vue": "^8.1.0",
@@ -68,7 +68,7 @@
     "shiki": "^4.8.2",
     "simple-git-hooks": "^2.14.0",
     "tsrs": "^7.1.0",
-    "unocss": "^66.14.0",
+    "unocss": "^66.15.0",
     "unplugin-auto-import": "^21.1.0",
     "unplugin-vue-components": "^32.1.0",
     "unplugin-vue-define-options": "^3.1.4",
