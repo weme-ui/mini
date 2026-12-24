@@ -702,6 +702,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/scroll-area/examples/scroll-fade.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/scroll-area/scroll-area.test.ts"
         }
