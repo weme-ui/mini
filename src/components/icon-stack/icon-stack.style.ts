@@ -7,7 +7,7 @@ export const useIconStackStyle = createVariants({
     layer: 'size-full overflow-visible',
     ellipse: 'blur-xs',
     wrapper:
-      'flex-(~ center) pointer-events-none skew-y--26 scale-x-90 left-$content-x top-$content-y absolute -translate-x-1/2 -translate-y-1/2',
+      'flex-(~ center) pointer-events-none skew-y--26 scale-x-90 absolute left-$content-x top-$content-y -translate-x-1/2 -translate-y-1/2',
     icon: '',
   },
 
