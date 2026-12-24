@@ -2,8 +2,8 @@
 import Breadcrumb from '../breadcrumb.vue'
 
 const items = [
-  { label: 'Home', to: '/components/' },
-  { label: 'Components', to: '/components/breadcrumb' },
+  { label: 'Home', to: '/mini' },
+  { label: 'Components', to: '/mini/components/' },
   { label: 'Breadcrumb' },
 ]
 </script>
