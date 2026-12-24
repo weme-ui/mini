@@ -339,8 +339,8 @@
       ],
       "dependencies": ["@iconify/vue"],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
       }
     },
     {
@@ -402,8 +402,8 @@
       ],
       "registryDependencies": ["icon"],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
       }
     },
     {
@@ -460,8 +460,8 @@
       ],
       "registryDependencies": ["icon", "style"],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
       }
     },
     {
@@ -514,8 +514,8 @@
       "dependencies": ["motion-v"],
       "registryDependencies": ["icon"],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
       }
     },
     {
@@ -571,6 +571,73 @@
         }
       ],
       "registryDependencies": ["use-kbd"],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "description": "Visually or semantically separates content.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/separator/separator.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/separator/separator.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/separator/separator.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/separator/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/orientations.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/with-label.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/label-positions.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/separator/separator.test.ts"
+        }
+      ],
       "meta": {
         "docs.category": "general",
         "docs.categoryLabel": "General"
