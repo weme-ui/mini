@@ -1,0 +1,9 @@
+<script lang="ts" setup>
+import Empty from '../empty.vue'
+</script>
+
+<template>
+  <div class="flex items-center gap-3 w-full min-h-48">
+    <Empty icon="ri:inbox-line" title="No items" description="Nothing here yet." />
+  </div>
+</template>
