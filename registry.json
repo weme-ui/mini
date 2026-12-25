@@ -255,6 +255,64 @@
       }
     },
     {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "An image element with a fallback for representing the user.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/avatar/avatar.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/avatar/avatar.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/avatar/avatar.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/avatar/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/src.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/avatar/avatar.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
       "name": "badge",
       "title": "Badge",
       "description": "A compact label for status or category.",
