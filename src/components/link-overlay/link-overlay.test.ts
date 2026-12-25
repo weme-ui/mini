@@ -1,8 +1,32 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { useLinkOverlayStyle } from './link-overlay.style'
 import LinkOverlay from './link-overlay.vue'
+
+function createTestRouter() {
+  return createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/', component: { template: '<div />' } },
+      { path: '/docs', component: { template: '<div />' } },
+    ],
+  })
+}
+
+async function mountOverlay(options: Parameters<typeof mount<typeof LinkOverlay>>[1] = {}) {
+  const router = createTestRouter()
+  await router.push('/')
+  await router.isReady()
+  return mount(LinkOverlay, {
+    ...options,
+    global: {
+      ...options.global,
+      plugins: [router, ...(options.global?.plugins ?? [])],
+    },
+  })
+}
 
 describe('link-overlay', () => {
   it('applies the overlay base classes', () => {
@@ -12,10 +36,10 @@ describe('link-overlay', () => {
   })
 
   describe('given a default link overlay', () => {
-    it('renders a native anchor, data-slot, and has no accessibility violations', async () => {
-      const wrapper = mount(LinkOverlay, {
+    it('renders Link as a native anchor, data-slot, and has no accessibility violations', async () => {
+      const wrapper = await mountOverlay({
         attachTo: document.body,
-        attrs: { href: '/docs' },
+        props: { to: '/docs' },
         slots: { default: 'Read more' },
       })
 
@@ -27,14 +51,14 @@ describe('link-overlay', () => {
       expect(wrapper.attributes('class')).toContain(
         'before:(absolute block content-empty inset-0 cursor-inherit)',
       )
+      expect(wrapper.classes()).not.toContain('text-default')
       expect(await axe(wrapper.element)).toHaveNoViolations()
       wrapper.unmount()
     })
 
-    it('puts class on the root', () => {
-      const wrapper = mount(LinkOverlay, {
-        attrs: { href: '/docs' },
-        props: { class: 'is-extra' },
+    it('puts class on the root', async () => {
+      const wrapper = await mountOverlay({
+        props: { to: '/docs', class: 'is-extra' },
         slots: { default: 'Read more' },
       })
 
@@ -42,8 +66,8 @@ describe('link-overlay', () => {
       wrapper.unmount()
     })
 
-    it('renders as the given element', () => {
-      const wrapper = mount(LinkOverlay, {
+    it('renders as the given element', async () => {
+      const wrapper = await mountOverlay({
         props: { as: 'span' },
         slots: { default: 'Read more' },
       })
@@ -55,7 +79,7 @@ describe('link-overlay', () => {
 
   describe('given asChild', () => {
     it('merges onto the child anchor', async () => {
-      const wrapper = mount(LinkOverlay, {
+      const wrapper = await mountOverlay({
         attachTo: document.body,
         props: { asChild: true },
         slots: {

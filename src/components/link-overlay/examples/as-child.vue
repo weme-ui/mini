@@ -8,7 +8,7 @@ import LinkOverlay from '../link-overlay.vue'
       <p class="font-medium">Title</p>
       <p class="mt-1 text-sm text-muted">The whole card is clickable.</p>
       <LinkOverlay as-child class="mt-3 inline-block">
-        <a href="/components/link-overlay">Read more</a>
+        <a href="/mini/components">Read more</a>
       </LinkOverlay>
     </div>
   </div>
