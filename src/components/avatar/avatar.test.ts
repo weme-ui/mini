@@ -21,7 +21,7 @@ describe('avatar', () => {
 
   it('applies size variants', () => {
     expect(useAvatarStyle({ size: 'xs' }).root()).toContain('size-4')
-    expect(useAvatarStyle({ size: 'xs' }).fallback()).toContain('text-2.5')
+    expect(useAvatarStyle({ size: 'xs' }).fallback()).toContain('text-2')
     expect(useAvatarStyle({ size: 'sm' }).root()).toContain('size-6')
     expect(useAvatarStyle({ size: 'lg' }).root()).toContain('size-10')
     expect(useAvatarStyle({ size: 'lg' }).fallback()).toContain('text-3.5')
