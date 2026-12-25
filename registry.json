@@ -743,8 +743,8 @@
       ],
       "dependencies": ["@iconify/vue"],
       "meta": {
-        "docs.category": "data",
-        "docs.categoryLabel": "Data Display"
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
       }
     },
     {
@@ -976,8 +976,8 @@
       ],
       "registryDependencies": ["use-kbd"],
       "meta": {
-        "docs.category": "data",
-        "docs.categoryLabel": "Data Display"
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
       }
     },
     {
@@ -1043,8 +1043,8 @@
         }
       ],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "layout",
+        "docs.categoryLabel": "Layout"
       }
     },
     {
@@ -1228,8 +1228,8 @@
       ],
       "dependencies": ["vue-router"],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "navigation",
+        "docs.categoryLabel": "Navigation"
       }
     },
     {
@@ -1276,8 +1276,8 @@
       ],
       "registryDependencies": ["link"],
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "navigation",
+        "docs.categoryLabel": "Navigation"
       }
     },
     {
