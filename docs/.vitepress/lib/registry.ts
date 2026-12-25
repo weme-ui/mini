@@ -95,7 +95,7 @@ export interface ComponentPageModel {
   outline: Header[]
 }
 
-const TOKENS_URL = 'https://weme-ui.github.io/weme-ui/unocss-preset/docs/theme/tokens/'
+const TOKENS_URL = 'https://weme-ui.github.io/weme-ui/docs/unocss-preset/css-variables/'
 const RESERVED_DOC_H2 = new Set([
   'installation',
   'usage',

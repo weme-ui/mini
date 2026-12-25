@@ -336,6 +336,18 @@ defineProps<{
       <i class="g-bar is-soft is-80" />
     </div>
 
+    <div v-else-if="name === 'card'" class="g-root g-mini g-card">
+      <div class="g-row is-stack">
+        <i class="g-bar is-60" />
+        <i class="g-bar is-soft is-80" />
+      </div>
+      <div class="g-card-body">
+        <i class="g-card-line" />
+        <i class="g-card-line" />
+        <i class="g-card-action" />
+      </div>
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1084,6 +1096,29 @@ defineProps<{
   width: 12.5rem;
   padding: 1.5rem;
   border-style: dashed;
+}
+
+.g-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.g-card-line,
+.g-card-action {
+  display: block;
+  height: 1rem;
+  border-radius: 0.25rem;
+}
+
+.g-card-line {
+  background: var(--ink-soft);
+}
+
+.g-card-action {
+  width: 40%;
+  background: var(--fill);
 }
 
 .g-tooltip {
