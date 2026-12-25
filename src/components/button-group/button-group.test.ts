@@ -30,17 +30,17 @@ describe('button-group', () => {
 
   it('joins items when gap is none', () => {
     const horizontal = useButtonGroupStyle({ gap: 'none' })
-    expect(horizontal.item()).toContain('data-[order=first]:rounded-r-none')
-    expect(horizontal.item()).toContain('data-[order=last]:rounded-l-none')
-    expect(horizontal.item()).toContain('data-[order=first]:border-r-0')
+    expect(horizontal.button()).toContain('data-[order=first]:rounded-r-none')
+    expect(horizontal.button()).toContain('data-[order=last]:rounded-l-none')
+    expect(horizontal.button()).toContain('data-[order=first]:border-r-0')
 
     const withSeparator = useButtonGroupStyle({ gap: 'none', separator: true })
-    expect(withSeparator.item()).toContain('data-[order=first]:rounded-r-none')
-    expect(withSeparator.item()).not.toContain('data-[order=first]:border-r-0')
+    expect(withSeparator.button()).toContain('data-[order=first]:rounded-r-none')
+    expect(withSeparator.button()).not.toContain('data-[order=first]:border-r-0')
 
     const vertical = useButtonGroupStyle({ orientation: 'vertical', gap: 'none' })
-    expect(vertical.item()).toContain('data-[order=first]:rounded-b-none')
-    expect(vertical.item()).toContain('data-[order=first]:border-b-0')
+    expect(vertical.button()).toContain('data-[order=first]:rounded-b-none')
+    expect(vertical.button()).toContain('data-[order=first]:border-b-0')
   })
 
   it('applies disabled state', () => {

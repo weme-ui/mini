@@ -4,14 +4,14 @@ import { createVariants } from '~/utils/styles'
 export const useButtonGroupStyle = createVariants({
   slots: {
     root: 'flex w-fit h-fit',
-    item: '',
+    button: '',
     separator: 'bg-border',
   },
 
   variants: {
     orientation: {
       horizontal: { separator: 'w-px' },
-      vertical: { root: 'flex-col items-stretch', item: 'w-full', separator: 'h-px' },
+      vertical: { root: 'flex-col items-stretch', button: 'w-full', separator: 'h-px' },
     },
     gap: {
       none: {},
@@ -31,28 +31,30 @@ export const useButtonGroupStyle = createVariants({
       orientation: 'horizontal',
       gap: 'none',
       class: {
-        item: 'data-[order=first]:rounded-r-none data-[order=last]:rounded-l-none data-[order=between]:rounded-none',
+        button:
+          'data-[order=first]:rounded-r-none data-[order=last]:rounded-l-none data-[order=between]:rounded-none',
       },
     },
     {
       orientation: 'horizontal',
       gap: 'none',
       separator: false,
-      class: { item: 'data-[order=first]:border-r-0 data-[order=between]:border-r-0' },
+      class: { button: 'data-[order=first]:border-r-0 data-[order=between]:border-r-0' },
     },
 
     {
       orientation: 'vertical',
       gap: 'none',
       class: {
-        item: 'data-[order=first]:rounded-b-none data-[order=last]:rounded-t-none data-[order=between]:rounded-none',
+        button:
+          'data-[order=first]:rounded-b-none data-[order=last]:rounded-t-none data-[order=between]:rounded-none',
       },
     },
     {
       orientation: 'vertical',
       gap: 'none',
       separator: false,
-      class: { item: 'data-[order=first]:border-b-0 data-[order=between]:border-b-0' },
+      class: { button: 'data-[order=first]:border-b-0 data-[order=between]:border-b-0' },
     },
   ],
 

@@ -24,12 +24,12 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/button-group
 | `preventScrollOnEntryFocus` | 进入组时是否阻止滚动到焦点项                              | `boolean`                                                                           | `false`        |
 | `variant`                   | 传给子按钮的外观；子按钮自己写了 `variant` 时以子按钮为准 | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'plain' \| 'inverse'`                 | `'outline'`    |
 | `color`                     | 传给子按钮的语义色；子按钮自己写了 `color` 时以子按钮为准 | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'`    |
-| `size`                      | 传给子按钮的尺寸                                          | `'xs' \| 'sm' \| 'md' \| 'lg'`                                                      | `'md'`         |
+| `size`                      | 传给子按钮的尺寸；始终用组上的值                          | `'xs' \| 'sm' \| 'md' \| 'lg'`                                                      | `'md'`         |
 | `gap`                       | 子按钮间距；`'none'` 时贴在一起，并关掉按下缩放           | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg'`                                            | `'md'`         |
 | `separator`                 | 是否在子按钮之间画分隔线                                  | `boolean`                                                                           | —              |
 | `disabled`                  | 是否禁用整组；子按钮自己写了 `disabled` 时以子按钮为准    | `boolean`                                                                           | —              |
 | `class`                     | 根节点额外 class                                          | `any`                                                                               | —              |
-| `ui`                        | 覆盖 slots 样式（`root` / `item` / `separator`）          | `Partial<ButtonGroupStyleSlots>`                                                    | —              |
+| `ui`                        | 覆盖 slots 样式（`root` / `button` / `separator`）        | `Partial<ButtonGroupStyleSlots>`                                                    | —              |
 
 ## Events
 
@@ -40,9 +40,9 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/button-group
 
 ## Slots
 
-| 插槽      | 说明                                                                                                  |
-| --------- | ----------------------------------------------------------------------------------------------------- |
-| `default` | 子节点。通常放 `Button`。`Fragment` 会展开。组会给每个子节点写 `size`、`variant`、`color`、`disabled` |
+| 插槽      | 说明                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `default` | 子节点。通常放 `Button`。`Fragment` 会展开。组会给每个子节点写 `size`、`variant`、`color`、`disabled`、`scalable` |
 
 ## Accessibility
 

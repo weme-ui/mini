@@ -60,7 +60,7 @@ const ui = computed(() =>
           :color="child.props?.color ?? color"
           :disabled="child.props?.disabled ?? disabled"
           :scalable="gap !== 'none'"
-          :class="cn(ui.item(), props.ui?.item)"
+          :class="cn(ui.button(), props.ui?.button)"
         />
       </RovingFocusItem>
 
