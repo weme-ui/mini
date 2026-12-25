@@ -18,7 +18,7 @@ const colors = [
     <Link
       v-for="color in colors"
       :key="color"
-      to="/components/link"
+      to="/mini/components"
       :color="color"
       :label="color"
     />

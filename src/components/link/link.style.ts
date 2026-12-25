@@ -10,20 +10,33 @@ export const useLinkStyle = createVariants({
       underline: 'decoration-1 underline-offset-4 hover:underline',
     },
     color: {
-      default: 'text-default hover:text-highlighted',
-      accent: 'anchor-accent',
-      neutral: 'anchor-neutral',
-      info: 'anchor-info',
-      success: 'anchor-success',
-      warning: 'anchor-warning',
-      error: 'anchor-error',
-      inverse: 'text-inverted hover:text-inverted/80',
+      default: '',
+      accent: '',
+      neutral: '',
+      info: '',
+      success: '',
+      warning: '',
+      error: '',
+      inverse: '',
     },
+    unstyled: { true: '' },
   },
+
+  compoundVariants: [
+    { color: 'default', unstyled: false, class: 'text-default hover:text-highlighted' },
+    { color: 'accent', unstyled: false, class: 'anchor-accent' },
+    { color: 'neutral', unstyled: false, class: 'anchor-neutral' },
+    { color: 'info', unstyled: false, class: 'anchor-info' },
+    { color: 'success', unstyled: false, class: 'anchor-success' },
+    { color: 'warning', unstyled: false, class: 'anchor-warning' },
+    { color: 'error', unstyled: false, class: 'anchor-error' },
+    { color: 'inverse', unstyled: false, class: 'text-inverted hover:text-inverted/80' },
+  ],
 
   defaultVariants: {
     variant: 'default',
     color: 'default',
+    unstyled: false,
   },
 })
 

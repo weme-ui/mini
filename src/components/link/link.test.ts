@@ -50,6 +50,14 @@ describe('link', () => {
     expect(useLinkStyle({ color: 'inverse' })).toContain('text-inverted')
   })
 
+  it('skips color classes when unstyled is true', () => {
+    const ui = useLinkStyle({ unstyled: true })
+    expect(ui).toContain('flex-(inline y-center)')
+    expect(ui).not.toContain('text-default')
+    expect(ui).not.toContain('hover:text-highlighted')
+    expect(useLinkStyle({ color: 'accent', unstyled: true })).not.toContain('anchor-accent')
+  })
+
   describe('given a default link', () => {
     it('renders a native anchor and has no accessibility violations', async () => {
       const wrapper = await mountLink({
@@ -92,6 +100,18 @@ describe('link', () => {
       })
 
       expect(wrapper.attributes('href')).toBe('https://example.com')
+      wrapper.unmount()
+    })
+  })
+
+  describe('given an unstyled link', () => {
+    it('does not apply the default color class', async () => {
+      const wrapper = await mountLink({
+        props: { to: '/docs', label: 'Docs', unstyled: true },
+      })
+
+      expect(wrapper.classes()).not.toContain('text-default')
+      expect(wrapper.text()).toBe('Docs')
       wrapper.unmount()
     })
   })

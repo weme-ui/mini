@@ -3,6 +3,7 @@ import type { LinkProps } from './link.props'
 import { reactivePick } from '@vueuse/core'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { toBoolValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
 import { useLinkStyle } from './link.style'
 
@@ -13,6 +14,7 @@ defineOptions({
 const props = withDefaults(defineProps<LinkProps>(), {
   variant: 'default',
   color: 'default',
+  unstyled: false,
 })
 
 const delegated = reactivePick(
@@ -33,6 +35,7 @@ const base = computed(() =>
   useLinkStyle({
     variant: props.variant,
     color: props.color,
+    unstyled: toBoolValue(props.unstyled),
   }),
 )
 </script>

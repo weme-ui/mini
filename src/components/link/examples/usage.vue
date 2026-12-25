@@ -4,6 +4,6 @@ import Link from '../link.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Link to="/components/link" label="Link" />
+    <Link to="/mini/components" label="Link" />
   </div>
 </template>

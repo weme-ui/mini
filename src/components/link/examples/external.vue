@@ -4,6 +4,6 @@ import Link from '../link.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Link to="https://example.com" label="External" />
+    <Link to="https://google.com" label="External" />
   </div>
 </template>

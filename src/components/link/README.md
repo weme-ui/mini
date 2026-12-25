@@ -27,6 +27,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/link
 | `variant`          | 外观变体                                                                                     | `'default' \| 'underline'`                                                                       | `'default'` |
 | `color`            | 语义色                                                                                       | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'inverse'` | `'default'` |
 | `label`            | 链接文案。没有默认插槽时显示                                                                 | `string`                                                                                         | —           |
+| `unstyled`         | 为真时不加语义色样式                                                                         | `boolean`                                                                                        | `false`     |
 | `class`            | 根节点额外 class                                                                             | `any`                                                                                            | —           |
 | `ui`               | 覆盖 slots 样式。当前模板没有用到                                                            | `Partial<LinkStyleSlots>`                                                                        | —           |
 

@@ -9,7 +9,7 @@ const variants = ['default', 'underline'] as const
     <Link
       v-for="variant in variants"
       :key="variant"
-      to="/components/link"
+      to="/mini/components"
       :variant="variant"
       :label="variant"
     />
