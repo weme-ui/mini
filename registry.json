@@ -55,6 +55,16 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/style/box.uno.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/style/box/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/style/box/examples/usage.vue"
         }
       ],
       "meta": {
@@ -72,6 +82,48 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/style/scroll-fade.css"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/style/scroll-fade/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/style/scroll-fade/examples/usage.vue"
+        }
+      ],
+      "meta": {
+        "docs.category": "utilities",
+        "docs.categoryLabel": "Utilities"
+      }
+    },
+    {
+      "name": "gradient-border-style",
+      "title": "Gradient Border Style",
+      "description": "Shared gradient border styles for Mini components.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/style/gradient-border.uno.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/style/gradient-border/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/style/gradient-border/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/style/gradient-border/examples/content.vue"
         }
       ],
       "meta": {
@@ -978,6 +1030,53 @@
       "meta": {
         "docs.category": "general",
         "docs.categoryLabel": "General"
+      }
+    },
+    {
+      "name": "surface",
+      "title": "Surface",
+      "description": "Sets a content background token for a block of UI.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/surface/surface.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/surface/surface.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/surface/surface.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/surface/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/surface/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/surface/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/surface/surface.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "layout",
+        "docs.categoryLabel": "Layout"
       }
     },
     {
