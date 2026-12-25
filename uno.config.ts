@@ -6,6 +6,9 @@ export default defineConfig<Theme>({
   presets: [
     presetWemeUI({
       cssVars: {
+        card: {
+          bg: 'neutral.3',
+        },
         scrollbar: {
           size: '6px',
           color: 'neutral.3',

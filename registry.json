@@ -705,6 +705,69 @@
       }
     },
     {
+      "name": "card",
+      "title": "Card",
+      "description": "A content container with optional header, title, description, and footer.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/card/card.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/card/card.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/card/card.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/card/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/content.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/card/card.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon"],
+      "cssVars": {
+        "card": {
+          "bg": "neutral.3"
+        }
+      },
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
       "name": "skeleton",
       "title": "Skeleton",
       "description": "Shows a pulsing placeholder while content is loading.",
