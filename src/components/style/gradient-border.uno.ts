@@ -34,6 +34,10 @@ export default <UserExtendUnoConfig<Theme>>{
           return `[--gradient-content-opacity:${variant}]`
         }
 
+        if (!/^[\w-]+$/.test(variant)) {
+          return
+        }
+
         return `[--gradient-content:var(--${variant})]`
       },
       { autocomplete: `gradient-content-(default|elevated|muted|inverted|none)` },
