@@ -117,12 +117,22 @@ function diskFiles(current: RegistryItem): string[] {
     ])
   }
 
-  const dir = join(root, 'src/components', current.name)
+  const dir = componentDocDir(current)
   return existing([
     join(dir, 'README.md'),
     ...vueFiles(join(dir, 'examples')),
     join(dir, `${current.name}.test.ts`),
   ])
+}
+
+function componentDocDir(current: RegistryItem): string {
+  const source = current.files.find((file) => !file.kind || file.kind === 'file')
+  if (source?.path.startsWith('src/components/style/')) {
+    const base = source.path.split('/').pop() || ''
+    const stem = base.replace(/\.uno\.ts$/, '').replace(/\.[^.]+$/, '')
+    return join(root, 'src/components/style', stem)
+  }
+  return join(root, 'src/components', current.name)
 }
 
 function vueFiles(dir: string): string[] {
