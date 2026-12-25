@@ -313,6 +313,116 @@
       }
     },
     {
+      "name": "avatar-group",
+      "title": "Avatar Group",
+      "description": "Stacks avatars and collapses overflow into a count.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/avatar-group/avatar-group.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/avatar-group/avatar-group.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/avatar-group/avatar-group.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/avatar-group/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar-group/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar-group/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar-group/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar-group/examples/max.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/avatar-group/avatar-group.test.ts"
+        }
+      ],
+      "registryDependencies": ["avatar", "icon"],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "image",
+      "title": "Image",
+      "description": "Displays an image and can swap in a fallback source.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/image/image.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/image/image.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/image/image.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/image/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/image/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/image/examples/fit.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/image/examples/fallback.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/image/image.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
       "name": "badge",
       "title": "Badge",
       "description": "A compact label for status or category.",
