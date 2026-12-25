@@ -94,6 +94,48 @@
       ]
     },
     {
+      "name": "config-provider",
+      "title": "Config Provider",
+      "description": "Provides global direction, locale, teleport, and tooltip defaults.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/config-provider/config-provider.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/config-provider/config-provider.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/config-provider/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/config-provider/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/config-provider/examples/dir.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/config-provider/config-provider.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "utilities",
+        "docs.categoryLabel": "Utilities"
+      }
+    },
+    {
       "name": "button",
       "title": "Button",
       "description": "Used to trigger an action or event.",
@@ -553,6 +595,111 @@
       }
     },
     {
+      "name": "empty",
+      "title": "Empty",
+      "description": "Shows an empty state with optional icon, title, and description.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/empty/empty.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/empty/empty.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/empty/empty.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/empty/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/empty/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/empty/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/empty/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/empty/examples/content.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/empty/empty.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon", "icon-tile"],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Shows a pulsing placeholder while content is loading.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/skeleton/skeleton.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/skeleton/skeleton.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/skeleton/skeleton.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/skeleton/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/skeleton/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/skeleton/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/skeleton/skeleton.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
       "name": "icon",
       "title": "Icon",
       "description": "Used to display an icon.",
@@ -715,7 +862,7 @@
           "path": "src/components/icon-tile/icon-tile.test.ts"
         }
       ],
-      "registryDependencies": ["icon", "box-style"],
+      "registryDependencies": ["icon"],
       "meta": {
         "docs.category": "data",
         "docs.categoryLabel": "Data Display"
