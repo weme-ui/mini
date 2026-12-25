@@ -47,7 +47,6 @@ const ui = computed(() =>
     <template v-for="(child, index) in children" :key="index">
       <component
         :is="child"
-        v-bind="child"
         :color="child.props?.color || props.color"
         :size="child.props?.size || props.size"
         :icon="child.props?.icon || props.icon"
