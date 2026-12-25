@@ -6,7 +6,7 @@ import { highlightCode, renderHighlightedMarkdown } from './highlight-code.ts'
 import {
   buildComponentPage,
   getDocItems,
-  itemHasDoc,
+  itemHighlightsSource,
   itemSourceFiles,
   sourceFileLang,
 } from './registry.ts'
@@ -60,7 +60,7 @@ export function docsShikiPlugin(repoRoot: string): Plugin {
           installationHtml[item.name] = await renderHighlightedMarkdown(page.installationMarkdown)
           if (page.usageMarkdown)
             usageHtml[item.name] = await renderHighlightedMarkdown(page.usageMarkdown)
-          if (!itemHasDoc(item)) {
+          if (itemHighlightsSource(item)) {
             for (const file of itemSourceFiles(item)) {
               const abs = resolve(repoRoot, file.path)
               this.addWatchFile(abs)

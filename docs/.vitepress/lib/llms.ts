@@ -9,6 +9,7 @@ import {
   getComponentSidebar,
   getDocItems,
   itemHasDoc,
+  itemHighlightsSource,
   itemSourceFiles,
   resolveExamples,
   sourceFileLang,
@@ -83,20 +84,26 @@ function fillReadmeExamples(body: string, examples: ExampleRef[], repoRoot: stri
   return result
 }
 
+function sourceMarkdown(item: RegistryItem, repoRoot: string) {
+  return itemSourceFiles(item)
+    .map((file) => {
+      const lang = sourceFileLang(file.path) || 'txt'
+      return [`\`${file.path}\``, '', fence(lang, readRepoFile(repoRoot, file.path))].join('\n')
+    })
+    .join('\n\n')
+    .trim()
+}
+
 export function buildLlmsMarkdown(item: RegistryItem, repoRoot: string) {
-  if (!itemHasDoc(item)) {
-    return itemSourceFiles(item)
-      .map((file) => {
-        const lang = sourceFileLang(file.path) || 'txt'
-        return [`\`${file.path}\``, '', fence(lang, readRepoFile(repoRoot, file.path))].join('\n')
-      })
-      .join('\n\n')
-      .trim()
-  }
+  if (!itemHasDoc(item)) return sourceMarkdown(item, repoRoot)
 
   const docFile = item.files.find((file) => file.kind === 'doc')
   const { body } = splitReadmeFrontmatter(readRepoFile(repoRoot, docFile?.path))
-  return fillReadmeExamples(body, resolveExamples(item), repoRoot).trim()
+  const markdown = fillReadmeExamples(body, resolveExamples(item), repoRoot).trim()
+  if (!itemHighlightsSource(item)) return markdown
+
+  const source = sourceMarkdown(item, repoRoot)
+  return source ? `${markdown}\n\n${source}` : markdown
 }
 
 function guideDescription(markdown: string) {

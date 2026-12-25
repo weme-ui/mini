@@ -215,6 +215,13 @@ defineProps<{
       <span class="g-chip" />
     </div>
 
+    <div v-else-if="name === 'surface'" class="g-root g-mini">
+      <div class="g-row is-stack">
+        <i class="g-bar is-60" />
+        <i class="g-bar is-soft is-full" />
+      </div>
+    </div>
+
     <div v-else-if="name === 'separator'" class="g-root g-mini g-separator">
       <div class="g-row is-stack">
         <i class="g-bar is-60" />
@@ -401,6 +408,16 @@ defineProps<{
       <i class="g-bar is-lg g-bar-on" />
       <i class="g-bar is-md" />
       <i class="g-bar is-md is-sub" />
+    </div>
+
+    <div v-else-if="name === 'gradient-border-style'" class="g-root g-mini g-gradient-border">
+      <div class="g-row">
+        <i class="g-bar is-md" />
+      </div>
+      <div class="g-row is-stack">
+        <i class="g-bar is-full" />
+        <i class="g-bar is-lg is-soft" />
+      </div>
     </div>
 
     <div v-else class="g-root g-mini g-fallback">
@@ -1486,6 +1503,12 @@ defineProps<{
   inset: 0;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px var(--ink-soft);
+}
+
+.g-gradient-border {
+  box-shadow:
+    inset 0 0 0 1px var(--ink-soft),
+    inset 0 0 0 2px var(--edge);
 }
 
 .g-fallback {

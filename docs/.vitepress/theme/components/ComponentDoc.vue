@@ -90,7 +90,32 @@ function html(source: string) {
       </div>
     </header>
 
-    <template v-if="page.sourceOnly">
+    <h2 :id="headingId('Installation')">Installation</h2>
+    <div
+      class="doc-install"
+      v-html="installationHtml[page.name] || html(page.installationMarkdown)"
+    />
+
+    <template v-if="page.usageExample">
+      <h2 :id="headingId('Usage')">Usage</h2>
+      <ExamplePreview :path="page.usageExample.path" />
+    </template>
+    <template v-else-if="page.usageMarkdown">
+      <h2 :id="headingId('Usage')">Usage</h2>
+      <div class="doc-install" v-html="usageHtml[page.name] || html(page.usageMarkdown)" />
+    </template>
+
+    <template v-if="page.featureExamples.length">
+      <h2 :id="headingId('Examples')">Examples</h2>
+      <template v-for="example in page.featureExamples" :key="example.path">
+        <h3 :id="headingId(example.title)">
+          {{ example.title }}
+        </h3>
+        <ExamplePreview :path="example.path" />
+      </template>
+    </template>
+
+    <template v-if="page.highlightSource">
       <div v-for="file in page.sourceFiles" :key="file.path" class="doc-source">
         <p class="doc-source-path">
           <code>{{ file.path }}</code>
@@ -99,31 +124,6 @@ function html(source: string) {
       </div>
     </template>
     <template v-else>
-      <h2 :id="headingId('Installation')">Installation</h2>
-      <div
-        class="doc-install"
-        v-html="installationHtml[page.name] || html(page.installationMarkdown)"
-      />
-
-      <template v-if="page.usageExample">
-        <h2 :id="headingId('Usage')">Usage</h2>
-        <ExamplePreview :path="page.usageExample.path" />
-      </template>
-      <template v-else-if="page.usageMarkdown">
-        <h2 :id="headingId('Usage')">Usage</h2>
-        <div class="doc-install" v-html="usageHtml[page.name] || html(page.usageMarkdown)" />
-      </template>
-
-      <template v-if="page.featureExamples.length">
-        <h2 :id="headingId('Examples')">Examples</h2>
-        <template v-for="example in page.featureExamples" :key="example.path">
-          <h3 :id="headingId(example.title)">
-            {{ example.title }}
-          </h3>
-          <ExamplePreview :path="example.path" />
-        </template>
-      </template>
-
       <template v-if="page.propsRows.length">
         <h2 :id="headingId('Props')">Props</h2>
         <ApiTable kind="props" :items="page.propsRows" />
