@@ -810,8 +810,8 @@
       ],
       "registryDependencies": ["icon", "link", "link-overlay"],
       "meta": {
-        "docs.category": "data",
-        "docs.categoryLabel": "Data Display"
+        "docs.category": "feedback",
+        "docs.categoryLabel": "Feedback"
       }
     },
     {
@@ -873,8 +873,8 @@
       ],
       "registryDependencies": ["icon", "icon-tile"],
       "meta": {
-        "docs.category": "data",
-        "docs.categoryLabel": "Data Display"
+        "docs.category": "feedback",
+        "docs.categoryLabel": "Feedback"
       }
     },
     {
