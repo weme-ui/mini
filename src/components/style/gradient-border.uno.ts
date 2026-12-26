@@ -31,7 +31,7 @@ export default <UserExtendUnoConfig<Theme>>{
       ([, variant]) => {
         const isOpacity = !isNaN(Number(variant)) && !isNaN(parseFloat(variant))
         if (isOpacity) {
-          return `[--gradient-content-opacity:${variant}]`
+          return `[--gradient-content-opacity:${variant}%]`
         }
 
         if (!/^[\w-]+$/.test(variant)) {
