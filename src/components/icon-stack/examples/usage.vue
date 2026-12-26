@@ -4,6 +4,6 @@ import IconStack from '../icon-stack.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <IconStack icon="ri:inbox-line" aria-label="Inbox" />
+    <IconStack icon="ri:inbox-archive-line" aria-label="No archived invoices" />
   </div>
 </template>

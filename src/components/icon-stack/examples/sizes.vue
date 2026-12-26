@@ -10,8 +10,8 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const
       v-for="size in sizes"
       :key="size"
       :size="size"
-      icon="ri:inbox-line"
-      :aria-label="size"
+      icon="ri:inbox-archive-line"
+      :aria-label="`Archive ${size}`"
     />
   </div>
 </template>
