@@ -1908,6 +1908,85 @@
       }
     },
     {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Shows a short hint when the trigger is hovered or focused.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tooltip/tooltip.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tooltip/tooltip.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tooltip/tooltip.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tooltip/tooltip.uno.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/tooltip/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tooltip/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tooltip/examples/sides.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tooltip/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tooltip/examples/loading.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tooltip/examples/arrow.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tooltip/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/tooltip/tooltip.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon"],
+      "cssVars": {
+        "tooltip": {
+          "bg": "neutral.5",
+          "color": "neutral.12"
+        }
+      },
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
       "name": "use-kbd",
       "title": "useKbd",
       "description": "Maps key names to display symbols.",
