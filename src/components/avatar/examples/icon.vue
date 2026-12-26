@@ -5,7 +5,7 @@ import Avatar from '../avatar.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Avatar>
+    <Avatar size="lg">
       <template #icon>
         <Icon name="ri:building-line" class="size-4" />
       </template>
