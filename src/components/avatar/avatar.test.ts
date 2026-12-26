@@ -39,7 +39,7 @@ describe('avatar', () => {
     expect(useAvatarStyle({ color: 'success' }).fallback()).toContain('text-success')
     expect(useAvatarStyle({ color: 'warning' }).fallback()).toContain('bg-warning-3')
     expect(useAvatarStyle({ color: 'error' }).fallback()).toContain('text-error')
-    expect(useAvatarStyle({ color: 'inverse' }).fallback()).toContain('bg-inverted')
+    expect(useAvatarStyle({ color: 'inverted' }).fallback()).toContain('bg-inverted')
   })
 
   describe('given an avatar with alt text', () => {
