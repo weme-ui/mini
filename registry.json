@@ -260,6 +260,26 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/submit.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/slots.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/as.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/button/examples/scalable.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/button/button.test.ts"
         }
@@ -338,6 +358,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/button-group/examples/loop.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/button-group/button-group.test.ts"
         }
@@ -393,6 +418,21 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/avatar/examples/src.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/fallback.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar/examples/status.vue"
         },
         {
           "type": "component",
@@ -454,6 +494,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/avatar-group/examples/icon.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/avatar-group/avatar-group.test.ts"
         }
@@ -504,6 +549,11 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/image/examples/fallback.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/image/examples/loading.vue"
         },
         {
           "type": "component",
@@ -579,6 +629,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/badge/examples/slots.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/badge/badge.test.ts"
         }
@@ -637,10 +692,123 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/chip/examples/slots.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/chip/chip.test.ts"
         }
       ],
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Shows a status message with optional title, description, and icon.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/alert/alert.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/alert/alert.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/alert/alert.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/alert/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/status.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/dismissible.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/actions.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/to.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/slots.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/content.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/close.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert/examples/as.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/alert/alert.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon", "link", "link-overlay"],
       "meta": {
         "docs.category": "data",
         "docs.categoryLabel": "Data Display"
@@ -691,6 +859,11 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/empty/examples/content.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/empty/examples/slots.vue"
         },
         {
           "type": "component",
@@ -752,6 +925,21 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/orientation.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/header.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/card/examples/slots.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/card/card.test.ts"
         }
@@ -810,8 +998,8 @@
         }
       ],
       "meta": {
-        "docs.category": "data",
-        "docs.categoryLabel": "Data Display"
+        "docs.category": "layout",
+        "docs.categoryLabel": "Layout"
       }
     },
     {
@@ -849,6 +1037,21 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/icon/examples/color.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon/examples/transform.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon/examples/inline.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon/examples/mode.vue"
         },
         {
           "type": "component",
@@ -970,6 +1173,11 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/icon-tile/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-tile/examples/slots.vue"
         },
         {
           "type": "component",
@@ -1133,6 +1341,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/surface/examples/as-child.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/surface/surface.test.ts"
         }
@@ -1200,6 +1413,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/separator/examples/decorative.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/separator/separator.test.ts"
         }
@@ -1254,6 +1472,11 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/scroll-area/examples/scroll-fade.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/scroll-area/examples/type.vue"
         },
         {
           "type": "component",
@@ -1384,6 +1607,16 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/link/examples/slots.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/link/examples/replace.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/link/link.test.ts"
         }
@@ -1482,6 +1715,21 @@
           "type": "component",
           "kind": "example",
           "path": "src/components/breadcrumb/examples/separator-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/separator.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/link-props.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/slots.vue"
         },
         {
           "type": "component",
