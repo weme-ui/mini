@@ -2,7 +2,7 @@ import type { VariantProps } from '~/utils/styles'
 import { createVariants } from '~/utils/styles'
 
 export const useLinkStyle = createVariants({
-  base: 'flex-(inline y-center) transition-colors duration-200 ease-in-out',
+  base: '',
 
   variants: {
     variant: {
@@ -19,7 +19,10 @@ export const useLinkStyle = createVariants({
       error: '',
       inverted: '',
     },
-    unstyled: { true: '' },
+    unstyled: {
+      true: '',
+      false: 'flex-(inline y-center) transition-colors duration-200 ease-in-out',
+    },
   },
 
   compoundVariants: [

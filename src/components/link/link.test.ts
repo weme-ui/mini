@@ -50,9 +50,10 @@ describe('link', () => {
     expect(useLinkStyle({ color: 'inverted' })).toContain('text-inverted')
   })
 
-  it('skips color classes when unstyled is true', () => {
+  it('skips color, layout, and transition classes when unstyled is true', () => {
     const ui = useLinkStyle({ unstyled: true })
-    expect(ui).toContain('flex-(inline y-center)')
+    expect(ui).not.toContain('flex-(inline y-center)')
+    expect(ui).not.toContain('transition-colors')
     expect(ui).not.toContain('text-default')
     expect(ui).not.toContain('hover:text-highlighted')
     expect(useLinkStyle({ color: 'accent', unstyled: true })).not.toContain('anchor-accent')
@@ -111,6 +112,8 @@ describe('link', () => {
       })
 
       expect(wrapper.classes()).not.toContain('text-default')
+      expect(wrapper.classes()).not.toContain('flex-(inline y-center)')
+      expect(wrapper.classes()).not.toContain('transition-colors')
       expect(wrapper.text()).toBe('Docs')
       wrapper.unmount()
     })
