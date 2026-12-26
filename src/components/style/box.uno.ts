@@ -72,7 +72,7 @@ export default <UserExtendUnoConfig<Theme>>{
     ],
 
     [
-      /^box-(.+)-inverse$/,
+      /^box-(.+)-inverted$/,
       ([, color]) => {
         if (hasParseableColor(color)) {
           const classNames: string[] = [`bg-${color}-1 selection:bg-${color}-5`]
@@ -86,7 +86,7 @@ export default <UserExtendUnoConfig<Theme>>{
           return classNames.join(' ')
         }
       },
-      { autocomplete: `box-$colors-inverse` },
+      { autocomplete: `box-$colors-inverted` },
     ],
   ],
 }
