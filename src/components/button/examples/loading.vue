@@ -9,7 +9,7 @@ import Button from '../button.vue'
       label="Send reminder"
       loading
       loading-label="Sending…"
-      loading-icon="ri:mail-send-line"
+      loading-icon="ri:loader-3-line"
     />
   </div>
 </template>
