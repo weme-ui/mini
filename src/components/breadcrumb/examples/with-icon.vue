@@ -2,9 +2,9 @@
 import Breadcrumb from '../breadcrumb.vue'
 
 const items = [
-  { label: 'Home', icon: 'ri:home-line', to: '/mini' },
-  { label: 'Components', icon: 'ri:stack-line', to: '/mini/components/' },
-  { label: 'Breadcrumb', icon: 'ri:more-line' },
+  { label: 'Workspace', icon: 'ri:home-line', to: '/mini' },
+  { label: 'Billing', icon: 'ri:bank-card-line', to: '/mini/components/' },
+  { label: 'INV-2048', icon: 'ri:bill-line' },
 ]
 </script>
 
