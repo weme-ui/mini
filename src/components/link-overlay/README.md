@@ -18,6 +18,8 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/link-overlay
 | `asChild` | 合并到子元素上渲染（Reka UI composition） | `boolean`            | `false` |
 | `class`   | 根节点额外 class                          | `any`                | —       |
 
+`as`、`asChild` 来自 Reka UI `Primitive`。`as` 在本组件默认 `Link`。`asChild` 未在本组件设默认值时，跟上游 `Primitive` 的运行时默认值。
+
 ## Slots
 
 | 插槽      | 说明     |
