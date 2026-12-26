@@ -10,7 +10,7 @@ const colors = [
   'success',
   'warning',
   'error',
-  'inverse',
+  'inverted',
 ] as const
 </script>
 
