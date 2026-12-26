@@ -11,13 +11,13 @@ const sizes = ['sm', 'md', 'lg'] as const
       v-for="size in sizes"
       :key="size"
       :size="size"
-      icon="ri:information-line"
-      title="Team"
-      description="People working on this project."
+      icon="ri:team-line"
+      title="Finance team"
+      description="People who can approve payouts."
     >
-      <template #content> Three members online. </template>
+      <template #content>Three reviewers are online.</template>
       <template #footer>
-        <Button color="accent" size="sm">Accept</Button>
+        <Button color="accent" size="sm" label="Manage access" />
       </template>
     </Card>
   </div>

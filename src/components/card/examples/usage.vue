@@ -1,32 +1,26 @@
 <script lang="ts" setup>
 import Button from '~/components/button/button.vue'
-import Icon from '~/components/icon/icon.vue'
-import Surface from '~/components/surface/surface.vue'
 import Card from '../card.vue'
 </script>
 
 <template>
-  <div class="flex items-center items-stretch gap-3 w-full">
+  <div class="flex items-stretch gap-3 w-full">
     <Card
-      icon="ri:information-line"
-      title="Team"
-      description="People working on this project."
       class="w-full"
+      icon="ri:bank-card-line"
+      title="March settlement"
+      description="Payout scheduled for 31 Mar."
     >
-      <template #content>The default card variant for most use cases</template>
-
       <template #actions>
-        <Button variant="outline" size="sm">Details</Button>
+        <Button variant="outline" size="sm" label="Download" />
+      </template>
+
+      <template #content>
+        Net amount ¥48,210.00 after fees. 126 invoices were included in this batch.
       </template>
 
       <template #footer>
-        <Surface
-          variant="elevated"
-          class="flex-(~ y-center) gap-sm px-md py-sm rounded-md text-subtle w-full"
-        >
-          <Icon name="ri:arrow-right-double-line" class="text-muted" />
-          <span class="text-sm">Create prompts to generate text, images, and more</span>
-        </Surface>
+        <Button color="accent" size="sm" label="View invoices" />
       </template>
     </Card>
   </div>
