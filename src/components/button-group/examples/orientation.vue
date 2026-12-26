@@ -6,14 +6,12 @@ import ButtonGroup from '../button-group.vue'
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <ButtonGroup orientation="horizontal">
-      <Button label="Left" />
-      <Button label="Center" />
-      <Button label="Right" />
+      <Button label="Invoice list" icon="ri:list-check" />
+      <Button label="Payout board" icon="ri:layout-grid-line" />
     </ButtonGroup>
     <ButtonGroup orientation="vertical">
-      <Button label="Top" />
-      <Button label="Middle" />
-      <Button label="Bottom" />
+      <Button label="Move invoice up" />
+      <Button label="Move invoice down" />
     </ButtonGroup>
   </div>
 </template>

@@ -6,9 +6,9 @@ import ButtonGroup from '../button-group.vue'
 <template>
   <div class="flex items-center gap-3">
     <ButtonGroup disabled>
-      <Button label="One" />
-      <Button label="Two" />
-      <Button label="Three" />
+      <Button label="Approve" />
+      <Button label="Reject" />
+      <Button label="Hold" />
     </ButtonGroup>
   </div>
 </template>
