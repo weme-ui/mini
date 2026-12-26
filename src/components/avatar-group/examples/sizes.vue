@@ -8,9 +8,9 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <AvatarGroup v-for="size in sizes" :key="size" :size="size">
-      <Avatar alt="A" />
-      <Avatar alt="B" />
-      <Avatar alt="C" />
+      <Avatar alt="LC" />
+      <Avatar alt="AM" />
+      <Avatar alt="JR" />
     </AvatarGroup>
   </div>
 </template>

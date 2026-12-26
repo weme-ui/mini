@@ -6,9 +6,10 @@ import AvatarGroup from '../avatar-group.vue'
 <template>
   <div class="flex items-center gap-3">
     <AvatarGroup>
-      <Avatar alt="A" />
-      <Avatar alt="B" />
-      <Avatar alt="C" />
+      <Avatar alt="LC" />
+      <Avatar alt="AM" />
+      <Avatar alt="JR" />
     </AvatarGroup>
+    <span class="text-sm text-muted">Reviewing INV-2048</span>
   </div>
 </template>
