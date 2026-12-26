@@ -7,13 +7,13 @@ const colors = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 'e
 
 <template>
   <div class="grid grid-cols-7 gap-3 items-center">
-    <template v-for="variant in variants">
+    <template v-for="variant in variants" :key="variant">
       <IconTile
         v-for="color in colors"
         :key="color"
         :variant="variant"
         :color="color"
-        icon="ri:inbox-line"
+        icon="ri:bank-card-line"
       />
     </template>
   </div>

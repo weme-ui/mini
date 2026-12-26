@@ -10,7 +10,7 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
       v-for="size in sizes"
       :key="size"
       :size="size"
-      icon="ri:inbox-line"
+      icon="ri:bank-card-line"
       variant="frame"
       class="rounded-full"
     />

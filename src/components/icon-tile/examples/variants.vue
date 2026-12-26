@@ -10,7 +10,7 @@ const variants = ['solid', 'soft', 'outline', 'frame', 'inverted'] as const
       v-for="variant in variants"
       :key="variant"
       :variant="variant"
-      icon="ri:inbox-line"
+      icon="ri:bank-card-line"
       class="rounded-full"
     />
   </div>
