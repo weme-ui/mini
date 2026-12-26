@@ -58,15 +58,15 @@ describe('badge', () => {
     expect(useBadgeStyle({ variant: 'soft' }).root()).toContain('bg-muted')
     expect(useBadgeStyle({ variant: 'soft' }).root()).toContain('text-highlighted')
     expect(useBadgeStyle({ variant: 'outline' }).root()).toContain('b-default')
-    expect(useBadgeStyle({ variant: 'inverse' }).root()).toContain('bg-text-inverted')
-    expect(useBadgeStyle({ variant: 'inverse' }).root()).toContain('text-bg-inverted')
+    expect(useBadgeStyle({ variant: 'inverted' }).root()).toContain('bg-text-inverted')
+    expect(useBadgeStyle({ variant: 'inverted' }).root()).toContain('text-bg-inverted')
     expect(useBadgeStyle({ variant: 'solid', color: 'accent' }).root()).toContain('box-accent')
     expect(useBadgeStyle({ variant: 'soft', color: 'error' }).root()).toContain('box-error-soft')
     expect(useBadgeStyle({ variant: 'outline', color: 'info' }).root()).toContain(
       'box-info-outline',
     )
-    expect(useBadgeStyle({ variant: 'inverse', color: 'warning' }).root()).toContain(
-      'box-warning-inverse',
+    expect(useBadgeStyle({ variant: 'inverted', color: 'warning' }).root()).toContain(
+      'box-warning-inverted',
     )
   })
 

@@ -16,7 +16,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/badge
 | ----------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
 | `as`        | 渲染为的元素或组件（Reka UI `Primitive`）                            | `AsTag \| Component`                                                                | `'span'`    |
 | `asChild`   | 合并到子元素上渲染（Reka UI composition）                            | `boolean`                                                                           | `false`     |
-| `variant`   | 外观变体                                                             | `'solid' \| 'soft' \| 'outline' \| 'inverse'`                                       | `'solid'`   |
+| `variant`   | 外观变体                                                             | `'solid' \| 'soft' \| 'outline' \| 'inverted'`                                      | `'solid'`   |
 | `color`     | 语义色                                                               | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'` |
 | `size`      | 尺寸                                                                 | `'xs' \| 'sm' \| 'md' \| 'lg'`                                                      | `'md'`      |
 | `icon`      | 前置图标（Iconify）。有默认插槽时不渲染                              | `IconName`                                                                          | —           |
