@@ -4,8 +4,8 @@ import Icon from '../icon.vue'
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Icon name="ri:wechat-2-fill" :width="16" :height="16" aria-label="16" />
-    <Icon name="ri:wechat-2-fill" :width="24" :height="24" aria-label="24" />
-    <Icon name="ri:wechat-2-fill" :width="32" :height="32" aria-label="32" />
+    <Icon name="ri:bill-line" :width="16" :height="16" aria-label="Invoice" :aria-hidden="false" />
+    <Icon name="ri:bill-line" :width="24" :height="24" aria-label="Invoice" :aria-hidden="false" />
+    <Icon name="ri:bill-line" :width="32" :height="32" aria-label="Invoice" :aria-hidden="false" />
   </div>
 </template>

@@ -1,22 +1,24 @@
 <script lang="ts" setup>
 import Icon from '../icon.vue'
 
-const icons = [
-  'ri:anthropic-line',
-  'ri:wechat-2-line',
-  'ri:instagram-line',
-  'ri:facebook-line',
-  'ri:twitter-line',
-  'ri:linkedin-line',
-  'ri:youtube-line',
-  'ri:tiktok-line',
-  'ri:twitch-line',
-  'ri:discord-line',
-]
+const actions = [
+  { name: 'ri:search-line', label: 'Search invoices' },
+  { name: 'ri:filter-3-line', label: 'Filter' },
+  { name: 'ri:download-line', label: 'Export' },
+  { name: 'ri:printer-line', label: 'Print' },
+  { name: 'ri:more-2-line', label: 'More' },
+] as const
 </script>
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Icon v-for="icon in icons" :key="icon" :name="icon" :aria-label="icon" />
+    <Icon
+      v-for="action in actions"
+      :key="action.name"
+      :name="action.name"
+      class="size-5"
+      :aria-label="action.label"
+      :aria-hidden="false"
+    />
   </div>
 </template>

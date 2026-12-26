@@ -4,8 +4,24 @@ import Icon from '../icon.vue'
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Icon name="ri:wechat-2-fill" class="text-gray size-5" aria-label="gray" />
-    <Icon name="ri:wechat-2-fill" class="text-green size-5" aria-label="green" />
-    <Icon name="ri:wechat-2-fill" class="text-red size-5" aria-label="red" />
+    <Icon
+      name="ri:checkbox-circle-fill"
+      class="text-success size-5"
+      color="currentColor"
+      aria-label="Paid"
+      :aria-hidden="false"
+    />
+    <Icon
+      name="ri:error-warning-fill"
+      class="text-warning size-5"
+      aria-label="Due soon"
+      :aria-hidden="false"
+    />
+    <Icon
+      name="ri:close-circle-fill"
+      class="text-error size-5"
+      aria-label="Failed"
+      :aria-hidden="false"
+    />
   </div>
 </template>
