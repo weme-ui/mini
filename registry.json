@@ -1829,6 +1829,85 @@
       }
     },
     {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Shows floating content from a click or hover trigger.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/popover/popover.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/popover/popover.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/popover/popover.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/popover/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/hover.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/sides.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/align.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/arrow.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/anchor.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/modal.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/dismissible.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/popover/popover.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
+      "registryDependencies": ["use-popover"],
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
       "name": "use-kbd",
       "title": "useKbd",
       "description": "Maps key names to display symbols.",
@@ -1850,6 +1929,34 @@
           "path": "src/composables/use-kbd.test.ts"
         }
       ],
+      "meta": {
+        "docs.category": "composables",
+        "docs.categoryLabel": "Composables"
+      }
+    },
+    {
+      "name": "use-popover",
+      "title": "usePopover",
+      "description": "Builds Motion open and close options for floating content.",
+      "type": "composable",
+      "files": [
+        {
+          "type": "composable",
+          "kind": "file",
+          "path": "src/composables/use-popover.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-popover.md"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-popover.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
       "meta": {
         "docs.category": "composables",
         "docs.categoryLabel": "Composables"

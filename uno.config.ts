@@ -9,6 +9,9 @@ export default defineConfig<Theme>({
         card: {
           bg: 'neutral.3',
         },
+        popover: {
+          bg: 'neutral.2',
+        },
         scrollbar: {
           size: '6px',
           color: 'neutral.3',
