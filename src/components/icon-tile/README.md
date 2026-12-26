@@ -16,7 +16,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/icon-tile
 | --------- | --------------------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
 | `as`      | 渲染为的元素或组件（Reka UI `Primitive`）     | `AsTag \| Component`                                                                | `'span'`    |
 | `asChild` | 合并到子元素上渲染（Reka UI composition）     | `boolean`                                                                           | `false`     |
-| `variant` | 外观变体                                      | `'solid' \| 'soft' \| 'outline' \| 'frame' \| 'inverse'`                            | `'solid'`   |
+| `variant` | 外观变体                                      | `'solid' \| 'soft' \| 'outline' \| 'frame' \| 'inverted'`                           | `'solid'`   |
 | `color`   | 语义色                                        | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'` |
 | `size`    | 尺寸                                          | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                              | `'md'`      |
 | `icon`    | 方块里的图标（Iconify）。提供默认插槽时不渲染 | `IconName`                                                                          | —           |

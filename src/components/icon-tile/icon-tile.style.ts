@@ -8,7 +8,7 @@ export const useIconTileStyle = createVariants({
   },
 
   variants: {
-    variant: { solid: '', soft: '', outline: '', frame: '', inverse: '' },
+    variant: { solid: '', soft: '', outline: '', frame: '', inverted: '' },
     color: { default: '', accent: '', neutral: '', info: '', success: '', warning: '', error: '' },
     size: {
       xs: { root: 'size-6' },
@@ -20,11 +20,11 @@ export const useIconTileStyle = createVariants({
   },
 
   compoundVariants: [
-    { variant: ['solid', 'soft', 'outline', 'inverse'], size: 'xs', class: { icon: 'size-3' } },
-    { variant: ['solid', 'soft', 'outline', 'inverse'], size: 'sm', class: { icon: 'size-4' } },
-    { variant: ['solid', 'soft', 'outline', 'inverse'], size: 'md', class: { icon: 'size-4.5' } },
-    { variant: ['solid', 'soft', 'outline', 'inverse'], size: 'lg', class: { icon: 'size-6' } },
-    { variant: ['solid', 'soft', 'outline', 'inverse'], size: 'xl', class: { icon: 'size-7' } },
+    { variant: ['solid', 'soft', 'outline', 'inverted'], size: 'xs', class: { icon: 'size-3' } },
+    { variant: ['solid', 'soft', 'outline', 'inverted'], size: 'sm', class: { icon: 'size-4' } },
+    { variant: ['solid', 'soft', 'outline', 'inverted'], size: 'md', class: { icon: 'size-4.5' } },
+    { variant: ['solid', 'soft', 'outline', 'inverted'], size: 'lg', class: { icon: 'size-6' } },
+    { variant: ['solid', 'soft', 'outline', 'inverted'], size: 'xl', class: { icon: 'size-7' } },
 
     { variant: 'frame', size: 'xs', class: { icon: 'size-2' } },
     { variant: 'frame', size: 'sm', class: { icon: 'size-3' } },
@@ -85,14 +85,14 @@ export const useIconTileStyle = createVariants({
     { variant: 'frame', color: 'error', class: { root: 'box-error-frame' } },
     // #endregion
 
-    // #region inverse
-    { variant: 'inverse', color: 'default', class: { root: 'bg-text-inverted text-bg-inverted' } },
-    { variant: 'inverse', color: 'accent', class: { root: 'box-accent-inverse' } },
-    { variant: 'inverse', color: 'neutral', class: { root: 'box-neutral-inverse' } },
-    { variant: 'inverse', color: 'info', class: { root: 'box-info-inverse' } },
-    { variant: 'inverse', color: 'success', class: { root: 'box-success-inverse' } },
-    { variant: 'inverse', color: 'warning', class: { root: 'box-warning-inverse' } },
-    { variant: 'inverse', color: 'error', class: { root: 'box-error-inverse' } },
+    // #region inverted
+    { variant: 'inverted', color: 'default', class: { root: 'bg-text-inverted text-bg-inverted' } },
+    { variant: 'inverted', color: 'accent', class: { root: 'box-accent-inverted' } },
+    { variant: 'inverted', color: 'neutral', class: { root: 'box-neutral-inverted' } },
+    { variant: 'inverted', color: 'info', class: { root: 'box-info-inverted' } },
+    { variant: 'inverted', color: 'success', class: { root: 'box-success-inverted' } },
+    { variant: 'inverted', color: 'warning', class: { root: 'box-warning-inverted' } },
+    { variant: 'inverted', color: 'error', class: { root: 'box-error-inverted' } },
     // #endregion
   ],
 

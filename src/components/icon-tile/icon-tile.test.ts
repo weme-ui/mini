@@ -48,11 +48,11 @@ describe('icon-tile', () => {
     expect(useIconTileStyle({ variant: 'frame', color: 'success' }).root()).toContain(
       'box-success-frame',
     )
-    expect(useIconTileStyle({ variant: 'inverse', color: 'default' }).root()).toContain(
+    expect(useIconTileStyle({ variant: 'inverted', color: 'default' }).root()).toContain(
       'bg-text-inverted',
     )
-    expect(useIconTileStyle({ variant: 'inverse', color: 'warning' }).root()).toContain(
-      'box-warning-inverse',
+    expect(useIconTileStyle({ variant: 'inverted', color: 'warning' }).root()).toContain(
+      'box-warning-inverted',
     )
   })
 

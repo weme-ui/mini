@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import IconTile from '../icon-tile.vue'
 
-const variants = ['solid', 'soft', 'outline', 'frame', 'inverse'] as const
+const variants = ['solid', 'soft', 'outline', 'frame', 'inverted'] as const
 const colors = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 'error'] as const
 </script>
 
