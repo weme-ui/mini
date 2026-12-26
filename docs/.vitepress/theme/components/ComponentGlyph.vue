@@ -415,6 +415,18 @@ defineProps<{
       </div>
     </div>
 
+    <div v-else-if="name === 'pagination'" class="g-pager">
+      <span class="g-pager-btn">
+        <i class="g-pager-chevron is-prev" />
+      </span>
+      <i class="g-bar is-sm" />
+      <i class="g-bar is-sm g-bar-on" />
+      <i class="g-bar is-sm" />
+      <span class="g-pager-btn">
+        <i class="g-pager-chevron is-next" />
+      </span>
+    </div>
+
     <div v-else-if="name === 'navigation-menu'" class="g-nav">
       <i class="g-bar is-sm is-soft" />
       <i class="g-bar is-lg g-bar-on" />
@@ -1474,6 +1486,38 @@ defineProps<{
   margin-top: auto;
 }
 
+.g-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.g-pager-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.45rem;
+  background: var(--shell);
+}
+
+.g-pager-chevron {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.g-pager-chevron.is-prev {
+  transform: rotate(135deg) translate(-1px, -1px);
+}
+
+.g-pager-chevron.is-next {
+  transform: rotate(-45deg) translate(-1px, -1px);
+}
+
 .g-crumb {
   display: flex;
   align-items: center;
@@ -1481,9 +1525,20 @@ defineProps<{
 }
 
 .g-crumb-sep {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
   width: 0.45rem;
   height: 0.7rem;
-  border-right: 1.5px solid var(--ink-soft);
+}
+
+.g-crumb-sep::before {
+  content: '';
+  width: 1.5px;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--ink-soft);
   transform: rotate(18deg);
 }
 
