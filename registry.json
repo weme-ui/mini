@@ -763,8 +763,8 @@
         }
       },
       "meta": {
-        "docs.category": "general",
-        "docs.categoryLabel": "General"
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
       }
     },
     {
