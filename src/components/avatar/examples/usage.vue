@@ -4,6 +4,10 @@ import Avatar from '../avatar.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Avatar alt="A" />
+    <Avatar alt="LC" />
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-highlighted">Lin Chen</span>
+      <span class="text-xs text-muted">Finance approver</span>
+    </div>
   </div>
 </template>
