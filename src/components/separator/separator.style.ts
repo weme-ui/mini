@@ -15,7 +15,7 @@ export const useSeparatorStyle = createVariants({
       dotted: { line: 'b-dotted' },
       gradient: {},
     },
-    color: { default: '', elevated: '', inverse: '' },
+    color: { default: '', elevated: '', inverted: '' },
     orientation: {
       horizontal: { line: 'w-full h-px' },
       vertical: { line: 'w-px h-full' },
@@ -35,7 +35,7 @@ export const useSeparatorStyle = createVariants({
       class: { line: 'b-elevated' },
     },
     {
-      color: 'inverse',
+      color: 'inverted',
       variant: ['solid', 'dashed', 'dotted'],
       class: { line: 'b-inverted' },
     },
@@ -59,7 +59,7 @@ export const useSeparatorStyle = createVariants({
       class: { line: 'via-border-elevated' },
     },
     {
-      color: 'inverse',
+      color: 'inverted',
       variant: 'gradient',
       labelPosition: 'none',
       class: { line: 'via-border-inverted' },
@@ -78,7 +78,7 @@ export const useSeparatorStyle = createVariants({
       class: { line: 'from-border-elevated' },
     },
     {
-      color: 'inverse',
+      color: 'inverted',
       variant: 'gradient',
       labelPosition: 'start',
       class: { line: 'from-border-inverted' },
@@ -97,7 +97,7 @@ export const useSeparatorStyle = createVariants({
       class: { line: 'to-border-elevated' },
     },
     {
-      color: 'inverse',
+      color: 'inverted',
       variant: 'gradient',
       labelPosition: 'end',
       class: { line: 'to-border-inverted' },

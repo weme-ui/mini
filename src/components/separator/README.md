@@ -18,7 +18,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/separator
 | `decorative`    | 传给 Reka UI `Separator`。没有 `label` 时根节点仍是 `role="separator"`。有 `label` 时内侧分隔线始终是装饰 | `boolean`                                       | —              |
 | `orientation`   | 方向                                                                                                      | `'horizontal' \| 'vertical'`                    | `'horizontal'` |
 | `variant`       | 线条样式                                                                                                  | `'solid' \| 'dashed' \| 'dotted' \| 'gradient'` | `'solid'`      |
-| `color`         | 线条颜色                                                                                                  | `'default' \| 'elevated' \| 'inverse'`          | `'default'`    |
+| `color`         | 线条颜色                                                                                                  | `'default' \| 'elevated' \| 'inverted'`         | `'default'`    |
 | `label`         | 中间文案；同时写到外层 `aria-label`。有值才走带标签的结构                                                 | `string`                                        | —              |
 | `labelPosition` | 标签位置。没有 `label` 时按 `'none'` 处理                                                                 | `'none' \| 'start' \| 'end' \| 'center'`        | `'center'`     |
 | `class`         | 根节点额外 class                                                                                          | `any`                                           | —              |

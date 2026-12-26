@@ -36,12 +36,12 @@ describe('separator', () => {
       'via-border',
     )
     expect(useSeparatorStyle({ color: 'elevated' }).line()).toContain('b-elevated')
-    expect(useSeparatorStyle({ color: 'inverse' }).line()).toContain('b-inverted')
+    expect(useSeparatorStyle({ color: 'inverted' }).line()).toContain('b-inverted')
     expect(
       useSeparatorStyle({ color: 'elevated', variant: 'gradient', labelPosition: 'none' }).line(),
     ).toContain('via-border-elevated')
     expect(
-      useSeparatorStyle({ color: 'inverse', variant: 'gradient', labelPosition: 'none' }).line(),
+      useSeparatorStyle({ color: 'inverted', variant: 'gradient', labelPosition: 'none' }).line(),
     ).toContain('via-border-inverted')
 
     const vertical = useSeparatorStyle({ orientation: 'vertical', labelPosition: 'none' })

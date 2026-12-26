@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import Separator from '../separator.vue'
 
-const colors = ['default', 'elevated', 'inverse'] as const
+const colors = ['default', 'elevated', 'inverted'] as const
 </script>
 
 <template>
