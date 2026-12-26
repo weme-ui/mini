@@ -22,7 +22,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/button-group
 | `loop`                      | 方向键走到尽头后是否绕回                                  | `boolean`                                                                           | `false`        |
 | `orientation`               | 排列方向；同时决定方向键轴向                              | `'horizontal' \| 'vertical'`                                                        | `'horizontal'` |
 | `preventScrollOnEntryFocus` | 进入组时是否阻止滚动到焦点项                              | `boolean`                                                                           | `false`        |
-| `variant`                   | 传给子按钮的外观；子按钮自己写了 `variant` 时以子按钮为准 | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'plain' \| 'inverse'`                 | `'outline'`    |
+| `variant`                   | 传给子按钮的外观；子按钮自己写了 `variant` 时以子按钮为准 | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'plain' \| 'inverted'`                | `'outline'`    |
 | `color`                     | 传给子按钮的语义色；子按钮自己写了 `color` 时以子按钮为准 | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'`    |
 | `size`                      | 传给子按钮的尺寸；始终用组上的值                          | `'xs' \| 'sm' \| 'md' \| 'lg'`                                                      | `'md'`         |
 | `gap`                       | 子按钮间距；`'none'` 时贴在一起，并关掉按下缩放           | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg'`                                            | `'md'`         |

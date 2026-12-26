@@ -2,7 +2,7 @@
 import Button from '../../button/button.vue'
 import ButtonGroup from '../button-group.vue'
 
-const variants = ['solid', 'soft', 'outline', 'ghost', 'plain', 'inverse'] as const
+const variants = ['solid', 'soft', 'outline', 'ghost', 'plain', 'inverted'] as const
 </script>
 
 <template>
