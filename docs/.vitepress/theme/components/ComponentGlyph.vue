@@ -427,6 +427,16 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'popover'" class="g-tooltip g-popover">
+      <span class="g-tooltip-bubble">
+        <i class="g-bar is-lg" />
+        <i class="g-bar is-md is-soft" />
+      </span>
+      <span class="g-pill is-ghost">
+        <i class="g-bar is-sm" />
+      </span>
+    </div>
+
     <div v-else-if="name === 'navigation-menu'" class="g-nav">
       <i class="g-bar is-sm is-soft" />
       <i class="g-bar is-lg g-bar-on" />
@@ -1163,6 +1173,15 @@ defineProps<{
   border-bottom: 1px solid var(--edge);
   background: var(--shell);
   transform: translateX(-50%) rotate(45deg);
+}
+
+.g-popover .g-tooltip-bubble {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 6.4rem;
+  height: 2.6rem;
+  padding: 0.45rem 0.55rem;
 }
 
 .g-dot-lg {
