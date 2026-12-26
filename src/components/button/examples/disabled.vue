@@ -4,6 +4,6 @@ import Button from '../button.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Button label="Disabled" disabled />
+    <Button label="Refund payment" disabled />
   </div>
 </template>

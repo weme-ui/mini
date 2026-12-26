@@ -4,7 +4,12 @@ import Button from '../button.vue'
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Button label="Loading" loading />
-    <Button label="Saving" loading loading-label="Saving…" />
+    <Button label="Publish invoice" loading />
+    <Button
+      label="Send reminder"
+      loading
+      loading-label="Sending…"
+      loading-icon="ri:mail-send-line"
+    />
   </div>
 </template>
