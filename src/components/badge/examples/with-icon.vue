@@ -4,7 +4,7 @@ import Badge from '../badge.vue'
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Badge label="Add" icon="ri:add-line" />
-    <Badge icon="ri:heart-line" aria-label="Favorite" />
+    <Badge label="Verified" icon="ri:shield-check-line" color="success" variant="soft" />
+    <Badge icon="ri:attachment-2" aria-label="Has attachment" />
   </div>
 </template>

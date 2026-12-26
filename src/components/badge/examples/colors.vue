@@ -1,20 +1,25 @@
 <script lang="ts" setup>
 import Badge from '../badge.vue'
 
-const variants = ['solid', 'soft', 'outline', 'inverted'] as const
-const colors = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 'error'] as const
+const badges = [
+  { color: 'default', label: 'Draft' },
+  { color: 'accent', label: 'Featured' },
+  { color: 'neutral', label: 'Archived' },
+  { color: 'info', label: 'Sent' },
+  { color: 'success', label: 'Paid' },
+  { color: 'warning', label: 'Due soon' },
+  { color: 'error', label: 'Failed' },
+] as const
 </script>
 
 <template>
-  <div class="grid grid-cols-7 gap-3 place-items-center">
-    <template v-for="variant in variants" :key="variant">
-      <Badge
-        v-for="color in colors"
-        :key="color"
-        :label="color"
-        :color="color"
-        :variant="variant"
-      />
-    </template>
+  <div class="flex flex-wrap gap-3 items-center">
+    <Badge
+      v-for="badge in badges"
+      :key="badge.color"
+      :color="badge.color"
+      :label="badge.label"
+      variant="soft"
+    />
   </div>
 </template>
