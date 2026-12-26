@@ -4,6 +4,10 @@ import Empty from '../empty.vue'
 
 <template>
   <div class="flex items-center gap-3 w-full min-h-48">
-    <Empty icon="ri:inbox-line" title="No items" description="Nothing here yet." />
+    <Empty
+      :icon="{ icon: 'ri:search-line', variant: 'soft', color: 'neutral', size: 'lg' }"
+      title="No matching customers"
+      description="Try a company name, tax ID, or billing email."
+    />
   </div>
 </template>
