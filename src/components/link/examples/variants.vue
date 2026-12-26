@@ -11,7 +11,7 @@ const variants = ['default', 'underline'] as const
       :key="variant"
       to="/mini/components"
       :variant="variant"
-      :label="variant"
+      label="View invoice"
     />
   </div>
 </template>
