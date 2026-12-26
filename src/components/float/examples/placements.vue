@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import Avatar from '~/components/avatar/avatar.vue'
+import Chip from '~/components/chip/chip.vue'
 import Float from '../float.vue'
 
 const placements = [
@@ -17,9 +19,9 @@ const placements = [
 <template>
   <div class="gap-6 grid grid-cols-3 justify-items-center">
     <div v-for="placement in placements" :key="placement" class="relative">
-      <div class="rounded bg-muted size-12" />
+      <Avatar alt="LC" size="lg" />
       <Float :placement="placement">
-        <span class="rounded-full bg-accent size-2.5" :aria-label="placement" />
+        <Chip variant="success" :aria-label="`Lin Chen ${placement}`" />
       </Float>
     </div>
   </div>
