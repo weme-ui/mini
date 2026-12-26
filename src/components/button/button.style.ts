@@ -8,7 +8,7 @@ export const useButtonStyle = createVariants({
   },
 
   variants: {
-    variant: { solid: '', soft: '', outline: '', ghost: '', plain: '', inverse: '' },
+    variant: { solid: '', soft: '', outline: '', ghost: '', plain: '', inverted: '' },
     color: { default: '', accent: '', neutral: '', info: '', success: '', warning: '', error: '' },
     size: {
       xs: { root: 'h-5 text-xs', icon: 'size-3' },
@@ -78,7 +78,7 @@ export const useButtonStyle = createVariants({
       },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'default',
       class: {
         root: 'text-bg-inverted bg-text-inverted hover:(text-highlighted bg-elevated) focus-visible:(outline-accent-7 z-raised)',
@@ -113,9 +113,9 @@ export const useButtonStyle = createVariants({
       class: { root: 'btn-accent-plain' },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'accent',
-      class: { root: 'btn-accent-inverse' },
+      class: { root: 'btn-accent-inverted' },
     },
     // #endregion accent
 
@@ -146,9 +146,9 @@ export const useButtonStyle = createVariants({
       class: { root: 'btn-neutral-plain' },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'neutral',
-      class: { root: 'btn-neutral-inverse' },
+      class: { root: 'btn-neutral-inverted' },
     },
     // #endregion neutral
 
@@ -179,9 +179,9 @@ export const useButtonStyle = createVariants({
       class: { root: 'btn-info-plain' },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'info',
-      class: { root: 'btn-info-inverse' },
+      class: { root: 'btn-info-inverted' },
     },
     // #endregion info
 
@@ -212,9 +212,9 @@ export const useButtonStyle = createVariants({
       class: { root: 'btn-error-plain' },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'error',
-      class: { root: 'btn-error-inverse' },
+      class: { root: 'btn-error-inverted' },
     },
     // #endregion error
 
@@ -245,9 +245,9 @@ export const useButtonStyle = createVariants({
       class: { root: 'btn-success-plain' },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'success',
-      class: { root: 'btn-success-inverse' },
+      class: { root: 'btn-success-inverted' },
     },
     // #endregion success
 
@@ -278,9 +278,9 @@ export const useButtonStyle = createVariants({
       class: { root: 'btn-warning-plain' },
     },
     {
-      variant: 'inverse',
+      variant: 'inverted',
       color: 'warning',
-      class: { root: 'btn-warning-inverse' },
+      class: { root: 'btn-warning-inverted' },
     },
     // #endregion warning
   ],

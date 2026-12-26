@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import Button from '../button.vue'
 
-const variants = ['solid', 'soft', 'outline', 'ghost', 'plain', 'inverse'] as const
+const variants = ['solid', 'soft', 'outline', 'ghost', 'plain', 'inverted'] as const
 const colors = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 'error'] as const
 </script>
 

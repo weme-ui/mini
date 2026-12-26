@@ -16,7 +16,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/button
 | -------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------ |
 | `as`           | 渲染为的元素或组件（Reka UI `Primitive`）  | `AsTag \| Component`                                                                | `'button'`         |
 | `asChild`      | 合并到子元素上渲染（Reka UI composition）  | `boolean`                                                                           | `false`            |
-| `variant`      | 外观变体                                   | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'plain' \| 'inverse'`                 | `'solid'`          |
+| `variant`      | 外观变体                                   | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'plain' \| 'inverted'`                | `'solid'`          |
 | `color`        | 语义色                                     | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'`        |
 | `size`         | 尺寸                                       | `'xs' \| 'sm' \| 'md' \| 'lg'`                                                      | `'md'`             |
 | `type`         | 原生 button 类型                           | `'button' \| 'submit' \| 'reset'`                                                   | `'button'`         |

@@ -96,7 +96,7 @@ export default <UserExtendUnoConfig<Theme>>{
     ],
 
     [
-      /^btn-(.+)-inverse$/,
+      /^btn-(.+)-inverted$/,
       ([, color]) => {
         if (hasParseableColor(color)) {
           const classNames: string[] = [
@@ -112,7 +112,7 @@ export default <UserExtendUnoConfig<Theme>>{
           return classNames.join(' ')
         }
       },
-      { autocomplete: `btn-$colors-inverse` },
+      { autocomplete: `btn-$colors-inverted` },
     ],
   ],
 }
