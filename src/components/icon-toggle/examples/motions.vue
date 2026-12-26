@@ -2,39 +2,28 @@
 import { ref } from 'vue'
 import IconToggle from '../icon-toggle.vue'
 
-const like = ref(false)
-const backward = ref(false)
-const forward = ref(false)
+const pinned = ref(false)
+const collapsed = ref(false)
+const expanded = ref(false)
 </script>
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <button type="button" @click="like = !like">
+    <button type="button" aria-label="Pin invoice" @click="pinned = !pinned">
       <IconToggle
-        :active="like"
-        default-icon="ri:heart-line"
-        active-icon="ri:heart-fill"
-        aria-label="Heart"
-        class="data-[active]:text-ruby"
+        :active="pinned"
+        default-icon="ri:pushpin-line"
+        active-icon="ri:pushpin-fill"
+        class="data-[active]:text-accent"
       />
     </button>
 
-    <button type="button" @click="backward = !backward">
-      <IconToggle
-        :active="backward"
-        motion="backward"
-        default-icon="mingcute:left-line"
-        aria-label="Backward"
-      />
+    <button type="button" aria-label="Previous invoice" @click="collapsed = !collapsed">
+      <IconToggle :active="collapsed" motion="backward" default-icon="ri:arrow-left-s-line" />
     </button>
 
-    <button type="button" @click="forward = !forward">
-      <IconToggle
-        :active="forward"
-        motion="forward"
-        default-icon="mingcute:right-line"
-        aria-label="Forward"
-      />
+    <button type="button" aria-label="Next invoice" @click="expanded = !expanded">
+      <IconToggle :active="expanded" motion="forward" default-icon="ri:arrow-right-s-line" />
     </button>
   </div>
 </template>

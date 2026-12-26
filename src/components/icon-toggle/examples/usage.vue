@@ -2,17 +2,16 @@
 import { ref } from 'vue'
 import IconToggle from '../icon-toggle.vue'
 
-const active = ref(false)
+const saved = ref(false)
 </script>
 
 <template>
   <div class="flex items-center gap-3">
-    <button type="button" @click="active = !active">
+    <button type="button" aria-label="Save invoice" @click="saved = !saved">
       <IconToggle
-        :active="active"
-        default-icon="ri:heart-line"
-        active-icon="ri:heart-fill"
-        aria-label="Heart"
+        :active="saved"
+        default-icon="ri:bookmark-line"
+        active-icon="ri:bookmark-fill"
         class="data-[active]:text-accent"
       />
     </button>
