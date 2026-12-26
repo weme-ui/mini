@@ -1745,6 +1745,90 @@
       }
     },
     {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Navigates between pages of a list.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/pagination/pagination.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/pagination/pagination.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/pagination/pagination.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/pagination/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/placement.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/simple.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/show-total.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/show-more-controls.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/pagination/examples/slots.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/pagination/pagination.test.ts"
+        }
+      ],
+      "dependencies": ["vue-router"],
+      "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "navigation",
+        "docs.categoryLabel": "Navigation"
+      }
+    },
+    {
       "name": "use-kbd",
       "title": "useKbd",
       "description": "Maps key names to display symbols.",
