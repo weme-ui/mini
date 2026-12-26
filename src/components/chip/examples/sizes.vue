@@ -6,6 +6,6 @@ const sizes = ['sm', 'md', 'lg'] as const
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Chip v-for="size in sizes" :key="size" :size="size" :label="size" />
+    <Chip v-for="size in sizes" :key="size" :size="size" label="Online" variant="success" />
   </div>
 </template>
