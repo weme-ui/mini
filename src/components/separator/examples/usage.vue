@@ -3,9 +3,9 @@ import Separator from '../separator.vue'
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 w-48">
-    <span>Above</span>
+  <div class="flex flex-col gap-3 w-64">
+    <span class="text-sm">Invoice details</span>
     <Separator />
-    <span>Below</span>
+    <span class="text-sm text-muted">Payment history</span>
   </div>
 </template>

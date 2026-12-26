@@ -3,8 +3,8 @@ import Separator from '../separator.vue'
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 w-48">
+  <div class="flex flex-col gap-3 w-64">
     <Separator label="OR" />
-    <Separator label="OR">or</Separator>
+    <Separator label="Continue with"> Continue with SSO </Separator>
   </div>
 </template>

@@ -5,11 +5,11 @@ const positions = ['start', 'center', 'end'] as const
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 w-48">
+  <div class="flex flex-col gap-3 w-64">
     <Separator
       v-for="labelPosition in positions"
       :key="labelPosition"
-      label="OR"
+      label="Payment methods"
       :label-position="labelPosition"
     />
   </div>
