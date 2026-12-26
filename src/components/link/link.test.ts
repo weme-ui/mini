@@ -47,7 +47,7 @@ describe('link', () => {
     expect(useLinkStyle({ color: 'success' })).toContain('anchor-success')
     expect(useLinkStyle({ color: 'warning' })).toContain('anchor-warning')
     expect(useLinkStyle({ color: 'error' })).toContain('anchor-error')
-    expect(useLinkStyle({ color: 'inverse' })).toContain('text-inverted')
+    expect(useLinkStyle({ color: 'inverted' })).toContain('text-inverted')
   })
 
   it('skips color classes when unstyled is true', () => {

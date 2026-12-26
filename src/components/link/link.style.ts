@@ -17,7 +17,7 @@ export const useLinkStyle = createVariants({
       success: '',
       warning: '',
       error: '',
-      inverse: '',
+      inverted: '',
     },
     unstyled: { true: '' },
   },
@@ -30,7 +30,7 @@ export const useLinkStyle = createVariants({
     { color: 'success', unstyled: false, class: 'anchor-success' },
     { color: 'warning', unstyled: false, class: 'anchor-warning' },
     { color: 'error', unstyled: false, class: 'anchor-error' },
-    { color: 'inverse', unstyled: false, class: 'text-inverted hover:text-inverted/80' },
+    { color: 'inverted', unstyled: false, class: 'text-inverted hover:text-inverted/80' },
   ],
 
   defaultVariants: {
