@@ -6,6 +6,6 @@ const sizes = ['sm', 'md', 'lg'] as const
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Kbd v-for="size in sizes" :key="size" :size="size" value="K" />
+    <Kbd v-for="size in sizes" :key="size" :size="size" value="meta_k" />
   </div>
 </template>

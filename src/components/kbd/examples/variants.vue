@@ -6,6 +6,6 @@ const variants = ['soft', 'plain'] as const
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Kbd v-for="variant in variants" :key="variant" :variant="variant" value="K" />
+    <Kbd v-for="variant in variants" :key="variant" :variant="variant" value="escape" />
   </div>
 </template>
