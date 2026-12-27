@@ -5,7 +5,7 @@ import Popover from '../popover.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Popover as-child mode="hover">
+    <Popover as-child mode="hover" side="top">
       <Button label="Hover" />
       <template #content>
         <div class="p-3 text-sm">Last edited 2 hours ago.</div>

@@ -29,11 +29,10 @@ const emits = defineEmits<PopoverEmits>()
 const delegated =
   props.mode === 'click'
     ? reactivePick(props, 'defaultOpen', 'open', 'openDelay', 'closeDelay')
-    : reactivePick(props, 'defaultOpen', 'open', 'modal')
+    : reactivePick(props, 'defaultOpen', 'open', 'modal', 'openDelay', 'closeDelay')
 const forwarded = useForwardPropsEmits(delegated, emits)
 
 const open = ref(false)
-const arrowProps = toRef(() => props.arrow as PopoverArrowProps)
 const portalProps = toRef(() => props.portal)
 const contentProps = toRef(
   () =>
@@ -115,8 +114,8 @@ const ui = usePopoverStyle()
             <slot name="content" v-bind="close ? { close } : {}" />
 
             <Component.Arrow
-              v-if="!!arrow"
-              v-bind="arrowProps"
+              v-if="arrow !== false"
+              v-bind="typeof arrow === 'object' ? arrow : {}"
               :class="cn(ui.arrow(), props.ui?.arrow)"
             />
           </Motion>
