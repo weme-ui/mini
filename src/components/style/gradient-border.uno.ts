@@ -29,9 +29,21 @@ export default <UserExtendUnoConfig<Theme>>{
     [
       /^gradient-content-(.+)$/,
       ([, variant]) => {
-        const isOpacity = !isNaN(Number(variant)) && !isNaN(parseFloat(variant))
-        if (isOpacity) {
-          return `[--gradient-content-opacity:${variant}%]`
+        const opacity = typeof variant === 'number' ? variant : Number(variant)
+        const isNumericOpacity =
+          (typeof variant === 'number' || (typeof variant === 'string' && variant !== '')) &&
+          Number.isFinite(opacity) &&
+          opacity >= 0 &&
+          opacity <= 100
+        const isOpacityToken = typeof variant === 'string' && variant.endsWith('opacity')
+        if (isNumericOpacity) {
+          return `[--gradient-content-opacity:${opacity}%]`
+        }
+        if (isOpacityToken) {
+          if (!/^[\w-]+$/.test(variant)) {
+            return
+          }
+          return `[--gradient-content-opacity:var(--${variant})]`
         }
 
         if (!/^[\w-]+$/.test(variant)) {
