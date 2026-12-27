@@ -437,6 +437,21 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'alert-dialog'" class="g-root g-mini g-alert-dialog">
+      <div class="g-row is-stack">
+        <i class="g-bar is-60" />
+        <i class="g-bar is-soft is-80" />
+      </div>
+      <div class="g-alert-dialog-actions">
+        <span class="g-pill is-ghost">
+          <i class="g-bar is-sm" />
+        </span>
+        <span class="g-pill is-fill">
+          <i class="g-bar is-sm" />
+        </span>
+      </div>
+    </div>
+
     <div v-else-if="name === 'navigation-menu'" class="g-nav">
       <i class="g-bar is-sm is-soft" />
       <i class="g-bar is-lg g-bar-on" />
@@ -1141,6 +1156,17 @@ defineProps<{
 .g-card-action {
   width: 40%;
   background: var(--fill);
+}
+
+.g-alert-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.g-alert-dialog-actions .g-pill {
+  width: 3.1rem;
 }
 
 .g-tooltip {
