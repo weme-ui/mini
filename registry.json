@@ -1902,6 +1902,11 @@
       ],
       "dependencies": ["motion-v"],
       "registryDependencies": ["use-popover"],
+      "cssVars": {
+        "popover": {
+          "bg": "neutral.2"
+        }
+      },
       "meta": {
         "docs.category": "overlay",
         "docs.categoryLabel": "Overlay"
@@ -1979,6 +1984,83 @@
         "tooltip": {
           "bg": "neutral.5",
           "color": "neutral.12"
+        }
+      },
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "Asks for confirmation before a destructive or irreversible action.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/alert-dialog/alert-dialog.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/alert-dialog/alert-dialog.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/alert-dialog/alert-dialog.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/alert-dialog/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert-dialog/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert-dialog/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert-dialog/examples/status.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert-dialog/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert-dialog/examples/overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/alert-dialog/examples/dismissible.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/alert-dialog/alert-dialog.test.ts"
+        }
+      ],
+      "registryDependencies": ["button", "icon"],
+      "cssVars": {
+        "alert-dialog": {
+          "bg": "neutral.3",
+          "content": "neutral.2",
+          "opacity": "40%",
+          "border": "neutral.5",
+          "overlay": "neutral.6"
         }
       },
       "meta": {

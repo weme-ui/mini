@@ -1,0 +1,191 @@
+import { flushPromises, mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { axe } from 'vitest-axe'
+import { nextTick } from 'vue'
+import { useAlertDialogStyle } from './alert-dialog.style'
+import AlertDialog from './alert-dialog.vue'
+
+function contentEl() {
+  return document.body.querySelector('[role="alertdialog"]')
+}
+
+async function settle() {
+  await nextTick()
+  await flushPromises()
+  await nextTick()
+}
+
+describe('alert-dialog', () => {
+  it('applies default slot classes', () => {
+    const ui = useAlertDialogStyle({})
+    expect(ui.base()).toContain('gradient-border-vertical')
+    expect(ui.base()).toContain('gradient-content-(alert-dialog-bg alert-dialog-opacity)')
+    expect(ui.base()).toContain('z-modal')
+    expect(ui.content()).toContain('bg-alert-dialog-content')
+    expect(ui.content()).toContain('b-b-alert-dialog-border')
+    expect(ui.icon()).toContain('size-4')
+    expect(ui.icon()).toContain('text-highlighted')
+    expect(ui.title()).toContain('text-(base highlighted)')
+    expect(ui.description()).toContain('text-(xs subtle)')
+    expect(ui.actions()).toContain('justify-end')
+    expect(ui.overlay()).toContain('bg-alert-dialog-overlay/80')
+    expect(ui.overlay()).toContain('z-overlay')
+  })
+
+  it('applies variant icon colors', () => {
+    expect(useAlertDialogStyle({ variant: 'default' }).icon()).toContain('text-highlighted')
+    expect(useAlertDialogStyle({ variant: 'accent' }).icon()).toContain('text-accent')
+    expect(useAlertDialogStyle({ variant: 'neutral' }).icon()).toContain('text-neutral')
+    expect(useAlertDialogStyle({ variant: 'info' }).icon()).toContain('text-info')
+    expect(useAlertDialogStyle({ variant: 'success' }).icon()).toContain('text-success')
+    expect(useAlertDialogStyle({ variant: 'warning' }).icon()).toContain('text-warning')
+    expect(useAlertDialogStyle({ variant: 'error' }).icon()).toContain('text-error')
+  })
+
+  describe('given an alert dialog', () => {
+    it('renders a trigger, data-slot, and has no accessibility violations', async () => {
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          title: 'Delete invoice?',
+          description: 'INV-2048 will be removed.',
+          cancelText: 'Cancel',
+          actionText: 'Delete',
+        },
+        slots: { default: 'Delete' },
+      })
+
+      const trigger = wrapper.get('[data-slot="alert-dialog"]')
+      expect(trigger.attributes('aria-haspopup')).toBe('dialog')
+      expect(trigger.attributes('aria-expanded')).toBe('false')
+      expect(trigger.text()).toContain('Delete')
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+      wrapper.unmount()
+    })
+
+    it('opens content on trigger click', async () => {
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          title: 'Delete invoice?',
+          description: 'INV-2048 will be removed.',
+          cancelText: 'Cancel',
+          actionText: 'Delete',
+        },
+        slots: { default: 'Delete' },
+      })
+
+      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await settle()
+
+      const content = contentEl()
+      expect(content).not.toBeNull()
+      expect(content?.textContent).toContain('Delete invoice?')
+      expect(content?.textContent).toContain('INV-2048 will be removed.')
+      expect(content?.className).toContain('gradient-border-vertical')
+      expect(wrapper.get('[data-slot="alert-dialog"]').attributes('aria-expanded')).toBe('true')
+      wrapper.unmount()
+    })
+
+    it('emits confirm when the action button is clicked', async () => {
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          title: 'Delete invoice?',
+          cancelText: 'Cancel',
+          actionText: 'Delete',
+        },
+        slots: { default: 'Open' },
+      })
+
+      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await settle()
+
+      const action = [...document.body.querySelectorAll('button')].find(
+        (button) => button.textContent?.trim() === 'Delete',
+      )
+      expect(action).toBeTruthy()
+      action?.click()
+      await settle()
+
+      expect(wrapper.emitted('confirm')).toBeTruthy()
+      wrapper.unmount()
+    })
+
+    it('closes when the cancel button is clicked', async () => {
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          title: 'Delete invoice?',
+          cancelText: 'Cancel',
+          actionText: 'Delete',
+        },
+        slots: { default: 'Delete' },
+      })
+
+      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await settle()
+
+      const cancel = [...document.body.querySelectorAll('button')].find(
+        (button) => button.textContent?.trim() === 'Cancel',
+      )
+      expect(cancel).toBeTruthy()
+      cancel?.click()
+      await settle()
+
+      expect(contentEl()).toBeNull()
+      wrapper.unmount()
+    })
+
+    it('puts class on the trigger', () => {
+      const wrapper = mount(AlertDialog, {
+        props: { class: 'is-extra', title: 'Title' },
+        slots: { default: 'Open' },
+      })
+
+      expect(wrapper.get('[data-slot="alert-dialog"]').classes()).toContain('is-extra')
+      wrapper.unmount()
+    })
+
+    it('uses the status icon and error color', async () => {
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          status: 'error',
+          title: 'Delete invoice?',
+          cancelText: 'Cancel',
+          actionText: 'Delete',
+        },
+        slots: { default: 'Delete' },
+      })
+
+      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await settle()
+
+      const icon = contentEl()?.querySelector('[data-slot="icon"]')
+      expect(icon).not.toBeNull()
+      expect(icon?.className).toContain('text-error')
+      wrapper.unmount()
+    })
+
+    it('emits close:prevent when dismissible is omitted and Escape is pressed', async () => {
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          title: 'Stay here?',
+          cancelText: 'Cancel',
+          actionText: 'Leave',
+        },
+        slots: { default: 'Open' },
+      })
+
+      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await settle()
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await settle()
+
+      expect(wrapper.emitted('close:prevent')).toBeTruthy()
+      wrapper.unmount()
+    })
+  })
+})

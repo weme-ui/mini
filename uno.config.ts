@@ -6,6 +6,13 @@ export default defineConfig<Theme>({
   presets: [
     presetWemeUI({
       cssVars: {
+        'alert-dialog': {
+          bg: 'neutral.3',
+          content: 'neutral.2',
+          opacity: '40%',
+          border: 'neutral.5',
+          overlay: 'neutral.6',
+        },
         card: {
           bg: 'neutral.3',
         },
