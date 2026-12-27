@@ -11,9 +11,10 @@ import {
   AlertDialogDescription,
   AlertDialogCancel,
   AlertDialogAction,
+  VisuallyHidden,
   useForwardPropsEmits,
 } from 'reka-ui'
-import { computed, toRef } from 'vue'
+import { computed, toRef, useAttrs, useSlots } from 'vue'
 import { cn } from '~/utils/styles'
 import Button from '../button/button.vue'
 import Icon from '../icon/icon.vue'
@@ -28,8 +29,23 @@ const emits = defineEmits<AlertDialogEmits>()
 const delegated = reactivePick(props, 'defaultOpen', 'open', 'unmountOnHide')
 const forwarded = useForwardPropsEmits(delegated, emits)
 
+const attrs = useAttrs()
+const slots = useSlots()
 const portalProps = toRef(() => props.portal)
-const contentProps = toRef(() => props.content)
+const hasTitle = computed(() => !!slots.title || !!props.title)
+const hasDescription = computed(() => !!slots.description || !!props.description)
+const contentProps = computed(() => {
+  const content: NonNullable<AlertDialogProps['content']> & {
+    'aria-describedby'?: string | null
+  } = {
+    ...props.content,
+  }
+  const describedBy = content['aria-describedby'] ?? attrs['aria-describedby']
+  if (!hasDescription.value && describedBy == null) {
+    content['aria-describedby'] = null
+  }
+  return content
+})
 
 const resolvedIcon = computed(() => {
   switch (props.status) {
@@ -123,11 +139,11 @@ function handleConfirm() {
           </slot>
 
           <div :class="cn(ui.wrapper(), props.ui?.wrapper)">
-            <AlertDialogTitle
-              v-if="!!$slots.title || !!title"
-              :class="cn(ui.title(), props.ui?.title)"
-            >
-              <slot v-if="!!$slots.title || !!title" name="title">
+            <AlertDialogTitle :class="cn(ui.title(), props.ui?.title)">
+              <VisuallyHidden v-if="!hasTitle">
+                {{ title ?? '' }}
+              </VisuallyHidden>
+              <slot v-else name="title">
                 {{ title }}
               </slot>
             </AlertDialogTitle>
@@ -146,7 +162,7 @@ function handleConfirm() {
         <div :class="cn(ui.actions(), props.ui?.actions)">
           <AlertDialogCancel :class="cn(ui.cancel(), props.ui?.cancel)" as-child>
             <slot name="cancel">
-              <Button :label="cancelText" :icon="cancelIcon" variant="soft" size="sm" />
+              <Button :label="cancelText" :icon="cancelIcon" variant="ghost" size="sm" />
             </slot>
           </AlertDialogCancel>
 

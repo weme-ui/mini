@@ -1,5 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { nextTick } from 'vue'
 import { useAlertDialogStyle } from './alert-dialog.style'
@@ -92,6 +92,7 @@ describe('alert-dialog', () => {
         attachTo: document.body,
         props: {
           title: 'Delete invoice?',
+          description: 'INV-2048 will be removed.',
           cancelText: 'Cancel',
           actionText: 'Delete',
         },
@@ -117,6 +118,7 @@ describe('alert-dialog', () => {
         attachTo: document.body,
         props: {
           title: 'Delete invoice?',
+          description: 'INV-2048 will be removed.',
           cancelText: 'Cancel',
           actionText: 'Delete',
         },
@@ -153,6 +155,7 @@ describe('alert-dialog', () => {
         props: {
           status: 'error',
           title: 'Delete invoice?',
+          description: 'INV-2048 will be removed.',
           cancelText: 'Cancel',
           actionText: 'Delete',
         },
@@ -173,6 +176,7 @@ describe('alert-dialog', () => {
         attachTo: document.body,
         props: {
           title: 'Stay here?',
+          description: 'Unsaved edits will be kept.',
           cancelText: 'Cancel',
           actionText: 'Leave',
         },
@@ -185,6 +189,29 @@ describe('alert-dialog', () => {
       await settle()
 
       expect(wrapper.emitted('close:prevent')).toBeTruthy()
+      wrapper.unmount()
+    })
+
+    it('opts out of aria-describedby when description is omitted', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const wrapper = mount(AlertDialog, {
+        attachTo: document.body,
+        props: {
+          title: 'Stay here?',
+          cancelText: 'Cancel',
+          actionText: 'Leave',
+        },
+        slots: { default: 'Open' },
+      })
+
+      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await settle()
+
+      const content = contentEl()
+      expect(content).not.toBeNull()
+      expect(content?.getAttribute('aria-describedby')).toBeNull()
+      expect(warn.mock.calls.flat().join('\n')).not.toContain('Missing `Description`')
+      warn.mockRestore()
       wrapper.unmount()
     })
   })
