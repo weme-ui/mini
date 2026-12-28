@@ -1034,6 +1034,74 @@
       }
     },
     {
+      "name": "progress-circle",
+      "title": "Progress Circle",
+      "description": "Shows how far a task has gone as a circular indicator, with an optional value.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-circle/progress-circle.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-circle/progress-circle.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-circle/progress-circle.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/progress-circle/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-circle/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-circle/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-circle/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-circle/examples/hide-value.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-circle/examples/indeterminate.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-circle/examples/format.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/progress-circle/progress-circle.test.ts"
+        }
+      ],
+      "registryDependencies": ["use-number-formatter"],
+      "meta": {
+        "docs.category": "feedback",
+        "docs.categoryLabel": "Feedback"
+      }
+    },
+    {
       "name": "skeleton",
       "title": "Skeleton",
       "description": "Shows a pulsing placeholder while content is loading.",
