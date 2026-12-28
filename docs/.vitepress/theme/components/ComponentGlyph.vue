@@ -427,6 +427,22 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'tabs'" class="g-tabs">
+      <div class="g-tabs-track">
+        <span class="g-tabs-item is-on">
+          <i class="g-bar is-sm" />
+        </span>
+        <span class="g-tabs-item">
+          <i class="g-bar is-sm is-soft" />
+        </span>
+        <span class="g-tabs-item">
+          <i class="g-bar is-sm is-soft" />
+        </span>
+      </div>
+      <i class="g-bar is-lg" />
+      <i class="g-bar is-md is-soft" />
+    </div>
+
     <div v-else-if="name === 'popover'" class="g-tooltip g-popover">
       <span class="g-tooltip-bubble">
         <i class="g-bar is-lg" />
@@ -1614,6 +1630,39 @@ defineProps<{
   display: flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+.g-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 9.5rem;
+}
+
+.g-tabs-track {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 0.5rem;
+  background: color-mix(in oklch, var(--ink) 12%, transparent);
+}
+
+.g-tabs-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.35rem;
+  border-radius: 0.4rem;
+}
+
+.g-tabs-item.is-on {
+  background: var(--shell);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+.g-tabs-item.is-on .g-bar {
+  background: var(--fill);
 }
 
 .g-pager-btn {
