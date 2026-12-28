@@ -6,9 +6,9 @@ import Popover from '../popover.vue'
 <template>
   <div class="flex items-center gap-3">
     <Popover as-child mode="hover" side="top">
-      <Button label="Hover" />
+      <Button label="悬停查看" />
       <template #content>
-        <div class="p-3 text-sm">Last edited 2 hours ago.</div>
+        <div class="p-3 text-sm">上次编辑于 2 小时前。</div>
       </template>
     </Popover>
   </div>

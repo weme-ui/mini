@@ -6,9 +6,9 @@ import Popover from '../popover.vue'
 <template>
   <div class="flex items-center gap-3">
     <Popover as-child modal>
-      <Button label="Modal" />
+      <Button label="模态" />
       <template #content>
-        <div class="p-3 text-sm">Outside interaction is blocked.</div>
+        <div class="p-3 text-sm">外部交互已被拦住。</div>
       </template>
     </Popover>
   </div>

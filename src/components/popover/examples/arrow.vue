@@ -6,9 +6,9 @@ import Popover from '../popover.vue'
 <template>
   <div class="flex items-center gap-3">
     <Popover as-child :arrow="false">
-      <Button label="No arrow" />
+      <Button label="无箭头" />
       <template #content>
-        <div class="p-3 text-sm">Content without an arrow.</div>
+        <div class="p-3 text-sm">内容不带箭头。</div>
       </template>
     </Popover>
   </div>

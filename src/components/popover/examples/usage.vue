@@ -6,9 +6,9 @@ import Popover from '../popover.vue'
 <template>
   <div class="flex items-center gap-3">
     <Popover as-child>
-      <Button label="Open" />
+      <Button label="打开" />
       <template #content>
-        <div class="p-3 text-sm">Workspace invite sent.</div>
+        <div class="p-3 text-sm">工作区邀请已发送。</div>
       </template>
     </Popover>
   </div>

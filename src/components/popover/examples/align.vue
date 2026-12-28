@@ -10,7 +10,7 @@ const aligns = ['start', 'center', 'end'] as const
     <Popover v-for="align in aligns" :key="align" as-child :align="align">
       <Button :label="align" />
       <template #content>
-        <div class="p-3 text-sm">Align {{ align }}</div>
+        <div class="p-3 text-sm">对齐 {{ align }}</div>
       </template>
     </Popover>
   </div>

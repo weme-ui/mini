@@ -6,12 +6,12 @@ import Popover from '../popover.vue'
 <template>
   <div class="flex items-center gap-3">
     <Popover as-child>
-      <Button label="Open" />
+      <Button label="打开" />
       <template #anchor>
-        <span class="text-sm text-muted">Anchor</span>
+        <span class="text-sm text-muted">锚点</span>
       </template>
       <template #content>
-        <div class="p-3 text-sm">Positioned against the anchor.</div>
+        <div class="p-3 text-sm">相对锚点定位。</div>
       </template>
     </Popover>
   </div>

@@ -10,7 +10,7 @@ const sides = ['top', 'right', 'bottom', 'left'] as const
     <Popover v-for="side in sides" :key="side" as-child :side="side">
       <Button :label="side" />
       <template #content>
-        <div class="p-3 text-sm">Side {{ side }}</div>
+        <div class="p-3 text-sm">方向 {{ side }}</div>
       </template>
     </Popover>
   </div>
