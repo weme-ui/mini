@@ -8,9 +8,9 @@ import ConfigProvider from '../config-provider.vue'
   <div class="flex items-center gap-3">
     <ConfigProvider dir="rtl">
       <ButtonGroup>
-        <Button label="اليوم" />
-        <Button label="الأسبوع" />
-        <Button label="الشهر" />
+        <Button label="日" />
+        <Button label="周" />
+        <Button label="月" />
       </ButtonGroup>
     </ConfigProvider>
   </div>
