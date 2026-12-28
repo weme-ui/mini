@@ -7,7 +7,7 @@ import Link from '../link.vue'
   <div class="flex items-center gap-3">
     <Link to="/mini/components">
       <Icon name="ri:download-line" class="size-4" />
-      Download receipt
+      下载回执
     </Link>
   </div>
 </template>

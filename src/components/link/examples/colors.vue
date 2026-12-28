@@ -2,14 +2,14 @@
 import Link from '../link.vue'
 
 const links = [
-  { color: 'default', label: 'Invoice' },
-  { color: 'accent', label: 'Upgrade' },
-  { color: 'neutral', label: 'Archive' },
-  { color: 'info', label: 'Docs' },
-  { color: 'success', label: 'Receipt' },
-  { color: 'warning', label: 'Retry' },
-  { color: 'error', label: 'Dispute' },
-  { color: 'inverted', label: 'Support' },
+  { color: 'default', label: '发票' },
+  { color: 'accent', label: '升级' },
+  { color: 'neutral', label: '归档' },
+  { color: 'info', label: '文档' },
+  { color: 'success', label: '回执' },
+  { color: 'warning', label: '重试' },
+  { color: 'error', label: '争议' },
+  { color: 'inverted', label: '支持' },
 ] as const
 </script>
 

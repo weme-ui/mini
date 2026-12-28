@@ -4,6 +4,6 @@ import Link from '../link.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Link to="/mini/components" replace label="Back to invoices" />
+    <Link to="/mini/components" replace label="返回发票列表" />
   </div>
 </template>
