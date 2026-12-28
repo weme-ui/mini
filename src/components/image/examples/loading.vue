@@ -13,7 +13,7 @@ const src =
       height="96"
       loading="eager"
       class="rounded"
-      aria-label="Hero receipt"
+      aria-label="主回执图"
     />
   </div>
 </template>

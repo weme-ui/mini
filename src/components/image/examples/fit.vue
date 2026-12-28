@@ -16,7 +16,7 @@ const fits = ['none', 'contain', 'cover', 'fill', 'scale'] as const
       width="80"
       height="80"
       class="bg-muted rounded"
-      :aria-label="`Receipt ${fit}`"
+      :aria-label="`回执 ${fit}`"
     />
   </div>
 </template>

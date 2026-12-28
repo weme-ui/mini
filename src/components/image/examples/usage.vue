@@ -9,11 +9,11 @@ const src =
   <div class="flex items-center gap-3">
     <Image
       :src="src"
-      alt="Invoice INV-2048 preview"
+      alt="发票 INV-2048 预览"
       width="320"
       height="180"
       class="rounded-lg"
-      aria-label="Invoice INV-2048 preview"
+      aria-label="发票 INV-2048 预览"
     />
   </div>
 </template>
