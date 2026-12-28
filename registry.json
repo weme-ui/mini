@@ -1913,6 +1913,95 @@
       }
     },
     {
+      "name": "tabs-nav",
+      "title": "TabsNav",
+      "description": "Navigates between routes with tabs styled as links.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs-nav/tabs-nav.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs-nav/tabs-nav.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs-nav/tabs-nav.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs/tabs.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs-nav/tabs-nav-item.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs-nav/tabs-nav-item.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/tabs-nav/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/orientation.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs-nav/examples/actions.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/tabs-nav/tabs-nav.test.ts"
+        }
+      ],
+      "dependencies": ["vue-router"],
+      "registryDependencies": ["icon", "link"],
+      "meta": {
+        "docs.category": "navigation",
+        "docs.categoryLabel": "Navigation"
+      }
+    },
+    {
       "name": "popover",
       "title": "Popover",
       "description": "Shows floating content from a click or hover trigger.",
