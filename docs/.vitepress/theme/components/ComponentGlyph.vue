@@ -452,6 +452,17 @@ defineProps<{
       </div>
     </div>
 
+    <div v-else-if="name === 'modal'" class="g-root g-mini g-modal">
+      <div class="g-row g-modal-header">
+        <i class="g-bar is-60" />
+        <i class="g-modal-close" />
+      </div>
+      <div class="g-row is-stack">
+        <i class="g-bar is-soft is-80" />
+        <i class="g-bar is-soft is-60" />
+      </div>
+    </div>
+
     <div v-else-if="name === 'navigation-menu'" class="g-nav">
       <i class="g-bar is-sm is-soft" />
       <i class="g-bar is-lg g-bar-on" />
@@ -1167,6 +1178,19 @@ defineProps<{
 
 .g-alert-dialog-actions .g-pill {
   width: 3.1rem;
+}
+
+.g-modal-header {
+  justify-content: space-between;
+}
+
+.g-modal-close {
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.15rem;
+  background: var(--shell);
 }
 
 .g-tooltip {
