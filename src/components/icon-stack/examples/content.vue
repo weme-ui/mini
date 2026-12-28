@@ -5,14 +5,14 @@ import IconStack from '../icon-stack.vue'
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <IconStack aria-label="Paid invoices">
+    <IconStack aria-label="已付发票">
       <Icon name="ri:checkbox-circle-line" class="size-4" />
     </IconStack>
     <IconStack
       icon="ri:inbox-archive-line"
       content-x="62%"
       content-y="50%"
-      aria-label="Archive shifted"
+      aria-label="归档图标偏移"
     />
   </div>
 </template>

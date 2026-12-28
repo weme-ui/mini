@@ -2,13 +2,13 @@
 import IconStack from '../icon-stack.vue'
 
 const stacks = [
-  { color: 'default', icon: 'ri:inbox-archive-line', label: 'Archive' },
-  { color: 'accent', icon: 'ri:sparkling-line', label: 'Forecast' },
-  { color: 'neutral', icon: 'ri:folder-line', label: 'Files' },
-  { color: 'info', icon: 'ri:information-line', label: 'Notice' },
-  { color: 'success', icon: 'ri:checkbox-circle-line', label: 'Paid' },
-  { color: 'warning', icon: 'ri:alert-line', label: 'Due soon' },
-  { color: 'error', icon: 'ri:close-circle-line', label: 'Failed' },
+  { color: 'default', icon: 'ri:inbox-archive-line', label: '归档' },
+  { color: 'accent', icon: 'ri:sparkling-line', label: '预测' },
+  { color: 'neutral', icon: 'ri:folder-line', label: '文件' },
+  { color: 'info', icon: 'ri:information-line', label: '通知' },
+  { color: 'success', icon: 'ri:checkbox-circle-line', label: '已付' },
+  { color: 'warning', icon: 'ri:alert-line', label: '即将到期' },
+  { color: 'error', icon: 'ri:close-circle-line', label: '失败' },
 ] as const
 </script>
 

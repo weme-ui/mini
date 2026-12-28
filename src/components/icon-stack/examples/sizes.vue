@@ -11,7 +11,7 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const
       :key="size"
       :size="size"
       icon="ri:inbox-archive-line"
-      :aria-label="`Archive ${size}`"
+      :aria-label="`归档 ${size}`"
     />
   </div>
 </template>
