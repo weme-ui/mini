@@ -12,12 +12,12 @@ const sizes = ['sm', 'md', 'lg'] as const
       :key="size"
       :size="size"
       icon="ri:team-line"
-      title="Finance team"
-      description="People who can approve payouts."
+      title="财务团队"
+      description="可以审批打款的成员。"
     >
-      <template #content>Three reviewers are online.</template>
+      <template #content>目前有 3 位审核人在线。</template>
       <template #footer>
-        <Button color="accent" size="sm" label="Manage access" />
+        <Button color="accent" size="sm" label="管理权限" />
       </template>
     </Card>
   </div>

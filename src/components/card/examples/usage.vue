@@ -8,19 +8,17 @@ import Card from '../card.vue'
     <Card
       class="w-full"
       icon="ri:bank-card-line"
-      title="March settlement"
-      description="Payout scheduled for 31 Mar."
+      title="3 月结算"
+      description="打款安排在 3 月 31 日。"
     >
       <template #actions>
-        <Button variant="outline" size="sm" label="Download" />
+        <Button variant="outline" size="sm" label="下载" />
       </template>
 
-      <template #content>
-        Net amount ¥48,210.00 after fees. 126 invoices were included in this batch.
-      </template>
+      <template #content> 扣除手续费后净额 ¥48,210.00。本批次共 126 张发票。 </template>
 
       <template #footer>
-        <Button color="accent" size="sm" label="View invoices" />
+        <Button color="accent" size="sm" label="查看发票" />
       </template>
     </Card>
   </div>

@@ -9,33 +9,22 @@ const cover =
 <template>
   <div class="flex flex-col gap-8">
     <div class="flex items-center gap-3 w-full">
-      <Card class="w-full" title="Office lease" description="Signed copy stored in Files.">
+      <Card class="w-full" title="办公室租约" description="签署副本已存入文件。">
         <template #start>
-          <Image
-            :src="cover"
-            width="150"
-            height="100"
-            class="rounded-lg"
-            aria-label="Office exterior"
-          />
+          <Image :src="cover" width="150" height="100" class="rounded-lg" aria-label="办公楼外观" />
         </template>
-        <template #content>Renewal notice goes out 60 days before 1 Sep.</template>
-        <template #footer>Expires in 7 days.</template>
+        <template #content>续约通知会在 9 月 1 日前 60 天发出。</template>
+        <template #footer>7 天后到期。</template>
       </Card>
     </div>
 
     <div class="flex flex-col items-center gap-3 w-full">
-      <Card
-        class="w-full"
-        title="Warehouse photo"
-        description="Used on the shipping label preview."
-        orientation="horizontal"
-      >
+      <Card class="w-full" title="仓库照片" description="用于运单预览。" orientation="horizontal">
         <template #end>
-          <Image :src="cover" width="128" height="128" class="rounded-lg" aria-label="Warehouse" />
+          <Image :src="cover" width="128" height="128" class="rounded-lg" aria-label="仓库" />
         </template>
-        <template #content>Replace the image if the loading dock changes.</template>
-        <template #footer>Updated yesterday.</template>
+        <template #content>装卸口有变动时请更换图片。</template>
+        <template #footer>昨天更新。</template>
       </Card>
     </div>
   </div>

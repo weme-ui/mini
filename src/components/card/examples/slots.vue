@@ -10,15 +10,15 @@ import Card from '../card.vue'
       <template #icon>
         <IconTile icon="ri:file-list-3-line" size="sm" variant="soft" color="info" />
       </template>
-      <template #title>Vendor contract</template>
-      <template #description>Legal uploaded a revised PDF.</template>
+      <template #title>供应商合同</template>
+      <template #description>法务上传了修订后的 PDF。</template>
       <template #actions>
-        <Button size="xs" variant="ghost" label="History" />
+        <Button size="xs" variant="ghost" label="历史" />
       </template>
-      <template #content>Clause 4.2 now caps late fees at 1.5% per month.</template>
+      <template #content>第 4.2 条现将滞纳金上限定为每月 1.5%。</template>
       <template #footer>
-        <Button size="sm" label="Approve" color="accent" />
-        <Button size="sm" variant="outline" label="Request changes" />
+        <Button size="sm" label="批准" color="accent" />
+        <Button size="sm" variant="outline" label="要求修改" />
       </template>
     </Card>
   </div>

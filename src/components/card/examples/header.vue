@@ -10,12 +10,12 @@ import Card from '../card.vue'
       <template #header>
         <IconTile icon="ri:file-list-3-line" variant="soft" color="warning" />
         <div class="flex-1">
-          <p class="text-sm font-medium text-highlighted">Vendor contract</p>
-          <p class="text-xs text-muted">Waiting on finance sign-off.</p>
+          <p class="text-sm font-medium text-highlighted">供应商合同</p>
+          <p class="text-xs text-muted">等待财务签字。</p>
         </div>
-        <Badge label="Needs review" color="warning" size="sm" variant="soft" />
+        <Badge label="待审核" color="warning" size="sm" variant="soft" />
       </template>
-      <template #content>Clause 4.2 now caps late fees at 1.5% per month.</template>
+      <template #content>第 4.2 条现将滞纳金上限定为每月 1.5%。</template>
     </Card>
   </div>
 </template>

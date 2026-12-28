@@ -7,10 +7,10 @@ import Card from '../card.vue'
     <Card
       class="w-full"
       icon="ri:shield-check-line"
-      title="SOC 2 report"
-      description="Available to workspace admins."
+      title="SOC 2 报告"
+      description="工作区管理员可查看。"
     >
-      <template #content>Last audit closed on 12 Jan. Next review is scheduled for July.</template>
+      <template #content>上次审计于 1 月 12 日结束。下次复核安排在 7 月。</template>
     </Card>
   </div>
 </template>

@@ -5,11 +5,11 @@ import Card from '../card.vue'
 
 <template>
   <div class="flex flex-col gap-3 w-full">
-    <Card class="w-full" orientation="horizontal" title="Lin Chen" description="Approver · Finance">
+    <Card class="w-full" orientation="horizontal" title="林晨" description="审批人 · 财务">
       <template #start>
-        <Avatar alt="LC" size="lg" class="m-md" />
+        <Avatar alt="林" size="lg" class="m-md" />
       </template>
-      <template #content>Can release payouts up to ¥50,000 without a second signature.</template>
+      <template #content>单笔打款不超过 ¥50,000 时可独自放行。</template>
     </Card>
   </div>
 </template>
