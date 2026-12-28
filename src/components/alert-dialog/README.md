@@ -20,7 +20,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/alert-dialog
 | `status`        | 状态。有值时覆盖图标和 `variant`：`info` / `success` / `warning` / `error` 分别用对应图标和同名 variant                            | `'info' \| 'success' \| 'warning' \| 'error'`                                                       | —           |
 | `icon`          | 标题旁的图标（Iconify）。`status` 有值时用状态图标。有 `icon` 插槽时不画                                                           | `IconName`                                                                                          | —           |
 | `title`         | 标题。有 `title` 插槽或 `title` 时显示 Title。都没有时仍渲染 Title，并用 VisuallyHidden 挂上 id                                    | `string`                                                                                            | —           |
-| `description`   | 描述。有 `description` 插槽或 `description` 时渲染 Description。都没有时不渲染 Description，并去掉 Content 的 `aria-describedby`   | `string`                                                                                            | —           |
+| `description`   | 描述。有 `description` 插槽或 `description` 时显示 Description。都没有时仍渲染 Description，并用 VisuallyHidden 挂上 id            | `string`                                                                                            | —           |
 | `actionIcon`    | 确认按钮里的图标。有 `action` 插槽时不画                                                                                           | `IconName`                                                                                          | —           |
 | `actionText`    | 确认按钮文案。有 `action` 插槽时不显示                                                                                             | `string`                                                                                            | —           |
 | `cancelIcon`    | 取消按钮里的图标。有 `cancel` 插槽时不画                                                                                           | `IconName`                                                                                          | —           |
@@ -34,7 +34,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/alert-dialog
 | `class`         | 触发器的额外 class                                                                                                                 | `any`                                                                                               | —           |
 | `ui`            | 覆盖 slots 样式（`base` / `overlay` / `content` / `icon` / `wrapper` / `title` / `description` / `actions` / `cancel` / `action`） | `Partial<AlertDialogStyleSlots>`                                                                    | —           |
 
-`defaultOpen`、`open`、`unmountOnHide` 来自 Reka UI Alert Dialog Root。Root 固定 `modal` 为 `true`。Reka UI Alert Dialog Content 自己会拦住点外面和交互到外面，所以即使 `dismissible` 为真，点外面通常也不会关。未提供 `cancel` / `action` 插槽时，取消按钮是 `variant="soft"`、`size="sm"` 的 Button，确认按钮是 `size="sm"` 的 Button，`color` 跟解析后的 `variant`。`title`、`description` 仍可选，对应插槽可以代替文案。没有 description 时，若 `content` 或 attrs 没有自己的 `aria-describedby`，会去掉 Content 上的该属性，避免 Reka UI 报缺少 Description。
+`defaultOpen`、`open`、`unmountOnHide` 来自 Reka UI Alert Dialog Root。Root 固定 `modal` 为 `true`。Reka UI Alert Dialog Content 自己会拦住点外面和交互到外面，所以即使 `dismissible` 为真，点外面通常也不会关。未提供 `cancel` / `action` 插槽时，取消按钮是 `variant="ghost"`、`size="sm"` 的 Button，确认按钮是 `size="sm"` 的 Button，`color` 跟解析后的 `variant`。`title`、`description` 仍可选，对应插槽可以代替文案。没有标题或描述时，组件仍挂上空的 Title / Description，并用 VisuallyHidden 藏起来，避免 Reka UI 报缺少节点。
 
 ## Events
 
@@ -57,7 +57,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/alert-dialog
 
 ## Accessibility
 
-内部是 Reka UI Alert Dialog，固定 modal。触发器默认是 `button`，带 `aria-haspopup="dialog"`、`aria-expanded`，打开时 `aria-controls` 指向内容。内容是 `role="alertdialog"`，`aria-labelledby` 指向标题。有描述时 `aria-describedby` 指向描述；没有描述时不带 `aria-describedby`。打开后焦点落到取消按钮。触发器 `data-slot` 默认是 `alert-dialog`。
+内部是 Reka UI Alert Dialog，固定 modal。触发器默认是 `button`，带 `aria-haspopup="dialog"`、`aria-expanded`，打开时 `aria-controls` 指向内容。内容是 `role="alertdialog"`，`aria-labelledby` 指向标题，`aria-describedby` 指向描述。没有可见标题或描述时，对应节点仍在，只是被 VisuallyHidden 藏起来。打开后焦点落到取消按钮。触发器 `data-slot` 默认是 `alert-dialog`。
 
 ### Keyboard Interactions
 

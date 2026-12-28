@@ -21,6 +21,7 @@ describe('alert-dialog', () => {
     expect(ui.base()).toContain('gradient-border-vertical')
     expect(ui.base()).toContain('gradient-content-(alert-dialog-bg alert-dialog-opacity)')
     expect(ui.base()).toContain('z-modal')
+    expect(ui.base()).toContain('select-none')
     expect(ui.content()).toContain('bg-alert-dialog-content')
     expect(ui.content()).toContain('b-b-alert-dialog-border')
     expect(ui.icon()).toContain('size-4')
@@ -192,7 +193,7 @@ describe('alert-dialog', () => {
       wrapper.unmount()
     })
 
-    it('opts out of aria-describedby when description is omitted', async () => {
+    it('keeps a hidden description when description is omitted', async () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
       const wrapper = mount(AlertDialog, {
         attachTo: document.body,
@@ -208,8 +209,10 @@ describe('alert-dialog', () => {
       await settle()
 
       const content = contentEl()
+      const describedBy = content?.getAttribute('aria-describedby')
       expect(content).not.toBeNull()
-      expect(content?.getAttribute('aria-describedby')).toBeNull()
+      expect(describedBy).toBeTruthy()
+      expect(document.getElementById(describedBy!)).not.toBeNull()
       expect(warn.mock.calls.flat().join('\n')).not.toContain('Missing `Description`')
       warn.mockRestore()
       wrapper.unmount()

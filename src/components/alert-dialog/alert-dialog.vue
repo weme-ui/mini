@@ -20,6 +20,10 @@ import Button from '../button/button.vue'
 import Icon from '../icon/icon.vue'
 import { useAlertDialogStyle } from './alert-dialog.style'
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 const props = withDefaults(defineProps<AlertDialogProps>(), {
   variant: 'default',
   overlay: true,
@@ -29,23 +33,12 @@ const emits = defineEmits<AlertDialogEmits>()
 const delegated = reactivePick(props, 'defaultOpen', 'open', 'unmountOnHide')
 const forwarded = useForwardPropsEmits(delegated, emits)
 
-const attrs = useAttrs()
-const slots = useSlots()
 const portalProps = toRef(() => props.portal)
+const contentProps = toRef(() => props.content)
+
+const slots = useSlots()
 const hasTitle = computed(() => !!slots.title || !!props.title)
 const hasDescription = computed(() => !!slots.description || !!props.description)
-const contentProps = computed(() => {
-  const content: NonNullable<AlertDialogProps['content']> & {
-    'aria-describedby'?: string | null
-  } = {
-    ...props.content,
-  }
-  const describedBy = content['aria-describedby'] ?? attrs['aria-describedby']
-  if (!hasDescription.value && describedBy == null) {
-    content['aria-describedby'] = null
-  }
-  return content
-})
 
 const resolvedIcon = computed(() => {
   switch (props.status) {
@@ -138,25 +131,24 @@ function handleConfirm() {
             />
           </slot>
 
-          <div :class="cn(ui.wrapper(), props.ui?.wrapper)">
-            <AlertDialogTitle :class="cn(ui.title(), props.ui?.title)">
-              <VisuallyHidden v-if="!hasTitle">
-                {{ title ?? '' }}
-              </VisuallyHidden>
-              <slot v-else name="title">
-                {{ title }}
-              </slot>
+          <div v-if="hasTitle || hasDescription" :class="cn(ui.wrapper(), props.ui?.wrapper)">
+            <AlertDialogTitle v-if="hasTitle" :class="cn(ui.title(), props.ui?.title)">
+              <slot name="title">{{ title }}</slot>
             </AlertDialogTitle>
 
             <AlertDialogDescription
-              v-if="!!$slots.description || !!description"
+              v-if="hasDescription"
               :class="cn(ui.description(), props.ui?.description)"
             >
-              <slot v-if="!!$slots.description || !!description" name="description">
-                {{ description }}
-              </slot>
+              <slot name="description">{{ description }}</slot>
             </AlertDialogDescription>
           </div>
+          <VisuallyHidden v-if="!hasTitle" as-child>
+            <AlertDialogTitle></AlertDialogTitle>
+          </VisuallyHidden>
+          <VisuallyHidden v-if="!hasDescription" as-child>
+            <AlertDialogDescription></AlertDialogDescription>
+          </VisuallyHidden>
         </div>
 
         <div :class="cn(ui.actions(), props.ui?.actions)">
