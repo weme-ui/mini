@@ -5,12 +5,12 @@ import Pagination from '../pagination.vue'
 <template>
   <div class="flex items-center gap-3">
     <Pagination :total="128" :default-page="6" show-total show-more-controls>
-      <template #total="{ total }"> {{ total }} invoices </template>
-      <template #prev> Previous </template>
+      <template #total="{ total }"> 共 {{ total }} 张发票 </template>
+      <template #prev> 上一页 </template>
       <template #page="{ item }">
         {{ item.value }}
       </template>
-      <template #next> Next </template>
+      <template #next> 下一页 </template>
     </Pagination>
   </div>
 </template>

@@ -8,7 +8,7 @@ import Pagination from '../pagination.vue'
       :total="128"
       placement="end"
       show-total
-      total-text="{total} invoices"
+      total-text="共 {total} 张发票"
       class="w-full"
     />
   </div>

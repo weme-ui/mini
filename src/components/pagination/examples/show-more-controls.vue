@@ -8,8 +8,8 @@ import Pagination from '../pagination.vue'
       :total="128"
       :default-page="4"
       show-more-controls
-      first-page-text="First"
-      last-page-text="Last"
+      first-page-text="首页"
+      last-page-text="末页"
     />
   </div>
 </template>
