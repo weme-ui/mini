@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { loadDocsHighlighted } from 'virtual:docs-highlighted'
 import { withBase } from 'vitepress'
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { renderInlineMarkdown, renderMarkdown } from '../../lib/markdown'
 import { buildComponentPage, flattenOutline, getRegistryItem, registry } from '../../lib/registry'
 import ApiTable from './ApiTable.vue'
@@ -16,35 +16,59 @@ const readmeModules = {
   ...import.meta.glob<string>('../../../../src/components/**/README.md', {
     query: '?raw',
     import: 'default',
+    eager: true,
   }),
   ...import.meta.glob<string>('../../../../src/composables/*.md', {
     query: '?raw',
     import: 'default',
+    eager: true,
   }),
 }
 
-async function resolveReadme(path?: string) {
+function resolveReadme(path?: string) {
   if (!path) return ''
   const key = Object.keys(readmeModules).find(
     (modulePath) =>
       modulePath.endsWith(`/${path}`) || modulePath.endsWith(path) || modulePath.includes(path),
   )
   if (!key) return ''
-  const loaded = await readmeModules[key]!()
-  return typeof loaded === 'string' ? loaded : loaded.default || ''
+  const loaded = readmeModules[key]
+  return typeof loaded === 'string' ? loaded : ''
 }
 
-const item = getRegistryItem(props.name, registry)
-const docFile = item?.files.find((file) => file.kind === 'doc')
-const page = item ? buildComponentPage(item, await resolveReadme(docFile?.path), registry) : null
-const highlighted = await loadDocsHighlighted(props.name)
-const installationHtml = highlighted.installationHtml
-const usageHtml = highlighted.usageHtml
-const sourceHtml = highlighted.sourceHtml
+const page = computed(() => {
+  const item = getRegistryItem(props.name, registry)
+  if (!item) return null
+  const docFile = item.files.find((file) => file.kind === 'doc')
+  return buildComponentPage(item, resolveReadme(docFile?.path), registry)
+})
+
+const highlighted = ref({
+  installationHtml: '',
+  usageHtml: '',
+  sourceHtml: {} as Record<string, string>,
+})
+
+watch(
+  () => props.name,
+  async (name) => {
+    highlighted.value = {
+      installationHtml: '',
+      usageHtml: '',
+      sourceHtml: {},
+    }
+    highlighted.value = await loadDocsHighlighted(name)
+  },
+  { immediate: true },
+)
+
+const installationHtml = computed(() => highlighted.value.installationHtml)
+const usageHtml = computed(() => highlighted.value.usageHtml)
+const sourceHtml = computed(() => highlighted.value.sourceHtml)
 
 const outlineIds = computed(() => {
-  if (!page) return new Map<string, string>()
-  return new Map(flattenOutline(page.outline).map((header) => [header.title, header.slug]))
+  if (!page.value) return new Map<string, string>()
+  return new Map(flattenOutline(page.value.outline).map((header) => [header.title, header.slug]))
 })
 
 function headingId(title: string) {
@@ -96,7 +120,9 @@ function html(source: string) {
 
     <template v-if="page.usageExample">
       <h2 :id="headingId('Usage')">Usage</h2>
-      <ExamplePreview :path="page.usageExample.path" />
+      <Suspense>
+        <ExamplePreview :path="page.usageExample.path" />
+      </Suspense>
     </template>
     <template v-else-if="page.usageMarkdown">
       <h2 :id="headingId('Usage')">Usage</h2>
@@ -109,7 +135,9 @@ function html(source: string) {
         <h3 :id="headingId(example.title)">
           {{ example.title }}
         </h3>
-        <ExamplePreview :path="example.path" />
+        <Suspense>
+          <ExamplePreview :path="example.path" />
+        </Suspense>
       </template>
     </template>
 
