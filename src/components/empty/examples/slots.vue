@@ -9,14 +9,14 @@ import Empty from '../empty.vue'
   <div class="flex items-center gap-3 w-full min-h-64">
     <Empty>
       <template #media>
-        <IconStack icon="ri:plug-line" size="lg" aria-label="Disconnected" />
+        <IconStack icon="ri:plug-line" size="lg" aria-label="已断开" />
       </template>
-      <template #title>Accounting is disconnected</template>
+      <template #title>财务系统已断开</template>
       <template #description>
-        Reconnect Xero to import yesterday’s bank feed.
-        <Link to="/mini/components" label="Read the setup guide" variant="underline" />
+        重新连接 Xero，导入昨天的银行流水。
+        <Link to="/mini/components" label="阅读设置指南" variant="underline" />
       </template>
-      <Button label="Reconnect" color="accent" />
+      <Button label="重新连接" color="accent" />
     </Empty>
   </div>
 </template>

@@ -10,8 +10,8 @@ const sizes = ['sm', 'md', 'lg'] as const
       <Empty
         icon="ri:inbox-line"
         :size="size"
-        title="Inbox zero"
-        description="No payout requests need review."
+        title="收件箱已清空"
+        description="没有待审核的打款申请。"
       />
     </div>
   </div>
