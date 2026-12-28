@@ -17,7 +17,7 @@ const statuses = ['info', 'success', 'warning', 'error'] as const
       cancel-text="Cancel"
       action-text="Continue"
     >
-      <Button :label="status" />
+      <Button :label="status" :color="status" />
     </AlertDialog>
   </div>
 </template>

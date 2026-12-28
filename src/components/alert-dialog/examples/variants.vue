@@ -17,7 +17,7 @@ const variants = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 
       cancel-text="Cancel"
       action-text="Continue"
     >
-      <Button :label="variant" />
+      <Button :label="variant" :color="variant" />
     </AlertDialog>
   </div>
 </template>
