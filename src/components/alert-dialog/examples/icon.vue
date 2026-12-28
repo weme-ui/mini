@@ -8,12 +8,12 @@ import AlertDialog from '../alert-dialog.vue'
     <AlertDialog
       as-child
       icon="ri:error-warning-line"
-      title="Discard changes?"
-      description="Unsaved edits on INV-2048 will be lost."
-      cancel-text="Keep editing"
-      action-text="Discard"
+      title="丢弃未保存的修改？"
+      description="INV-2048 上未保存的编辑会丢失。"
+      cancel-text="继续编辑"
+      action-text="丢弃"
     >
-      <Button label="Discard" />
+      <Button label="丢弃" />
     </AlertDialog>
   </div>
 </template>

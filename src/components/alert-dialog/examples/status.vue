@@ -3,6 +3,13 @@ import Button from '~/components/button/button.vue'
 import AlertDialog from '../alert-dialog.vue'
 
 const statuses = ['info', 'success', 'warning', 'error'] as const
+
+const titles = {
+  info: '同步发票状态？',
+  success: '确认打款已到账？',
+  warning: '发票即将到期？',
+  error: '作废这张发票？',
+} as const
 </script>
 
 <template>
@@ -12,10 +19,10 @@ const statuses = ['info', 'success', 'warning', 'error'] as const
       :key="status"
       as-child
       :status="status"
-      :title="status"
-      description="This action needs a confirmation."
-      cancel-text="Cancel"
-      action-text="Continue"
+      :title="titles[status]"
+      description="此操作需要确认后才会执行。"
+      cancel-text="取消"
+      action-text="继续"
     >
       <Button :label="status" :color="status" />
     </AlertDialog>

@@ -8,12 +8,12 @@ import AlertDialog from '../alert-dialog.vue'
     <AlertDialog
       as-child
       dismissible
-      title="Leave this page?"
-      description="You can close this dialog with Escape."
-      cancel-text="Stay"
-      action-text="Leave"
+      title="离开此页？"
+      description="可以按 Escape 关闭这个确认框。"
+      cancel-text="留下"
+      action-text="离开"
     >
-      <Button label="Leave" />
+      <Button label="离开" />
     </AlertDialog>
   </div>
 </template>

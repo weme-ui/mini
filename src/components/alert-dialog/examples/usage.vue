@@ -3,7 +3,7 @@ import Button from '~/components/button/button.vue'
 import AlertDialog from '../alert-dialog.vue'
 
 function handleConfirm() {
-  alert('confirm')
+  alert('已确认删除')
 }
 </script>
 
@@ -12,13 +12,13 @@ function handleConfirm() {
     <AlertDialog
       as-child
       status="error"
-      title="Delete invoice?"
-      description="INV-2048 will be removed from this workspace."
-      cancel-text="Cancel"
-      action-text="Delete"
+      title="删除这张发票？"
+      description="INV-2048 将从工作区移除。"
+      cancel-text="取消"
+      action-text="删除"
       @confirm="handleConfirm"
     >
-      <Button label="Delete" color="error" />
+      <Button label="删除" color="error" />
     </AlertDialog>
   </div>
 </template>

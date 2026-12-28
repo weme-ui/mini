@@ -8,12 +8,12 @@ import AlertDialog from '../alert-dialog.vue'
     <AlertDialog
       as-child
       :overlay="false"
-      title="Archive invoice?"
-      description="INV-2048 will move to the archive."
-      cancel-text="Cancel"
-      action-text="Archive"
+      title="归档这张发票？"
+      description="INV-2048 将移入归档。"
+      cancel-text="取消"
+      action-text="归档"
     >
-      <Button label="Archive" />
+      <Button label="归档" />
     </AlertDialog>
   </div>
 </template>
