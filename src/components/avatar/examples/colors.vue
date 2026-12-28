@@ -2,14 +2,14 @@
 import Avatar from '../avatar.vue'
 
 const people = [
-  { color: 'default', alt: 'LC' },
-  { color: 'accent', alt: 'AM' },
-  { color: 'neutral', alt: 'JR' },
-  { color: 'info', alt: 'SK' },
-  { color: 'success', alt: 'PW' },
-  { color: 'warning', alt: 'NT' },
-  { color: 'error', alt: 'DH' },
-  { color: 'inverted', alt: 'YO' },
+  { color: 'default', alt: '林' },
+  { color: 'accent', alt: '安' },
+  { color: 'neutral', alt: '江' },
+  { color: 'info', alt: '沈' },
+  { color: 'success', alt: '裴' },
+  { color: 'warning', alt: '宁' },
+  { color: 'error', alt: '丁' },
+  { color: 'inverted', alt: '姚' },
 ] as const
 </script>
 

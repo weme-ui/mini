@@ -6,6 +6,6 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Avatar v-for="size in sizes" :key="size" :size="size" alt="LC" />
+    <Avatar v-for="size in sizes" :key="size" :size="size" alt="林" />
   </div>
 </template>

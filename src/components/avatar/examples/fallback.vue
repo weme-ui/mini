@@ -4,8 +4,8 @@ import Avatar from '../avatar.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Avatar src="/missing-avatar.png" alt="Lin Chen">
-      <template #fallback>LC</template>
+    <Avatar src="/missing-avatar.png" alt="林晨">
+      <template #fallback>林</template>
     </Avatar>
   </div>
 </template>

@@ -7,6 +7,6 @@ const src =
 
 <template>
   <div class="flex items-center gap-3">
-    <Avatar :src="src" alt="Lin Chen" />
+    <Avatar :src="src" alt="林晨" />
   </div>
 </template>

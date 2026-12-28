@@ -11,8 +11,8 @@ import Avatar from '../avatar.vue'
       </template>
     </Avatar>
     <div class="flex flex-col">
-      <span class="text-sm font-medium text-highlighted">Acme Logistics</span>
-      <span class="text-xs text-muted">Company account</span>
+      <span class="text-sm font-medium text-highlighted">远航物流</span>
+      <span class="text-xs text-muted">企业账户</span>
     </div>
   </div>
 </template>
