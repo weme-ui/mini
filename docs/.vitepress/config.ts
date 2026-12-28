@@ -171,7 +171,7 @@ export default defineConfig<ThemeConfig>({
         resolveId(id, importer) {
           if (id !== 'vue-router' || !importer) return
           const from = importer.replace(/\\/g, '/')
-          if (from.includes('/src/components/link/'))
+          if (from.includes('/src/components/link/') || from.includes('/src/components/tabs-nav/'))
             return resolve(configDir, 'theme/stubs/vue-router.ts')
         },
       },

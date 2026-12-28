@@ -39,3 +39,23 @@ export const RouterLink = defineComponent({
     }
   },
 })
+
+export function useRoute() {
+  return {
+    path: '/',
+    fullPath: '/',
+    matched: [],
+    query: {},
+    params: {},
+  }
+}
+
+export function useRouter() {
+  return {
+    resolve(to: unknown) {
+      const path = toHref(to)
+      return { path, matched: [{ path }] }
+    },
+    push() {},
+  }
+}

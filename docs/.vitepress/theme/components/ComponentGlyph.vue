@@ -443,6 +443,20 @@ defineProps<{
       <i class="g-bar is-md is-soft" />
     </div>
 
+    <div v-else-if="name === 'tabs-nav'" class="g-tabs">
+      <div class="g-tabs-track">
+        <span class="g-tabs-item is-on">
+          <i class="g-bar is-sm" />
+        </span>
+        <span class="g-tabs-item">
+          <i class="g-bar is-sm is-soft" />
+        </span>
+        <span class="g-tabs-item">
+          <i class="g-bar is-sm is-soft" />
+        </span>
+      </div>
+    </div>
+
     <div v-else-if="name === 'popover'" class="g-tooltip g-popover">
       <span class="g-tooltip-bubble">
         <i class="g-bar is-lg" />
