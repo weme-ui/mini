@@ -2,11 +2,11 @@
 import Surface from '../surface.vue'
 
 const variants = [
-  { variant: 'default', title: 'Invoice summary', body: 'Totals for the current billing cycle.' },
-  { variant: 'elevated', title: 'Approval queue', body: 'Three payouts are waiting on finance.' },
-  { variant: 'muted', title: 'Archived customers', body: 'Hidden from search until restored.' },
-  { variant: 'inverted', title: 'Night audit', body: 'Runs after the last payout of the day.' },
-  { variant: 'none', title: 'Inline note', body: 'Sits on the page without its own fill.' },
+  { variant: 'default', title: '发票摘要', body: '当前结算周期的合计。' },
+  { variant: 'elevated', title: '审批队列', body: '有 3 笔打款在等财务处理。' },
+  { variant: 'muted', title: '已归档客户', body: '恢复前不会出现在搜索结果里。' },
+  { variant: 'inverted', title: '夜间对账', body: '当天最后一笔打款之后运行。' },
+  { variant: 'none', title: '行内备注', body: '直接铺在页面上，没有自己的底色。' },
 ] as const
 </script>
 
