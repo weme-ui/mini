@@ -7,7 +7,7 @@ import Float from '../float.vue'
 <template>
   <div class="flex items-center gap-3">
     <div class="relative">
-      <Avatar alt="LC" size="lg" />
+      <Avatar alt="林" size="lg" />
       <Float>
         <Badge label="3" color="error" size="xs" />
       </Float>

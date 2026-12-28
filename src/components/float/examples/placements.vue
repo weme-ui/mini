@@ -19,9 +19,9 @@ const placements = [
 <template>
   <div class="gap-6 grid grid-cols-3 justify-items-center">
     <div v-for="placement in placements" :key="placement" class="relative">
-      <Avatar alt="LC" size="lg" />
+      <Avatar alt="林" size="lg" />
       <Float :placement="placement">
-        <Chip variant="success" :aria-label="`Lin Chen ${placement}`" />
+        <Chip variant="success" :aria-label="`林晨 ${placement}`" />
       </Float>
     </div>
   </div>

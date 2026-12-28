@@ -7,16 +7,16 @@ import Float from '../float.vue'
 <template>
   <div class="flex flex-wrap gap-8 items-center">
     <div class="relative">
-      <Avatar alt="LC" size="lg" />
+      <Avatar alt="林" size="lg" />
       <Float placement="bottom-right" offset="0">
-        <Chip variant="success" aria-label="Online" />
+        <Chip variant="success" aria-label="在线" />
       </Float>
     </div>
 
     <div class="relative">
-      <Avatar alt="AM" size="lg" />
+      <Avatar alt="安" size="lg" />
       <Float placement="bottom-right" offset-x="4px" offset-y="2px">
-        <Chip variant="warning" aria-label="Away" />
+        <Chip variant="warning" aria-label="离开" />
       </Float>
     </div>
   </div>
