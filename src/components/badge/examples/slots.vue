@@ -9,7 +9,7 @@ import Badge from '../badge.vue'
       <template #icon>
         <Icon name="ri:time-line" class="size-3.5" />
       </template>
-      Awaiting review
+      待审核
     </Badge>
   </div>
 </template>

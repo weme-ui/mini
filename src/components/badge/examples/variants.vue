@@ -9,7 +9,7 @@ const variants = ['solid', 'soft', 'outline', 'inverted'] as const
     <Badge
       v-for="variant in variants"
       :key="variant"
-      label="Overdue"
+      label="逾期"
       color="error"
       :variant="variant"
     />

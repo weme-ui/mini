@@ -4,10 +4,10 @@ import Badge from '../badge.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Badge class="relative" label="Invoices" to="/mini/components" />
+    <Badge class="relative" label="发票" to="/mini/components" />
     <Badge
       class="relative"
-      label="Tax guide"
+      label="税务指南"
       to="https://example.com/tax"
       target="_blank"
       rel="noreferrer"

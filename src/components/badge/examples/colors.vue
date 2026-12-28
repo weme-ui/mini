@@ -2,13 +2,13 @@
 import Badge from '../badge.vue'
 
 const badges = [
-  { color: 'default', label: 'Draft' },
-  { color: 'accent', label: 'Featured' },
-  { color: 'neutral', label: 'Archived' },
-  { color: 'info', label: 'Sent' },
-  { color: 'success', label: 'Paid' },
-  { color: 'warning', label: 'Due soon' },
-  { color: 'error', label: 'Failed' },
+  { color: 'default', label: '草稿' },
+  { color: 'accent', label: '精选' },
+  { color: 'neutral', label: '已归档' },
+  { color: 'info', label: '已发送' },
+  { color: 'success', label: '已付' },
+  { color: 'warning', label: '即将到期' },
+  { color: 'error', label: '失败' },
 ] as const
 </script>
 

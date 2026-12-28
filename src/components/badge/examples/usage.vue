@@ -4,6 +4,6 @@ import Badge from '../badge.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Badge label="Paid" color="success" />
+    <Badge label="已付" color="success" />
   </div>
 </template>
