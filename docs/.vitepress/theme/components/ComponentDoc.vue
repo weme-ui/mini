@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import { loadDocsHighlighted } from 'virtual:docs-highlighted'
 import { withBase } from 'vitepress'
-import CopyOrDownloadAsMarkdownButtons from 'vitepress-plugin-llms/vitepress-components/CopyOrDownloadAsMarkdownButtons.vue'
 import { computed } from 'vue'
 import { renderInlineMarkdown, renderMarkdown } from '../../lib/markdown'
 import { buildComponentPage, flattenOutline, getRegistryItem, registry } from '../../lib/registry'
 import ApiTable from './ApiTable.vue'
+import CopyMarkdownButtons from './CopyMarkdownButtons.vue'
 import ExamplePreview from './ExamplePreview.vue'
 
 const props = defineProps<{
@@ -61,7 +61,7 @@ function html(source: string) {
     <header class="doc-hero">
       <div class="doc-hero-title">
         <h1>{{ page.title }}</h1>
-        <CopyOrDownloadAsMarkdownButtons />
+        <CopyMarkdownButtons />
       </div>
       <p
         v-if="page.lead || page.description"
