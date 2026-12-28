@@ -21,13 +21,13 @@
 ### 初始化
 
 ```bash
-pnpm dlx @weme-ui/weme-ui init
+pnpm dlx @weme-ui/weme-ui init --registry weme-ui/mini
 ```
 
 ### 添加组件
 
 ```bash
-pnpm dlx @weme-ui/weme-ui add mini/button
+pnpm dlx @weme-ui/weme-ui add weme-ui/mini/button
 ```
 
 ## 组件列表
