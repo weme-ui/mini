@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 const contents = [
-  { name: 'Starter', class: 'gradient-content-default' },
-  { name: 'Growth', class: 'gradient-content-elevated' },
-  { name: 'Paused', class: 'gradient-content-muted' },
-  { name: 'Night', class: 'gradient-content-inverted' },
-  { name: 'Featured', class: 'gradient-content-accent-2' },
+  { name: '入门版', class: 'gradient-content-default' },
+  { name: '成长版', class: 'gradient-content-elevated' },
+  { name: '已暂停', class: 'gradient-content-muted' },
+  { name: '夜间', class: 'gradient-content-inverted' },
+  { name: '精选', class: 'gradient-content-accent-2' },
 ] as const
 </script>
 
@@ -14,7 +14,7 @@ const contents = [
       v-for="content in contents"
       :key="content.name"
       class="gradient-border-diagonal min-w-28 rounded-lg p-4 text-sm"
-      :class="[content.class, content.name === 'Night' ? 'text-inverted' : '']"
+      :class="[content.class, content.name === '夜间' ? 'text-inverted' : '']"
     >
       {{ content.name }}
     </div>
