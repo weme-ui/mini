@@ -7,8 +7,8 @@ import Tooltip from '../tooltip.vue'
 <template>
   <div class="flex items-center gap-3">
     <ConfigProvider>
-      <Tooltip as-child loading content="Saving invoice">
-        <Button label="Save" />
+      <Tooltip as-child loading content="正在保存发票">
+        <Button label="保存" />
       </Tooltip>
     </ConfigProvider>
   </div>

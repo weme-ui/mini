@@ -7,7 +7,7 @@ import Tooltip from '../tooltip.vue'
 <template>
   <div class="flex items-center gap-3">
     <ConfigProvider>
-      <Tooltip as-child content="Copy invoice number">
+      <Tooltip as-child content="复制发票号">
         <Button label="INV-2048" />
       </Tooltip>
     </ConfigProvider>

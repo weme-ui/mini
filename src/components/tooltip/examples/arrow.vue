@@ -7,8 +7,8 @@ import Tooltip from '../tooltip.vue'
 <template>
   <div class="flex items-center gap-3">
     <ConfigProvider>
-      <Tooltip as-child :arrow="false" content="No arrow">
-        <Button label="Hint" />
+      <Tooltip as-child :arrow="false" content="不显示箭头">
+        <Button label="提示" />
       </Tooltip>
     </ConfigProvider>
   </div>

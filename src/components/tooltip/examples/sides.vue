@@ -18,7 +18,7 @@ const sides = [
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <ConfigProvider>
-      <Tooltip v-for="side in sides" :key="side" as-child :side="side" :content="side">
+      <Tooltip v-for="side in sides" :key="side" as-child :side="side" :content="`方向 ${side}`">
         <Button :label="side" />
       </Tooltip>
     </ConfigProvider>
