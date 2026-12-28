@@ -3,7 +3,7 @@ import { createVariants } from '~/utils/styles'
 
 export const useAlertDialogStyle = createVariants({
   slots: {
-    base: 'flex-(~ col) rounded-md min-w-90 select-none gradient-border-vertical gradient-content-(alert-dialog-bg alert-dialog-opacity) shadow-xl overflow-hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-modal',
+    base: 'flex-(~ col) rounded-md min-w-90 focus-visible:outline-none select-none gradient-border-vertical gradient-content-(alert-dialog-bg alert-dialog-opacity) shadow-xl overflow-hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-modal',
     content:
       'flex items-start gap-sm p-lg rounded-inherit bg-alert-dialog-content b-b b-b-alert-dialog-border',
     icon: 'size-4 my-1',
