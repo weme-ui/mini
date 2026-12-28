@@ -1992,6 +1992,54 @@
       }
     },
     {
+      "name": "overlay",
+      "title": "Overlay",
+      "description": "Covers the viewport behind a dialog or drawer.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/overlay/overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/overlay/overlay.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/overlay/overlay.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/overlay/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/overlay/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/overlay/overlay.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
+      "cssVars": {
+        "overlay": {
+          "bg": "neutral.6"
+        }
+      },
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
       "name": "alert-dialog",
       "title": "Alert Dialog",
       "description": "Asks for confirmation before a destructive or irreversible action.",
@@ -2054,16 +2102,13 @@
         }
       ],
       "dependencies": ["motion-v"],
-      "registryDependencies": ["button", "icon"],
+      "registryDependencies": ["button", "icon", "overlay"],
       "cssVars": {
         "alert-dialog": {
           "bg": "neutral.3",
           "content": "neutral.2",
           "opacity": "40%",
           "border": "neutral.5"
-        },
-        "overlay": {
-          "bg": "neutral.6"
         }
       },
       "meta": {
@@ -2139,16 +2184,104 @@
         }
       ],
       "dependencies": ["motion-v"],
-      "registryDependencies": ["icon"],
+      "registryDependencies": ["icon", "overlay"],
       "cssVars": {
         "modal": {
           "bg": "neutral.3",
           "content": "neutral.2",
           "opacity": "40%",
           "border": "neutral.5"
+        }
+      },
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "Shows a panel attached to the edge of the screen.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/drawer/drawer.vue"
         },
-        "overlay": {
-          "bg": "neutral.6"
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/drawer/drawer.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/drawer/drawer.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/drawer/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/side.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/width.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/height.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/dismissible.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/closable.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/drawer/examples/loading.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/drawer/drawer.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
+      "registryDependencies": ["icon", "overlay"],
+      "cssVars": {
+        "drawer": {
+          "bg": "neutral.3",
+          "content": "neutral.2",
+          "border": "neutral.5"
         }
       },
       "meta": {

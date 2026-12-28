@@ -15,6 +15,11 @@ export default defineConfig<Theme>({
         card: {
           bg: 'neutral.3',
         },
+        drawer: {
+          bg: 'neutral.3',
+          content: 'neutral.2',
+          border: 'neutral.5',
+        },
         modal: {
           bg: 'neutral.3',
           content: 'neutral.2',
