@@ -678,7 +678,7 @@
         {
           "type": "component",
           "kind": "example",
-          "path": "src/components/chip/examples/variants.vue"
+          "path": "src/components/chip/examples/colors.vue"
         },
         {
           "type": "component",
@@ -953,6 +953,84 @@
       "meta": {
         "docs.category": "data",
         "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "progress-bar",
+      "title": "Progress Bar",
+      "description": "Shows how far a task has gone, with optional label, value, and help.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-bar/progress-bar.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-bar/progress-bar.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-bar/progress-bar.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/progress-bar/progress-bar.uno.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/progress-bar/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/help.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/hide-value.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/indeterminate.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/progress-bar/examples/format.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/progress-bar/progress-bar.test.ts"
+        }
+      ],
+      "registryDependencies": ["use-number-formatter"],
+      "meta": {
+        "docs.category": "feedback",
+        "docs.categoryLabel": "Feedback"
       }
     },
     {
@@ -1914,7 +1992,7 @@
     },
     {
       "name": "tabs-nav",
-      "title": "TabsNav",
+      "title": "Tabs Nav",
       "description": "Navigates between routes with tabs styled as links.",
       "type": "component",
       "files": [
@@ -2246,7 +2324,7 @@
         {
           "type": "component",
           "kind": "example",
-          "path": "src/components/alert-dialog/examples/variants.vue"
+          "path": "src/components/alert-dialog/examples/colors.vue"
         },
         {
           "type": "component",
@@ -2484,6 +2562,34 @@
           "path": "src/composables/use-kbd.test.ts"
         }
       ],
+      "meta": {
+        "docs.category": "composables",
+        "docs.categoryLabel": "Composables"
+      }
+    },
+    {
+      "name": "use-number-formatter",
+      "title": "useNumberFormatter",
+      "description": "Creates a locale-aware NumberFormatter from format options.",
+      "type": "composable",
+      "files": [
+        {
+          "type": "composable",
+          "kind": "file",
+          "path": "src/composables/use-number-formatter.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-number-formatter.md"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-number-formatter.test.ts"
+        }
+      ],
+      "dependencies": ["@internationalized/number"],
       "meta": {
         "docs.category": "composables",
         "docs.categoryLabel": "Composables"
