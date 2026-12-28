@@ -2,7 +2,7 @@
 import Badge from '~/components/badge/badge.vue'
 import ScrollArea from '../scroll-area.vue'
 
-const tags = ['Paid', 'Overdue', 'Draft', 'Refunded', 'Disputed', 'Archived', 'Tax hold', 'Manual']
+const tags = ['已付', '逾期', '草稿', '已退款', '争议中', '已归档', '税务暂扣', '手工']
 </script>
 
 <template>
