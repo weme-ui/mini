@@ -31,14 +31,14 @@ describe('alert-dialog', () => {
     expect(ui.actions()).toContain('justify-end')
   })
 
-  it('applies variant icon colors', () => {
-    expect(useAlertDialogStyle({ variant: 'default' }).icon()).toContain('text-highlighted')
-    expect(useAlertDialogStyle({ variant: 'accent' }).icon()).toContain('text-accent')
-    expect(useAlertDialogStyle({ variant: 'neutral' }).icon()).toContain('text-neutral')
-    expect(useAlertDialogStyle({ variant: 'info' }).icon()).toContain('text-info')
-    expect(useAlertDialogStyle({ variant: 'success' }).icon()).toContain('text-success')
-    expect(useAlertDialogStyle({ variant: 'warning' }).icon()).toContain('text-warning')
-    expect(useAlertDialogStyle({ variant: 'error' }).icon()).toContain('text-error')
+  it('applies color icon colors', () => {
+    expect(useAlertDialogStyle({ color: 'default' }).icon()).toContain('text-highlighted')
+    expect(useAlertDialogStyle({ color: 'accent' }).icon()).toContain('text-accent')
+    expect(useAlertDialogStyle({ color: 'neutral' }).icon()).toContain('text-neutral')
+    expect(useAlertDialogStyle({ color: 'info' }).icon()).toContain('text-info')
+    expect(useAlertDialogStyle({ color: 'success' }).icon()).toContain('text-success')
+    expect(useAlertDialogStyle({ color: 'warning' }).icon()).toContain('text-warning')
+    expect(useAlertDialogStyle({ color: 'error' }).icon()).toContain('text-error')
   })
 
   describe('given an alert dialog', () => {

@@ -2,7 +2,7 @@
 import Button from '~/components/button/button.vue'
 import AlertDialog from '../alert-dialog.vue'
 
-const variants = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 'error'] as const
+const colors = ['default', 'accent', 'neutral', 'info', 'success', 'warning', 'error'] as const
 
 const titles = {
   default: '保存发票草稿？',
@@ -18,16 +18,16 @@ const titles = {
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <AlertDialog
-      v-for="variant in variants"
-      :key="variant"
+      v-for="color in colors"
+      :key="color"
       as-child
-      :variant="variant"
-      :title="titles[variant]"
+      :color="color"
+      :title="titles[color]"
       description="此操作需要确认后才会执行。"
       cancel-text="取消"
       action-text="继续"
     >
-      <Button :label="variant" :color="variant" />
+      <Button :label="color" :color="color" />
     </AlertDialog>
   </div>
 </template>

@@ -27,7 +27,7 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<AlertDialogProps>(), {
-  variant: 'default',
+  color: 'default',
   overlay: true,
 })
 
@@ -57,7 +57,7 @@ const resolvedIcon = computed(() => {
   }
 })
 
-const resolvedVariant = computed(() => {
+const resolvedColor = computed(() => {
   switch (props.status) {
     case 'info':
       return 'info'
@@ -68,7 +68,7 @@ const resolvedVariant = computed(() => {
     case 'error':
       return 'error'
     default:
-      return props.variant
+      return props.color
   }
 })
 
@@ -100,7 +100,7 @@ const morph = {
 
 const ui = computed(() =>
   useAlertDialogStyle({
-    variant: resolvedVariant.value,
+    color: resolvedColor.value,
   }),
 )
 
@@ -172,12 +172,7 @@ function handleConfirm() {
                 @click="handleConfirm"
               >
                 <slot name="action">
-                  <Button
-                    :label="actionText"
-                    :icon="actionIcon"
-                    :color="resolvedVariant"
-                    size="sm"
-                  />
+                  <Button :label="actionText" :icon="actionIcon" :color="resolvedColor" size="sm" />
                 </slot>
               </AlertDialogAction>
             </div>

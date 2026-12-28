@@ -19,7 +19,7 @@ export interface AlertDialogProps extends AlertDialogRootProps {
   actionText?: string
   cancelIcon?: IconName
   cancelText?: string
-  variant?: AlertDialogStyleProps['variant']
+  color?: AlertDialogStyleProps['color']
   portal?: Partial<AlertDialogPortalProps>
   overlay?: boolean | Omit<AlertDialogOverlayProps, 'as' | 'asChild'>
   content?: Omit<AlertDialogContentProps, 'as' | 'asChild'> &

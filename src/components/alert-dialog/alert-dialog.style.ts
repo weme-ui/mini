@@ -17,7 +17,7 @@ export const useAlertDialogStyle = createVariants({
   },
 
   variants: {
-    variant: {
+    color: {
       default: { icon: 'text-highlighted' },
       accent: { icon: 'text-accent' },
       neutral: { icon: 'text-neutral' },
@@ -29,7 +29,7 @@ export const useAlertDialogStyle = createVariants({
   },
 
   defaultVariants: {
-    variant: 'default',
+    color: 'default',
   },
 })
 
