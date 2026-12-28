@@ -437,6 +437,13 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'overlay'" class="g-root g-mini g-scrim">
+      <div class="g-scrim-panel">
+        <i class="g-bar is-60" />
+        <i class="g-bar is-soft is-80" />
+      </div>
+    </div>
+
     <div v-else-if="name === 'alert-dialog'" class="g-root g-mini g-alert-dialog">
       <div class="g-row is-stack">
         <i class="g-bar is-60" />
@@ -460,6 +467,19 @@ defineProps<{
       <div class="g-row is-stack">
         <i class="g-bar is-soft is-80" />
         <i class="g-bar is-soft is-60" />
+      </div>
+    </div>
+
+    <div v-else-if="name === 'drawer'" class="g-root g-mini g-drawer">
+      <div class="g-drawer-panel">
+        <div class="g-row g-modal-header">
+          <i class="g-bar is-60" />
+          <i class="g-modal-close" />
+        </div>
+        <div class="g-row is-stack">
+          <i class="g-bar is-soft is-80" />
+          <i class="g-bar is-soft is-60" />
+        </div>
       </div>
     </div>
 
@@ -1169,6 +1189,25 @@ defineProps<{
   background: var(--fill);
 }
 
+.g-scrim {
+  position: relative;
+  min-height: 7.5rem;
+  background: color-mix(in oklch, var(--ink) 35%, var(--shell));
+}
+
+.g-scrim-panel {
+  position: absolute;
+  inset: 1.35rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.7rem;
+  background: var(--shell);
+}
+
 .g-alert-dialog-actions {
   display: flex;
   justify-content: flex-end;
@@ -1190,6 +1229,22 @@ defineProps<{
   height: 0.55rem;
   border: 1px solid var(--edge);
   border-radius: 0.15rem;
+  background: var(--shell);
+}
+
+.g-drawer {
+  align-items: stretch;
+  min-height: 7.5rem;
+  padding: 0;
+}
+
+.g-drawer-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 58%;
+  margin-left: auto;
+  border-left: 1px solid var(--edge);
   background: var(--shell);
 }
 
