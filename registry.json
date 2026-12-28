@@ -1829,6 +1829,90 @@
       }
     },
     {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Switches between layered sections of content.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs/tabs.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs/tabs.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs/tabs.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs/tabs-content.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/tabs/tabs-content.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/tabs/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/side.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/tabs/examples/actions.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/tabs/tabs.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
+      "registryDependencies": ["icon"],
+      "meta": {
+        "docs.category": "navigation",
+        "docs.categoryLabel": "Navigation"
+      }
+    },
+    {
       "name": "popover",
       "title": "Popover",
       "description": "Shows floating content from a click or hover trigger.",
