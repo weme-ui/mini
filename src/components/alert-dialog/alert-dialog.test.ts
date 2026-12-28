@@ -29,8 +29,6 @@ describe('alert-dialog', () => {
     expect(ui.title()).toContain('text-(base highlighted)')
     expect(ui.description()).toContain('text-(xs subtle)')
     expect(ui.actions()).toContain('justify-end')
-    expect(ui.overlay()).toContain('bg-overlay/80')
-    expect(ui.overlay()).toContain('z-overlay')
   })
 
   it('applies variant icon colors', () => {
@@ -85,6 +83,7 @@ describe('alert-dialog', () => {
       expect(content?.textContent).toContain('Delete invoice?')
       expect(content?.textContent).toContain('INV-2048 will be removed.')
       expect(content?.className).toContain('gradient-border-vertical')
+      expect(document.body.querySelector('.bg-overlay\\/80')).not.toBeNull()
       expect(wrapper.get('[data-slot="alert-dialog-trigger"]').attributes('aria-expanded')).toBe(
         'true',
       )

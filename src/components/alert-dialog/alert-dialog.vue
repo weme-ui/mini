@@ -19,6 +19,7 @@ import { computed, toRef, useSlots } from 'vue'
 import { cn } from '~/utils/styles'
 import Button from '../button/button.vue'
 import Icon from '../icon/icon.vue'
+import Overlay from '../overlay/overlay.vue'
 import { useAlertDialogStyle } from './alert-dialog.style'
 
 defineOptions({
@@ -91,16 +92,9 @@ const contentEvents = computed(() => {
 })
 
 const morph = {
-  dialog: {
-    initial: { opacity: 0, top: '51%', scale: 0.9 },
-    animate: { opacity: 1, top: '50%', scale: 1 },
-    exit: { opacity: 0, top: '51%', scale: 0.9 },
-  },
-  overlay: {
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    exit: { opacity: 0 },
-  },
+  initial: { opacity: 0, top: '51%', scale: 0.9 },
+  animate: { opacity: 1, top: '50%', scale: 1 },
+  exit: { opacity: 0, top: '51%', scale: 0.9 },
   transition: { duration: 0.2, ease: 'easeInOut' },
 }
 
@@ -132,11 +126,7 @@ function handleConfirm() {
           v-bind="typeof overlay === 'object' ? overlay : {}"
           as-child
         >
-          <Motion
-            v-bind="morph.overlay"
-            :transition="morph.transition"
-            :class="cn(ui.overlay(), props.ui?.overlay)"
-          />
+          <Overlay :class="cn(ui.overlay(), props.ui?.overlay)" />
         </AlertDialogOverlay>
 
         <AlertDialogContent
@@ -145,11 +135,7 @@ function handleConfirm() {
           data-slot="alert-dialog"
           as-child
         >
-          <Motion
-            v-bind="morph.dialog"
-            :transition="morph.transition"
-            :class="cn(ui.base(), props.ui?.base)"
-          >
+          <Motion v-bind="morph" :class="cn(ui.base(), props.ui?.base)">
             <div :class="cn(ui.content(), props.ui?.content)">
               <slot v-if="!!$slots.icon || !!resolvedIcon" name="icon">
                 <Icon

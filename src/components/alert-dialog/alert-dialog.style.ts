@@ -13,7 +13,7 @@ export const useAlertDialogStyle = createVariants({
     actions: 'flex-(~ y-center) justify-end gap-sm p-sm',
     action: '',
     cancel: '',
-    overlay: 'fixed inset-0 z-overlay bg-overlay/80',
+    overlay: '',
   },
 
   variants: {
