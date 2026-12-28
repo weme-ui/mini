@@ -1,3 +1,8 @@
+---
+dependencies:
+  - 'motion-v'
+---
+
 # Alert Dialog
 
 确认框。打断当前操作，要你选取消或继续。内容走 Portal，默认带遮罩。
@@ -57,7 +62,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/alert-dialog
 
 ## Accessibility
 
-内部是 Reka UI Alert Dialog，固定 modal。触发器默认是 `button`，带 `aria-haspopup="dialog"`、`aria-expanded`，打开时 `aria-controls` 指向内容。内容是 `role="alertdialog"`，`aria-labelledby` 指向标题，`aria-describedby` 指向描述。没有可见标题或描述时，对应节点仍在，只是被 VisuallyHidden 藏起来。打开后焦点落到取消按钮。触发器 `data-slot` 默认是 `alert-dialog`。
+内部是 Reka UI Alert Dialog，固定 modal。触发器默认是 `button`，带 `aria-haspopup="dialog"`、`aria-expanded`，打开时 `aria-controls` 指向内容。内容是 `role="alertdialog"`，`aria-labelledby` 指向标题，`aria-describedby` 指向描述。没有可见标题或描述时，对应节点仍在，只是被 VisuallyHidden 藏起来。打开后焦点落到取消按钮。触发器 `data-slot` 默认是 `alert-dialog-trigger`。内容 `data-slot` 是 `alert-dialog`。
 
 ### Keyboard Interactions
 

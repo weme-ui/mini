@@ -56,7 +56,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Delete' },
       })
 
-      const trigger = wrapper.get('[data-slot="alert-dialog"]')
+      const trigger = wrapper.get('[data-slot="alert-dialog-trigger"]')
       expect(trigger.attributes('aria-haspopup')).toBe('dialog')
       expect(trigger.attributes('aria-expanded')).toBe('false')
       expect(trigger.text()).toContain('Delete')
@@ -76,15 +76,18 @@ describe('alert-dialog', () => {
         slots: { default: 'Delete' },
       })
 
-      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await wrapper.get('[data-slot="alert-dialog-trigger"]').trigger('click')
       await settle()
 
       const content = contentEl()
       expect(content).not.toBeNull()
+      expect(content?.getAttribute('data-slot')).toBe('alert-dialog')
       expect(content?.textContent).toContain('Delete invoice?')
       expect(content?.textContent).toContain('INV-2048 will be removed.')
       expect(content?.className).toContain('gradient-border-vertical')
-      expect(wrapper.get('[data-slot="alert-dialog"]').attributes('aria-expanded')).toBe('true')
+      expect(wrapper.get('[data-slot="alert-dialog-trigger"]').attributes('aria-expanded')).toBe(
+        'true',
+      )
       wrapper.unmount()
     })
 
@@ -100,7 +103,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Open' },
       })
 
-      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await wrapper.get('[data-slot="alert-dialog-trigger"]').trigger('click')
       await settle()
 
       const action = [...document.body.querySelectorAll('button')].find(
@@ -126,7 +129,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Delete' },
       })
 
-      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await wrapper.get('[data-slot="alert-dialog-trigger"]').trigger('click')
       await settle()
 
       const cancel = [...document.body.querySelectorAll('button')].find(
@@ -146,7 +149,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Open' },
       })
 
-      expect(wrapper.get('[data-slot="alert-dialog"]').classes()).toContain('is-extra')
+      expect(wrapper.get('[data-slot="alert-dialog-trigger"]').classes()).toContain('is-extra')
       wrapper.unmount()
     })
 
@@ -163,7 +166,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Delete' },
       })
 
-      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await wrapper.get('[data-slot="alert-dialog-trigger"]').trigger('click')
       await settle()
 
       const icon = contentEl()?.querySelector('[data-slot="icon"]')
@@ -184,7 +187,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Open' },
       })
 
-      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await wrapper.get('[data-slot="alert-dialog-trigger"]').trigger('click')
       await settle()
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       await settle()
@@ -205,7 +208,7 @@ describe('alert-dialog', () => {
         slots: { default: 'Open' },
       })
 
-      await wrapper.get('[data-slot="alert-dialog"]').trigger('click')
+      await wrapper.get('[data-slot="alert-dialog-trigger"]').trigger('click')
       await settle()
 
       const content = contentEl()

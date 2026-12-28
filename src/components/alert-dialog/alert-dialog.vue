@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { AlertDialogEmits, AlertDialogProps } from './alert-dialog.props'
 import { reactivePick } from '@vueuse/core'
+import { AnimatePresence, Motion } from 'motion-v'
 import {
   AlertDialogRoot,
   AlertDialogTrigger,
@@ -14,7 +15,7 @@ import {
   VisuallyHidden,
   useForwardPropsEmits,
 } from 'reka-ui'
-import { computed, toRef, useAttrs, useSlots } from 'vue'
+import { computed, toRef, useSlots } from 'vue'
 import { cn } from '~/utils/styles'
 import Button from '../button/button.vue'
 import Icon from '../icon/icon.vue'
@@ -89,6 +90,20 @@ const contentEvents = computed(() => {
   return {}
 })
 
+const morph = {
+  dialog: {
+    initial: { opacity: 0, top: '51%', scale: 0.9 },
+    animate: { opacity: 1, top: '50%', scale: 1 },
+    exit: { opacity: 0, top: '51%', scale: 0.9 },
+  },
+  overlay: {
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    exit: { opacity: 0 },
+  },
+  transition: { duration: 0.2, ease: 'easeInOut' },
+}
+
 const ui = computed(() =>
   useAlertDialogStyle({
     variant: resolvedVariant.value,
@@ -104,71 +119,93 @@ function handleConfirm() {
   <AlertDialogRoot v-bind="forwarded" v-slot="{ open, close }">
     <AlertDialogTrigger
       :as-child="asChild"
-      :data-slot="$attrs['data-slot'] ?? 'alert-dialog'"
+      :data-slot="$attrs['data-slot'] ?? 'alert-dialog-trigger'"
       :class="props.class"
     >
       <slot v-bind="{ open, close }" />
     </AlertDialogTrigger>
 
     <AlertDialogPortal v-bind="portalProps">
-      <AlertDialogOverlay
-        v-if="!!overlay"
-        v-bind="typeof overlay === 'object' ? overlay : {}"
-        :class="cn(ui.overlay(), props.ui?.overlay)"
-      />
+      <AnimatePresence>
+        <AlertDialogOverlay
+          v-if="!!overlay"
+          v-bind="typeof overlay === 'object' ? overlay : {}"
+          as-child
+        >
+          <Motion
+            v-bind="morph.overlay"
+            :transition="morph.transition"
+            :class="cn(ui.overlay(), props.ui?.overlay)"
+          />
+        </AlertDialogOverlay>
 
-      <AlertDialogContent
-        v-bind="{ ...contentProps, ...$attrs }"
-        v-on="contentEvents"
-        :class="cn(ui.base(), props.ui?.base)"
-      >
-        <div :class="cn(ui.content(), props.ui?.content)">
-          <slot v-if="!!$slots.icon || !!resolvedIcon" name="icon">
-            <Icon
-              v-if="!!resolvedIcon"
-              :name="resolvedIcon"
-              :class="cn(ui.icon(), props.ui?.icon)"
-            />
-          </slot>
-
-          <div v-if="hasTitle || hasDescription" :class="cn(ui.wrapper(), props.ui?.wrapper)">
-            <AlertDialogTitle v-if="hasTitle" :class="cn(ui.title(), props.ui?.title)">
-              <slot name="title">{{ title }}</slot>
-            </AlertDialogTitle>
-
-            <AlertDialogDescription
-              v-if="hasDescription"
-              :class="cn(ui.description(), props.ui?.description)"
-            >
-              <slot name="description">{{ description }}</slot>
-            </AlertDialogDescription>
-          </div>
-          <VisuallyHidden v-if="!hasTitle" as-child>
-            <AlertDialogTitle></AlertDialogTitle>
-          </VisuallyHidden>
-          <VisuallyHidden v-if="!hasDescription" as-child>
-            <AlertDialogDescription></AlertDialogDescription>
-          </VisuallyHidden>
-        </div>
-
-        <div :class="cn(ui.actions(), props.ui?.actions)">
-          <AlertDialogCancel :class="cn(ui.cancel(), props.ui?.cancel)" as-child>
-            <slot name="cancel">
-              <Button :label="cancelText" :icon="cancelIcon" variant="ghost" size="sm" />
-            </slot>
-          </AlertDialogCancel>
-
-          <AlertDialogAction
-            :class="cn(ui.action(), props.ui?.action)"
-            as-child
-            @click="handleConfirm"
+        <AlertDialogContent
+          v-bind="{ ...contentProps, ...$attrs }"
+          v-on="contentEvents"
+          data-slot="alert-dialog"
+          as-child
+        >
+          <Motion
+            v-bind="morph.dialog"
+            :transition="morph.transition"
+            :class="cn(ui.base(), props.ui?.base)"
           >
-            <slot name="action">
-              <Button :label="actionText" :icon="actionIcon" :color="resolvedVariant" size="sm" />
-            </slot>
-          </AlertDialogAction>
-        </div>
-      </AlertDialogContent>
+            <div :class="cn(ui.content(), props.ui?.content)">
+              <slot v-if="!!$slots.icon || !!resolvedIcon" name="icon">
+                <Icon
+                  v-if="!!resolvedIcon"
+                  :name="resolvedIcon"
+                  :class="cn(ui.icon(), props.ui?.icon)"
+                />
+              </slot>
+
+              <div v-if="hasTitle || hasDescription" :class="cn(ui.wrapper(), props.ui?.wrapper)">
+                <AlertDialogTitle v-if="hasTitle" :class="cn(ui.title(), props.ui?.title)">
+                  <slot name="title">{{ title }}</slot>
+                </AlertDialogTitle>
+
+                <AlertDialogDescription
+                  v-if="hasDescription"
+                  :class="cn(ui.description(), props.ui?.description)"
+                >
+                  <slot name="description">{{ description }}</slot>
+                </AlertDialogDescription>
+              </div>
+            </div>
+
+            <div :class="cn(ui.actions(), props.ui?.actions)">
+              <AlertDialogCancel :class="cn(ui.cancel(), props.ui?.cancel)" as-child>
+                <slot name="cancel">
+                  <Button :label="cancelText" :icon="cancelIcon" variant="ghost" size="sm" />
+                </slot>
+              </AlertDialogCancel>
+
+              <AlertDialogAction
+                :class="cn(ui.action(), props.ui?.action)"
+                as-child
+                @click="handleConfirm"
+              >
+                <slot name="action">
+                  <Button
+                    :label="actionText"
+                    :icon="actionIcon"
+                    :color="resolvedVariant"
+                    size="sm"
+                  />
+                </slot>
+              </AlertDialogAction>
+            </div>
+
+            <VisuallyHidden v-if="!hasTitle" as-child>
+              <AlertDialogTitle></AlertDialogTitle>
+            </VisuallyHidden>
+
+            <VisuallyHidden v-if="!hasDescription" as-child>
+              <AlertDialogDescription></AlertDialogDescription>
+            </VisuallyHidden>
+          </Motion>
+        </AlertDialogContent>
+      </AnimatePresence>
     </AlertDialogPortal>
   </AlertDialogRoot>
 </template>
