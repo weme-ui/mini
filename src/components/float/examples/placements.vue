@@ -21,7 +21,7 @@ const placements = [
     <div v-for="placement in placements" :key="placement" class="relative">
       <Avatar alt="林" size="lg" />
       <Float :placement="placement">
-        <Chip variant="success" :aria-label="`林晨 ${placement}`" />
+        <Chip color="success" :aria-label="`林晨 ${placement}`" />
       </Float>
     </div>
   </div>

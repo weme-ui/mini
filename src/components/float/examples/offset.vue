@@ -9,14 +9,14 @@ import Float from '../float.vue'
     <div class="relative">
       <Avatar alt="林" size="lg" />
       <Float placement="bottom-right" offset="0">
-        <Chip variant="success" aria-label="在线" />
+        <Chip color="success" aria-label="在线" />
       </Float>
     </div>
 
     <div class="relative">
       <Avatar alt="安" size="lg" />
       <Float placement="bottom-right" offset-x="4px" offset-y="2px">
-        <Chip variant="warning" aria-label="离开" />
+        <Chip color="warning" aria-label="离开" />
       </Float>
     </div>
   </div>
