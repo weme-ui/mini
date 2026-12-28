@@ -29,7 +29,7 @@ describe('alert-dialog', () => {
     expect(ui.title()).toContain('text-(base highlighted)')
     expect(ui.description()).toContain('text-(xs subtle)')
     expect(ui.actions()).toContain('justify-end')
-    expect(ui.overlay()).toContain('bg-alert-dialog-overlay/80')
+    expect(ui.overlay()).toContain('bg-overlay/80')
     expect(ui.overlay()).toContain('z-overlay')
   })
 

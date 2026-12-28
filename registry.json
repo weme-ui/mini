@@ -2053,14 +2053,17 @@
           "path": "src/components/alert-dialog/alert-dialog.test.ts"
         }
       ],
+      "dependencies": ["motion-v"],
       "registryDependencies": ["button", "icon"],
       "cssVars": {
         "alert-dialog": {
           "bg": "neutral.3",
           "content": "neutral.2",
           "opacity": "40%",
-          "border": "neutral.5",
-          "overlay": "neutral.6"
+          "border": "neutral.5"
+        },
+        "overlay": {
+          "bg": "neutral.6"
         }
       },
       "meta": {

@@ -11,10 +11,12 @@ export default defineConfig<Theme>({
           content: 'neutral.2',
           opacity: '40%',
           border: 'neutral.5',
-          overlay: 'neutral.6',
         },
         card: {
           bg: 'neutral.3',
+        },
+        overlay: {
+          bg: 'neutral.6',
         },
         popover: {
           bg: 'neutral.2',
