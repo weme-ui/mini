@@ -12,16 +12,16 @@ const open = ref(false)
       v-model:open="open"
       as-child
       icon="ri:share-forward-line"
-      title="Share March report"
-      description="Anyone with the link can view the settlement."
+      title="分享 3 月结算单"
+      description="拿到链接的人都可以查看这份结算。"
     >
-      <Button label="Share" />
+      <Button label="分享" />
       <template #content>
         <p class="text-sm">https://weme.example/r/mar-settlement</p>
       </template>
       <template #footer>
-        <Button label="Done" variant="ghost" @click="open = false" />
-        <Button label="Copy link" @click="open = false" />
+        <Button label="完成" variant="ghost" @click="open = false" />
+        <Button label="复制链接" @click="open = false" />
       </template>
     </Modal>
   </div>

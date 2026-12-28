@@ -12,19 +12,19 @@ const open = ref(false)
       v-model:open="open"
       as-child
       :overlay="false"
-      title="Invoice preview"
-      description="The page behind stays visible."
+      title="发票预览"
+      description="背后的页面仍然可见。"
     >
-      <Button label="Preview" />
+      <Button label="预览" />
       <template #content>
         <div class="flex flex-col gap-1 text-sm">
-          <p>INV-2048 · Ada Lovelace</p>
-          <p class="text-subtle">Due 31 Mar · ¥12,480.00</p>
+          <p>INV-2048 · 林晨</p>
+          <p class="text-subtle">3 月 31 日到期 · ¥12,480.00</p>
         </div>
       </template>
       <template #footer>
-        <Button label="Close" variant="ghost" @click="open = false" />
-        <Button label="Open invoice" @click="open = false" />
+        <Button label="关闭" variant="ghost" @click="open = false" />
+        <Button label="打开发票" @click="open = false" />
       </template>
     </Modal>
   </div>

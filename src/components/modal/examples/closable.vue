@@ -12,19 +12,19 @@ const open = ref(false)
       v-model:open="open"
       as-child
       closable
-      title="Keyboard shortcuts"
-      description="Use the close button in the corner, or Done."
+      title="键盘快捷键"
+      description="可用右上角关闭按钮，或点完成。"
     >
-      <Button label="Shortcuts" />
+      <Button label="快捷键" />
       <template #content>
         <ul class="flex flex-col gap-1 text-sm">
-          <li>⌘K Open command menu</li>
-          <li>⌘S Save invoice</li>
-          <li>Esc Close dialog</li>
+          <li>⌘K 打开命令菜单</li>
+          <li>⌘S 保存发票</li>
+          <li>Esc 关闭对话框</li>
         </ul>
       </template>
       <template #footer>
-        <Button label="Done" @click="open = false" />
+        <Button label="完成" @click="open = false" />
       </template>
     </Modal>
   </div>

@@ -12,16 +12,16 @@ const open = ref(false)
       v-model:open="open"
       as-child
       loading
-      title="Uploading receipt"
-      description="INV-2048 is being attached to this payout."
+      title="正在上传回执"
+      description="正在把回执附到 INV-2048 的打款单上。"
     >
-      <Button label="Upload" />
+      <Button label="上传" />
       <template #content>
         <p class="text-sm">receipt-mar-2048.pdf · 1.8 MB</p>
       </template>
       <template #footer>
-        <Button label="Cancel" variant="ghost" disabled @click="open = false" />
-        <Button label="Uploading" loading />
+        <Button label="取消" variant="ghost" disabled @click="open = false" />
+        <Button label="上传中" loading />
       </template>
     </Modal>
   </div>

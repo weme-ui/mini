@@ -12,20 +12,20 @@ const open = ref(false)
       v-model:open="open"
       as-child
       fullscreen
-      title="Release notes"
-      description="What changed in the March payouts update."
+      title="更新说明"
+      description="3 月打款功能这次改了什么。"
     >
-      <Button label="Changelog" />
+      <Button label="更新说明" />
       <template #content>
         <ul class="flex flex-col gap-2 text-sm">
-          <li>Batch export now includes fee breakdowns.</li>
-          <li>Failed payouts keep the original invoice link.</li>
-          <li>Editors can comment without opening billing.</li>
+          <li>批量导出现在会带上手续费明细。</li>
+          <li>失败的打款仍保留原发票链接。</li>
+          <li>编辑可以评论，不必打开结算页。</li>
         </ul>
       </template>
       <template #footer>
-        <Button label="Close" variant="ghost" @click="open = false" />
-        <Button label="Got it" @click="open = false" />
+        <Button label="关闭" variant="ghost" @click="open = false" />
+        <Button label="知道了" @click="open = false" />
       </template>
     </Modal>
   </div>
