@@ -8,7 +8,7 @@ import Avatar from '../avatar.vue'
   <div class="flex items-center gap-3">
     <Avatar alt="林" size="lg">
       <Float placement="bottom-right" offset="2px">
-        <Chip variant="success" animate aria-label="在线" />
+        <Chip color="success" animate aria-label="在线" />
       </Float>
     </Avatar>
   </div>
