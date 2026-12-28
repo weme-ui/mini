@@ -2,11 +2,11 @@
 import Icon from '../icon.vue'
 
 const actions = [
-  { name: 'ri:search-line', label: 'Search invoices' },
-  { name: 'ri:filter-3-line', label: 'Filter' },
-  { name: 'ri:download-line', label: 'Export' },
-  { name: 'ri:printer-line', label: 'Print' },
-  { name: 'ri:more-2-line', label: 'More' },
+  { name: 'ri:search-line', label: '搜索发票' },
+  { name: 'ri:filter-3-line', label: '筛选' },
+  { name: 'ri:download-line', label: '导出' },
+  { name: 'ri:printer-line', label: '打印' },
+  { name: 'ri:more-2-line', label: '更多' },
 ] as const
 </script>
 

@@ -12,7 +12,7 @@ const modes = ['svg', 'bg', 'mask', 'style'] as const
       name="ri:bank-card-line"
       :mode="mode"
       class="size-6 text-accent"
-      aria-label="Billing"
+      aria-label="结算"
       :aria-hidden="false"
     />
   </div>
