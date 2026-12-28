@@ -2072,6 +2072,91 @@
       }
     },
     {
+      "name": "modal",
+      "title": "Modal",
+      "description": "Shows a dialog over the page for viewing or editing content.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/modal/modal.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/modal/modal.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/modal/modal.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/modal/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/dismissible.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/closable.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/loading.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/modal/examples/fullscreen.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/modal/modal.test.ts"
+        }
+      ],
+      "dependencies": ["motion-v"],
+      "registryDependencies": ["icon"],
+      "cssVars": {
+        "modal": {
+          "bg": "neutral.3",
+          "content": "neutral.2",
+          "opacity": "40%",
+          "border": "neutral.5"
+        },
+        "overlay": {
+          "bg": "neutral.6"
+        }
+      },
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
       "name": "use-kbd",
       "title": "useKbd",
       "description": "Maps key names to display symbols.",

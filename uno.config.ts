@@ -15,6 +15,12 @@ export default defineConfig<Theme>({
         card: {
           bg: 'neutral.3',
         },
+        modal: {
+          bg: 'neutral.3',
+          content: 'neutral.2',
+          opacity: '40%',
+          border: 'neutral.5',
+        },
         overlay: {
           bg: 'neutral.6',
         },
