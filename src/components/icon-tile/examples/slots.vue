@@ -8,6 +8,6 @@ import IconTile from '../icon-tile.vue'
     <IconTile variant="soft" color="accent">
       <Icon name="ri:sparkling-line" class="size-4" />
     </IconTile>
-    <span class="text-sm">Forecast assistant</span>
+    <span class="text-sm">预测助手</span>
   </div>
 </template>
