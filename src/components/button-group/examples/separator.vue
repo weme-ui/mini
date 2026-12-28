@@ -6,15 +6,15 @@ import ButtonGroup from '../button-group.vue'
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <ButtonGroup separator>
-      <Button label="Approve" />
-      <Button label="Request changes" />
-      <Button label="Reject" />
+      <Button label="批准" />
+      <Button label="要求修改" />
+      <Button label="驳回" />
     </ButtonGroup>
 
     <ButtonGroup orientation="vertical" separator>
-      <Button label="Move to inbox" />
-      <Button label="Snooze" />
-      <Button label="Archive" />
+      <Button label="移回收件箱" />
+      <Button label="稍后处理" />
+      <Button label="归档" />
     </ButtonGroup>
   </div>
 </template>

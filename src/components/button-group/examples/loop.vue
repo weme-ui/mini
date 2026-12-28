@@ -6,9 +6,9 @@ import ButtonGroup from '../button-group.vue'
 <template>
   <div class="flex items-center gap-3">
     <ButtonGroup loop>
-      <Button label="Inbox" />
-      <Button label="Sent" />
-      <Button label="Archive" />
+      <Button label="收件箱" />
+      <Button label="已发送" />
+      <Button label="归档" />
     </ButtonGroup>
   </div>
 </template>

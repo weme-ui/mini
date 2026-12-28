@@ -8,9 +8,9 @@ const gaps = ['none', 'xs', 'sm', 'md', 'lg'] as const
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <ButtonGroup v-for="gap in gaps" :key="gap" :gap="gap">
-      <Button label="Day" />
-      <Button label="Week" />
-      <Button label="Month" />
+      <Button label="日" />
+      <Button label="周" />
+      <Button label="月" />
     </ButtonGroup>
   </div>
 </template>

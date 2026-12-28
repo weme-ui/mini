@@ -6,9 +6,9 @@ import ButtonGroup from '../button-group.vue'
 <template>
   <div class="flex items-center gap-3">
     <ButtonGroup>
-      <Button label="Day" />
-      <Button label="Week" />
-      <Button label="Month" />
+      <Button label="日" />
+      <Button label="周" />
+      <Button label="月" />
     </ButtonGroup>
   </div>
 </template>
