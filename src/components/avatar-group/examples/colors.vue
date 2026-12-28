@@ -17,14 +17,14 @@ const colors = [
 <template>
   <div class="flex flex-wrap gap-3 items-center">
     <AvatarGroup v-for="color in colors" :key="color" :color="color">
-      <Avatar alt="LC" />
-      <Avatar alt="AM" />
-      <Avatar alt="JR" />
+      <Avatar alt="林" />
+      <Avatar alt="安" />
+      <Avatar alt="江" />
     </AvatarGroup>
     <AvatarGroup color="accent">
-      <Avatar alt="LC" />
-      <Avatar alt="AM" color="error" />
-      <Avatar alt="JR" />
+      <Avatar alt="林" />
+      <Avatar alt="安" color="error" />
+      <Avatar alt="江" />
     </AvatarGroup>
   </div>
 </template>

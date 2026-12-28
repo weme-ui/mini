@@ -6,11 +6,11 @@ import AvatarGroup from '../avatar-group.vue'
 <template>
   <div class="flex items-center gap-3">
     <AvatarGroup :max="3">
-      <Avatar alt="LC" />
-      <Avatar alt="AM" />
-      <Avatar alt="JR" />
-      <Avatar alt="SK" />
-      <Avatar alt="PW" />
+      <Avatar alt="林" />
+      <Avatar alt="安" />
+      <Avatar alt="江" />
+      <Avatar alt="沈" />
+      <Avatar alt="裴" />
     </AvatarGroup>
   </div>
 </template>

@@ -17,8 +17,8 @@ import AvatarGroup from '../avatar-group.vue'
           <Icon name="ri:building-line" class="size-4" />
         </template>
       </Avatar>
-      <Avatar alt="LC" />
+      <Avatar alt="林" />
     </AvatarGroup>
-    <span class="text-sm text-muted">Vendor accounts without photos</span>
+    <span class="text-sm text-muted">没有头像的供应商账户</span>
   </div>
 </template>
