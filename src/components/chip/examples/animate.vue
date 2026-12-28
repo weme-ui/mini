@@ -4,7 +4,7 @@ import Chip from '../chip.vue'
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <Chip label="Live payout" variant="error" animate />
-    <Chip animate variant="success" aria-label="Webhook healthy" />
+    <Chip label="打款进行中" variant="error" animate />
+    <Chip animate variant="success" aria-label="Webhook 正常" />
   </div>
 </template>
