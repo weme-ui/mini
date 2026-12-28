@@ -4,8 +4,8 @@ import Icon from '~/components/icon/icon.vue'
 import Breadcrumb from '../breadcrumb.vue'
 
 const items = [
-  { label: 'Workspace', to: '/mini' },
-  { label: 'Billing', to: '/mini/components/' },
+  { label: '工作区', to: '/mini' },
+  { label: '结算', to: '/mini/components/' },
   { label: 'INV-2048' },
 ]
 </script>
@@ -26,7 +26,7 @@ const items = [
       </template>
 
       <template #end>
-        <Badge label="Overdue" color="error" size="sm" variant="soft" />
+        <Badge label="逾期" color="error" size="sm" variant="soft" />
       </template>
     </Breadcrumb>
   </div>

@@ -2,8 +2,8 @@
 import Breadcrumb from '../breadcrumb.vue'
 
 const items = [
-  { label: 'Workspace', icon: 'ri:home-line', to: '/mini' },
-  { label: 'Billing', icon: 'ri:bank-card-line', to: '/mini/components/' },
+  { label: '工作区', icon: 'ri:home-line', to: '/mini' },
+  { label: '结算', icon: 'ri:bank-card-line', to: '/mini/components/' },
   { label: 'INV-2048', icon: 'ri:bill-line' },
 ]
 </script>
