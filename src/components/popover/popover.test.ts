@@ -38,7 +38,7 @@ describe('popover', () => {
         },
       })
 
-      const trigger = wrapper.get('[data-slot="popover"]')
+      const trigger = wrapper.get('[data-slot="popover-trigger"]')
       expect(trigger.attributes('data-mode')).toBe('click')
       expect(trigger.attributes('aria-haspopup')).toBe('dialog')
       expect(trigger.attributes('aria-expanded')).toBe('false')
@@ -56,14 +56,15 @@ describe('popover', () => {
         },
       })
 
-      await wrapper.get('[data-slot="popover"]').trigger('click')
+      await wrapper.get('[data-slot="popover-trigger"]').trigger('click')
       await settle()
 
       const content = contentEl()
       expect(content).not.toBeNull()
+      expect(content?.getAttribute('data-slot')).toBe('popover')
       expect(content?.textContent).toContain('Invite sent')
       expect(content?.className).toContain('gradient-content-popover-bg')
-      expect(wrapper.get('[data-slot="popover"]').attributes('aria-expanded')).toBe('true')
+      expect(wrapper.get('[data-slot="popover-trigger"]').attributes('aria-expanded')).toBe('true')
       wrapper.unmount()
     })
 
@@ -73,7 +74,7 @@ describe('popover', () => {
         slots: { default: 'Open', content: 'Body' },
       })
 
-      expect(wrapper.get('[data-slot="popover"]').classes()).toContain('is-extra')
+      expect(wrapper.get('[data-slot="popover-trigger"]').classes()).toContain('is-extra')
       wrapper.unmount()
     })
 
@@ -87,7 +88,7 @@ describe('popover', () => {
         },
       })
 
-      expect(wrapper.text()).toContain('Anchor')
+      expect(wrapper.get('[data-slot="popover-anchor"]').text()).toContain('Anchor')
       wrapper.unmount()
     })
 
@@ -101,7 +102,7 @@ describe('popover', () => {
         },
       })
 
-      await wrapper.get('[data-slot="popover"]').trigger('click')
+      await wrapper.get('[data-slot="popover-trigger"]').trigger('click')
       await settle()
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       await settle()
@@ -118,7 +119,7 @@ describe('popover', () => {
         slots: { default: 'Hover', content: 'Preview' },
       })
 
-      expect(wrapper.get('[data-slot="popover"]').attributes('data-mode')).toBe('hover')
+      expect(wrapper.get('[data-slot="popover-trigger"]').attributes('data-mode')).toBe('hover')
       wrapper.unmount()
     })
   })

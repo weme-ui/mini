@@ -83,7 +83,7 @@ const ui = usePopoverStyle()
   >
     <Component.Trigger
       v-if="!!$slots.default"
-      :data-slot="$attrs['data-slot'] ?? 'popover'"
+      :data-slot="$attrs['data-slot'] ?? 'popover-trigger'"
       :data-mode="mode"
       :reference="reference"
       :class="props.class"
@@ -94,7 +94,7 @@ const ui = usePopoverStyle()
 
     <Component.Anchor
       v-if="'Anchor' in Component && !!$slots.anchor"
-      :data-slot="$attrs['data-slot'] ?? 'popover'"
+      :data-slot="$attrs['data-slot'] ?? 'popover-anchor'"
       :reference="reference"
       :class="props.class"
       :as-child="asChild"
@@ -107,6 +107,7 @@ const ui = usePopoverStyle()
         <Component.Content
           v-bind="{ ...contentProps, ...$attrs }"
           v-on="contentEvents"
+          data-slot="popover"
           :class="cn(ui.content(), props.ui?.content)"
           as-child
         >

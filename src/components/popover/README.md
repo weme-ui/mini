@@ -54,7 +54,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/popover
 
 ## Accessibility
 
-`'click'` 时内部是 Reka UI Popover。触发器默认是 `button`，带 `aria-haspopup="dialog"`、`aria-expanded`，打开时 `aria-controls` 指向内容。内容是 `role="dialog"`，`aria-labelledby` 指向触发器。触发器 `data-slot` 默认是 `popover`，并带 `data-mode`。
+`'click'` 时内部是 Reka UI Popover。触发器默认是 `button`，带 `aria-haspopup="dialog"`、`aria-expanded`，打开时 `aria-controls` 指向内容。内容是 `role="dialog"`，`aria-labelledby` 指向触发器。触发器 `data-slot` 默认是 `popover-trigger`，并带 `data-mode`。锚点 `data-slot` 默认是 `popover-anchor`。内容 `data-slot` 是 `popover`。
 
 `'hover'` 时内部是 Reka UI Hover Card。触发器默认是 `a`，没有 `aria-haspopup`。内容没有 `role="dialog"`。指针移入或聚焦会打开，离开或失焦会关闭。
 
