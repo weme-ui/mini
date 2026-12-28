@@ -4,23 +4,23 @@ import Alert from '../alert.vue'
 const alerts = [
   {
     status: 'info',
-    title: 'Invite pending',
-    description: 'A join link was sent to finance@acme.com. It expires in 48 hours.',
+    title: '邀请待接受',
+    description: '加入链接已发到 finance@acme.com，48 小时后失效。',
   },
   {
     status: 'success',
-    title: 'Domain verified',
-    description: 'mail.acme.com can now send invoices from this workspace.',
+    title: '域名已验证',
+    description: 'mail.acme.com 现在可以从这个工作区发送发票。',
   },
   {
     status: 'warning',
-    title: 'Usage at 90%',
-    description: 'You have 1,200 API calls left in this billing cycle.',
+    title: '用量已达 90%',
+    description: '本结算周期还剩 1,200 次 API 调用。',
   },
   {
     status: 'error',
-    title: 'Sync stopped',
-    description: 'The accounting connector lost access. Reconnect to resume imports.',
+    title: '同步已停止',
+    description: '财务连接器失去访问权限。重新连接后才能继续导入。',
   },
 ] as const
 </script>

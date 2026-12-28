@@ -8,8 +8,8 @@ import Alert from '../alert.vue'
       as="section"
       class="w-full"
       status="success"
-      title="Payout queued"
-      description="Funds leave tonight at 18:00 UTC."
+      title="打款已排队"
+      description="资金将于今晚 18:00 UTC 划出。"
     />
   </div>
 </template>

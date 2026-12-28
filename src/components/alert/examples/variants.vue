@@ -11,8 +11,8 @@ const variants = ['solid', 'soft', 'outline', 'inverted'] as const
       :key="variant"
       :variant="variant"
       status="info"
-      title="Scheduled maintenance"
-      description="API requests may pause for up to 10 minutes on Sunday 02:00 UTC."
+      title="计划维护"
+      description="周日 02:00 UTC，API 请求可能暂停最多 10 分钟。"
     />
   </div>
 </template>

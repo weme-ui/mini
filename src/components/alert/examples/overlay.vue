@@ -8,11 +8,11 @@ import Alert from '../alert.vue'
       class="w-full"
       to="/mini/components"
       status="success"
-      title="Invoice INV-2048 paid"
-      description="Open the receipt to download the PDF."
+      title="发票 INV-2048 已付款"
+      description="打开回执即可下载 PDF。"
     >
       <template #overlay>
-        <a href="/mini/components" aria-label="Open invoice INV-2048" />
+        <a href="/mini/components" aria-label="打开发票 INV-2048" />
       </template>
     </Alert>
   </div>

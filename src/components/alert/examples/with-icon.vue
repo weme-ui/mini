@@ -7,8 +7,8 @@ import Alert from '../alert.vue'
     <Alert
       class="w-full"
       icon="ri:sparkling-line"
-      title="Forecast is ready"
-      description="The model finished training on last quarter’s invoices."
+      title="预测已就绪"
+      description="模型已用上季度发票完成训练。"
     />
   </div>
 </template>

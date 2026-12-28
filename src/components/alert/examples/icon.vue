@@ -7,8 +7,8 @@ import Alert from '../alert.vue'
   <div class="flex items-center gap-3 w-full">
     <Alert
       class="w-full"
-      title="Two-factor required"
-      description="Finance exports stay locked until an authenticator is added."
+      title="需要双重验证"
+      description="添加身份验证器之前，财务导出保持锁定。"
       variant="soft"
     >
       <template #icon>

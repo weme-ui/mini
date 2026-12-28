@@ -10,20 +10,20 @@ import Alert from '../alert.vue'
     <Alert class="w-full" color="accent" variant="soft">
       <template #start>
         <div class="pb-sm">
-          <Avatar alt="LC" color="inverted" size="sm" />
+          <Avatar alt="林" color="inverted" size="sm" />
         </div>
       </template>
 
-      <template #title>Lin Chen mentioned you</template>
+      <template #title>林晨提到了你</template>
 
       <template #description>
-        Review the
-        <Link to="/mini/components" label="Q4 forecast" color="warning" variant="underline" />
-        before Friday’s close.
+        请在周五关账前审阅
+        <Link to="/mini/components" label="第四季度预测" color="warning" variant="underline" />
+        。
       </template>
 
       <template #end>
-        <Badge label="New" variant="soft" color="warning" size="sm" />
+        <Badge label="新" variant="soft" color="warning" size="sm" />
       </template>
     </Alert>
   </div>

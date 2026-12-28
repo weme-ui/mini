@@ -8,8 +8,8 @@ import Alert from '../alert.vue'
       class="w-full"
       to="/mini/components"
       status="info"
-      title="Release notes"
-      description="See what changed in this week’s billing update."
+      title="更新说明"
+      description="查看本周结算更新改了什么。"
     />
     <Alert
       class="w-full"
@@ -18,8 +18,8 @@ import Alert from '../alert.vue'
       rel="noreferrer"
       external-icon="ri:share-box-line"
       status="warning"
-      title="Provider incident"
-      description="Card payments are delayed. Open the status page for live updates."
+      title="支付通道故障"
+      description="银行卡付款出现延迟。打开状态页查看实时进展。"
     />
   </div>
 </template>

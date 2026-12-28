@@ -9,8 +9,8 @@ import Alert from '../alert.vue'
       dismissible
       close-icon="ri:close-circle-line"
       status="info"
-      title="Cookie notice"
-      description="We use cookies to keep you signed in and to remember table filters."
+      title="Cookie 说明"
+      description="我们使用 Cookie 保持登录，并记住表格筛选。"
     />
   </div>
 </template>

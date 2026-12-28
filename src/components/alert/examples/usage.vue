@@ -7,8 +7,8 @@ import Alert from '../alert.vue'
     <Alert
       class="w-full"
       status="warning"
-      title="Payment failed"
-      description="The card ending in 4242 was declined. Update billing to keep the workspace active."
+      title="付款失败"
+      description="尾号 4242 的银行卡被拒。请更新结算信息，以免工作区停用。"
     />
   </div>
 </template>

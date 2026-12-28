@@ -8,12 +8,12 @@ import Alert from '../alert.vue'
     <Alert
       class="w-full"
       status="error"
-      title="Import failed"
-      description="12 rows were skipped because the tax ID column was empty."
+      title="导入失败"
+      description="有 12 行因税号列为空被跳过。"
       variant="outline"
     >
       <template #actions>
-        <Button size="xs" variant="soft" color="error" label="Download" />
+        <Button size="xs" variant="soft" color="error" label="下载" />
       </template>
     </Alert>
   </div>
