@@ -7,7 +7,7 @@ const saved = ref(false)
 
 <template>
   <div class="flex items-center gap-3">
-    <button type="button" aria-label="Save invoice" @click="saved = !saved">
+    <button type="button" aria-label="收藏发票" @click="saved = !saved">
       <IconToggle
         :active="saved"
         default-icon="ri:bookmark-line"

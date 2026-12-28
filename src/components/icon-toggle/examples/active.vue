@@ -4,12 +4,12 @@ import IconToggle from '../icon-toggle.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <IconToggle default-icon="ri:star-line" active-icon="ri:star-fill" aria-label="Not starred" />
+    <IconToggle default-icon="ri:star-line" active-icon="ri:star-fill" aria-label="未加星标" />
     <IconToggle
       default-icon="ri:star-line"
       active-icon="ri:star-fill"
       active
-      aria-label="Starred invoice"
+      aria-label="已加星标的发票"
       class="data-[active]:text-warning"
     />
   </div>

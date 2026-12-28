@@ -9,7 +9,7 @@ const expanded = ref(false)
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <button type="button" aria-label="Pin invoice" @click="pinned = !pinned">
+    <button type="button" aria-label="置顶发票" @click="pinned = !pinned">
       <IconToggle
         :active="pinned"
         default-icon="ri:pushpin-line"
@@ -18,11 +18,11 @@ const expanded = ref(false)
       />
     </button>
 
-    <button type="button" aria-label="Previous invoice" @click="collapsed = !collapsed">
+    <button type="button" aria-label="上一张发票" @click="collapsed = !collapsed">
       <IconToggle :active="collapsed" motion="backward" default-icon="ri:arrow-left-s-line" />
     </button>
 
-    <button type="button" aria-label="Next invoice" @click="expanded = !expanded">
+    <button type="button" aria-label="下一张发票" @click="expanded = !expanded">
       <IconToggle :active="expanded" motion="forward" default-icon="ri:arrow-right-s-line" />
     </button>
   </div>
