@@ -6,6 +6,7 @@ import { highlightCode, renderHighlightedMarkdown } from './highlight-code.ts'
 import {
   buildComponentPage,
   getDocItems,
+  getRegistryItem,
   itemHighlightsSource,
   itemSourceFiles,
   sourceFileLang,
@@ -13,7 +14,15 @@ import {
 
 const VIRTUAL_ID = 'virtual:docs-highlighted'
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`
+const ITEM_PREFIX = 'virtual:docs-item/'
+const RESOLVED_ITEM_PREFIX = `\0${ITEM_PREFIX}`
 const SHIKI_PREFIX = '\0shiki:'
+
+export interface DocsHighlightedItem {
+  installationHtml: string
+  usageHtml: string
+  sourceHtml: Record<string, string>
+}
 
 function readRepoFile(repoRoot: string, path?: string) {
   if (!path) return ''
@@ -33,12 +42,40 @@ function parseIdQuery(id: string) {
   }
 }
 
+async function buildItemHtml(
+  repoRoot: string,
+  name: string,
+  watch: (file: string) => void,
+): Promise<DocsHighlightedItem> {
+  const item = getRegistryItem(name)
+  if (!item) return { installationHtml: '', usageHtml: '', sourceHtml: {} }
+
+  const docFile = item.files.find((file) => file.kind === 'doc')
+  if (docFile?.path) watch(resolve(repoRoot, docFile.path))
+  const page = buildComponentPage(item, readRepoFile(repoRoot, docFile?.path))
+  const installationHtml = await renderHighlightedMarkdown(page.installationMarkdown)
+  const usageHtml = page.usageMarkdown ? await renderHighlightedMarkdown(page.usageMarkdown) : ''
+  const sourceHtml: Record<string, string> = {}
+  if (itemHighlightsSource(item)) {
+    for (const file of itemSourceFiles(item)) {
+      const abs = resolve(repoRoot, file.path)
+      watch(abs)
+      sourceHtml[file.path] = await highlightCode(
+        readRepoFile(repoRoot, file.path),
+        sourceFileLang(file.path),
+      )
+    }
+  }
+  return { installationHtml, usageHtml, sourceHtml }
+}
+
 export function docsShikiPlugin(repoRoot: string): Plugin {
   return {
     name: 'docs-shiki',
     enforce: 'pre',
     async resolveId(id, importer) {
       if (id === VIRTUAL_ID) return RESOLVED_VIRTUAL_ID
+      if (id.startsWith(ITEM_PREFIX)) return `\0${id}`
       if (id.startsWith('\0')) return
 
       const { filename, query } = parseIdQuery(id)
@@ -50,32 +87,30 @@ export function docsShikiPlugin(repoRoot: string): Plugin {
     },
     async load(id) {
       if (id === RESOLVED_VIRTUAL_ID) {
-        const installationHtml: Record<string, string> = {}
-        const usageHtml: Record<string, string> = {}
-        const sourceHtml: Record<string, string> = {}
-        for (const item of getDocItems()) {
-          const docFile = item.files.find((file) => file.kind === 'doc')
-          if (docFile?.path) this.addWatchFile(resolve(repoRoot, docFile.path))
-          const page = buildComponentPage(item, readRepoFile(repoRoot, docFile?.path))
-          installationHtml[item.name] = await renderHighlightedMarkdown(page.installationMarkdown)
-          if (page.usageMarkdown)
-            usageHtml[item.name] = await renderHighlightedMarkdown(page.usageMarkdown)
-          if (itemHighlightsSource(item)) {
-            for (const file of itemSourceFiles(item)) {
-              const abs = resolve(repoRoot, file.path)
-              this.addWatchFile(abs)
-              sourceHtml[file.path] = await highlightCode(
-                readRepoFile(repoRoot, file.path),
-                sourceFileLang(file.path),
-              )
-            }
-          }
-        }
         this.addWatchFile(resolve(repoRoot, 'registry.json'))
+        const loaders = getDocItems()
+          .map(
+            (item) =>
+              `  ${JSON.stringify(item.name)}: () => import(${JSON.stringify(`${ITEM_PREFIX}${item.name}`)})`,
+          )
+          .join(',\n')
         return [
-          `export const installationHtml = ${JSON.stringify(installationHtml)}`,
-          `export const usageHtml = ${JSON.stringify(usageHtml)}`,
-          `export const sourceHtml = ${JSON.stringify(sourceHtml)}`,
+          `export const docsHighlightedLoaders = {\n${loaders}\n}`,
+          'export async function loadDocsHighlighted(name) {',
+          '  const loader = docsHighlightedLoaders[name]',
+          '  return loader ? loader() : { installationHtml: "", usageHtml: "", sourceHtml: {} }',
+          '}',
+        ].join('\n')
+      }
+
+      if (id.startsWith(RESOLVED_ITEM_PREFIX)) {
+        const name = id.slice(RESOLVED_ITEM_PREFIX.length)
+        this.addWatchFile(resolve(repoRoot, 'registry.json'))
+        const html = await buildItemHtml(repoRoot, name, (file) => this.addWatchFile(file))
+        return [
+          `export const installationHtml = ${JSON.stringify(html.installationHtml)}`,
+          `export const usageHtml = ${JSON.stringify(html.usageHtml)}`,
+          `export const sourceHtml = ${JSON.stringify(html.sourceHtml)}`,
         ].join('\n')
       }
 

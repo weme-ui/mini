@@ -11,14 +11,13 @@ const exampleModules = import.meta.glob<{ default: Component }>(
 )
 
 const exampleSources = import.meta.glob<string>('../../../../src/components/**/examples/*.vue', {
-  eager: true,
   query: '?raw',
   import: 'default',
 })
 
 const highlightedSources = import.meta.glob<string>(
   '../../../../src/components/**/examples/*.vue',
-  { eager: true, query: '?shiki&lang=vue', import: 'default' },
+  { query: '?shiki&lang=vue', import: 'default' },
 )
 
 function resolveKey(modules: Record<string, unknown>) {
@@ -29,29 +28,31 @@ function resolveKey(modules: Record<string, unknown>) {
   })
 }
 
+async function loadGlobString(
+  modules: Record<string, () => Promise<string | { default: string }>>,
+) {
+  const key = resolveKey(modules)
+  if (!key) return ''
+  const loaded = await modules[key]!()
+  return typeof loaded === 'string' ? loaded : loaded.default || ''
+}
+
 const Example = computed(() => {
   const key = resolveKey(exampleModules)
   const loader = key ? exampleModules[key] : null
   return loader ? defineAsyncComponent(loader) : null
 })
 
-const source = computed(() => {
-  const key = resolveKey(exampleSources)
-  return key ? exampleSources[key] || '' : ''
-})
-
-const highlighted = computed(() => {
-  const key = resolveKey(highlightedSources)
-  return key ? highlightedSources[key] || '' : ''
-})
+const source = await loadGlobString(exampleSources)
+const highlighted = await loadGlobString(highlightedSources)
 
 const shortPath = computed(() => props.path.split('/').slice(-2).join('/'))
 const copied = ref(false)
 
 async function copySource() {
-  if (!source.value) return
+  if (!source) return
   try {
-    await navigator.clipboard.writeText(source.value)
+    await navigator.clipboard.writeText(source)
     copied.value = true
     window.setTimeout(() => {
       copied.value = false

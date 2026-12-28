@@ -8,4 +8,6 @@ import { useData } from 'vitepress'
 const { params } = useData()
 </script>
 
-<ComponentDoc :name="params.name" />
+<Suspense>
+  <ComponentDoc :name="params.name" />
+</Suspense>

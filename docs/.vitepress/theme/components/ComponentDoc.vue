@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { installationHtml, sourceHtml, usageHtml } from 'virtual:docs-highlighted'
+import { loadDocsHighlighted } from 'virtual:docs-highlighted'
 import { withBase } from 'vitepress'
 import CopyOrDownloadAsMarkdownButtons from 'vitepress-plugin-llms/vitepress-components/CopyOrDownloadAsMarkdownButtons.vue'
 import { computed } from 'vue'
@@ -14,36 +14,37 @@ const props = defineProps<{
 
 const readmeModules = {
   ...import.meta.glob<string>('../../../../src/components/**/README.md', {
-    eager: true,
     query: '?raw',
     import: 'default',
   }),
   ...import.meta.glob<string>('../../../../src/composables/*.md', {
-    eager: true,
     query: '?raw',
     import: 'default',
   }),
 }
 
-function resolveReadme(path?: string) {
+async function resolveReadme(path?: string) {
   if (!path) return ''
   const key = Object.keys(readmeModules).find(
     (modulePath) =>
       modulePath.endsWith(`/${path}`) || modulePath.endsWith(path) || modulePath.includes(path),
   )
-  return key ? readmeModules[key] || '' : ''
+  if (!key) return ''
+  const loaded = await readmeModules[key]!()
+  return typeof loaded === 'string' ? loaded : loaded.default || ''
 }
 
-const page = computed(() => {
-  const item = getRegistryItem(props.name, registry)
-  if (!item) return null
-  const docFile = item.files.find((file) => file.kind === 'doc')
-  return buildComponentPage(item, resolveReadme(docFile?.path), registry)
-})
+const item = getRegistryItem(props.name, registry)
+const docFile = item?.files.find((file) => file.kind === 'doc')
+const page = item ? buildComponentPage(item, await resolveReadme(docFile?.path), registry) : null
+const highlighted = await loadDocsHighlighted(props.name)
+const installationHtml = highlighted.installationHtml
+const usageHtml = highlighted.usageHtml
+const sourceHtml = highlighted.sourceHtml
 
 const outlineIds = computed(() => {
-  if (!page.value) return new Map<string, string>()
-  return new Map(flattenOutline(page.value.outline).map((header) => [header.title, header.slug]))
+  if (!page) return new Map<string, string>()
+  return new Map(flattenOutline(page.outline).map((header) => [header.title, header.slug]))
 })
 
 function headingId(title: string) {
@@ -91,10 +92,7 @@ function html(source: string) {
     </header>
 
     <h2 :id="headingId('Installation')">Installation</h2>
-    <div
-      class="doc-install"
-      v-html="installationHtml[page.name] || html(page.installationMarkdown)"
-    />
+    <div class="doc-install" v-html="installationHtml || html(page.installationMarkdown)" />
 
     <template v-if="page.usageExample">
       <h2 :id="headingId('Usage')">Usage</h2>
@@ -102,7 +100,7 @@ function html(source: string) {
     </template>
     <template v-else-if="page.usageMarkdown">
       <h2 :id="headingId('Usage')">Usage</h2>
-      <div class="doc-install" v-html="usageHtml[page.name] || html(page.usageMarkdown)" />
+      <div class="doc-install" v-html="usageHtml || html(page.usageMarkdown)" />
     </template>
 
     <template v-if="page.featureExamples.length">

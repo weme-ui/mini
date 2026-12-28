@@ -3,9 +3,11 @@
 declare module 'uno.css'
 
 declare module 'virtual:docs-highlighted' {
-  export const installationHtml: Record<string, string>
-  export const usageHtml: Record<string, string>
-  export const sourceHtml: Record<string, string>
+  export function loadDocsHighlighted(name: string): Promise<{
+    installationHtml: string
+    usageHtml: string
+    sourceHtml: Record<string, string>
+  }>
 }
 
 declare module '*?shiki&lang=vue' {
