@@ -4,7 +4,7 @@ import Button from '../button.vue'
 
 <template>
   <form class="flex items-center gap-3" @submit.prevent>
-    <Button type="submit" label="Create invoice" color="accent" />
-    <Button type="reset" variant="outline" label="Clear form" />
+    <Button type="submit" label="创建发票" color="accent" />
+    <Button type="reset" variant="outline" label="清空表单" />
   </form>
 </template>

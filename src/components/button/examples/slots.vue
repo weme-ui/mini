@@ -9,14 +9,14 @@ import Button from '../button.vue'
       <template #icon>
         <Icon name="ri:file-excel-2-line" class="size-4" />
       </template>
-      Download CSV
+      下载 CSV
     </Button>
 
-    <Button loading label="Sync ledger">
+    <Button loading label="同步账本">
       <template #loading-icon>
         <Icon name="ri:refresh-line" class="size-4 animate-spin" />
       </template>
-      <template #loading-label>Syncing ledger…</template>
+      <template #loading-label>正在同步账本…</template>
     </Button>
   </div>
 </template>

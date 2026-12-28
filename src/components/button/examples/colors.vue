@@ -3,13 +3,13 @@ import Button from '../button.vue'
 
 const variants = ['solid', 'soft', 'outline', 'ghost', 'plain', 'inverted'] as const
 const actions = [
-  { color: 'default', label: 'Save' },
-  { color: 'accent', label: 'Pay' },
-  { color: 'neutral', label: 'Hold' },
-  { color: 'info', label: 'Sync' },
-  { color: 'success', label: 'Paid' },
-  { color: 'warning', label: 'Retry' },
-  { color: 'error', label: 'Void' },
+  { color: 'default', label: '保存' },
+  { color: 'accent', label: '付款' },
+  { color: 'neutral', label: '暂缓' },
+  { color: 'info', label: '同步' },
+  { color: 'success', label: '已付' },
+  { color: 'warning', label: '重试' },
+  { color: 'error', label: '作废' },
 ] as const
 </script>
 

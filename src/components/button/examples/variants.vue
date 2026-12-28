@@ -2,12 +2,12 @@
 import Button from '../button.vue'
 
 const actions = [
-  { variant: 'solid', label: 'Approve payout' },
-  { variant: 'soft', label: 'Save draft' },
-  { variant: 'outline', label: 'Download PDF' },
-  { variant: 'ghost', label: 'View history' },
-  { variant: 'plain', label: 'Skip for now' },
-  { variant: 'inverted', label: 'Upgrade plan' },
+  { variant: 'solid', label: '批准打款' },
+  { variant: 'soft', label: '保存草稿' },
+  { variant: 'outline', label: '下载 PDF' },
+  { variant: 'ghost', label: '查看历史' },
+  { variant: 'plain', label: '稍后再说' },
+  { variant: 'inverted', label: '升级套餐' },
 ] as const
 </script>
 

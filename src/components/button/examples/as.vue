@@ -4,6 +4,6 @@ import Button from '../button.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Button as="a" href="/mini/components" variant="outline" label="Open billing docs" />
+    <Button as="a" href="/mini/components" variant="outline" label="打开结算文档" />
   </div>
 </template>

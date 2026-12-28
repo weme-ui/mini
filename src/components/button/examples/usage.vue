@@ -4,6 +4,6 @@ import Button from '../button.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Button label="Save changes" />
+    <Button label="保存修改" />
   </div>
 </template>

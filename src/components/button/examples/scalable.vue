@@ -4,6 +4,6 @@ import Button from '../button.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Button label="Pin to sidebar" :scalable="false" variant="ghost" />
+    <Button label="固定到侧栏" :scalable="false" variant="ghost" />
   </div>
 </template>
