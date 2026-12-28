@@ -11,9 +11,9 @@ export const useModalStyle = createVariants({
     description: 'text-(xs subtle) leading-normal',
     content: 'flex-1 gap-sm p-lg text-sm rounded-inherit bg-modal-content b-(~ modal-border)',
     footer: 'flex justify-end gap-sm p-sm',
-    close: 'absolute top-2 right-2 p- rounded-lg transition-colors hover:bg-current/10',
+    close: 'absolute top-2 right-2 p-0.75 rounded-lg transition-colors hover:bg-current/10',
     closeIcon: 'size-4',
-    overlay: 'fixed inset-0 z-overlay bg-overlay/80',
+    overlay: '',
   },
 
   variants: {

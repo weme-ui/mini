@@ -25,8 +25,6 @@ describe('modal', () => {
     expect(ui.content()).toContain('bg-modal-content')
     expect(ui.content()).toContain('b-(~ modal-border)')
     expect(ui.footer()).toContain('justify-end')
-    expect(ui.overlay()).toContain('bg-overlay/80')
-    expect(ui.overlay()).toContain('z-overlay')
   })
 
   it('applies fullscreen and loading variants', () => {
@@ -83,6 +81,7 @@ describe('modal', () => {
       expect(content?.textContent).toContain('Send an invite.')
       expect(content?.className).toContain('gradient-border-vertical')
       expect(content?.className).toContain('min-w-90')
+      expect(document.body.querySelector('.bg-overlay\\/80')).not.toBeNull()
       expect(wrapper.get('[data-slot="modal-trigger"]').attributes('aria-expanded')).toBe('true')
       wrapper.unmount()
     })

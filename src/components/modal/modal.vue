@@ -18,6 +18,7 @@ import { computed, toRef, useSlots } from 'vue'
 import { toBoolValue } from '~/utils/props'
 import { cn } from '~/utils/styles'
 import Icon from '../icon/icon.vue'
+import Overlay from '../overlay/overlay.vue'
 import { useModalStyle } from './modal.style'
 
 defineOptions({
@@ -62,16 +63,9 @@ const contentEvents = computed(() => {
 })
 
 const morph = computed(() => ({
-  dialog: {
-    initial: { opacity: 0, top: props.fullscreen ? '0' : '51%', scale: 0.9 },
-    animate: { opacity: 1, top: props.fullscreen ? '0' : '50%', scale: 1 },
-    exit: { opacity: 0, top: props.fullscreen ? '0' : '51%', scale: 0.9 },
-  },
-  overlay: {
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    exit: { opacity: 0 },
-  },
+  initial: { opacity: 0, top: props.fullscreen ? '0' : '51%', scale: 0.9 },
+  animate: { opacity: 1, top: props.fullscreen ? '0' : '50%', scale: 1 },
+  exit: { opacity: 0, top: props.fullscreen ? '0' : '51%', scale: 0.9 },
   transition: { duration: 0.2, ease: 'easeInOut' },
 }))
 
@@ -100,20 +94,11 @@ const ui = computed(() =>
           v-bind="typeof overlay === 'object' ? overlay : {}"
           as-child
         >
-          <Motion
-            v-bind="morph.overlay"
-            :transition="morph.transition"
-            :class="cn(ui.overlay(), props.ui?.overlay)"
-          />
+          <Overlay :class="cn(ui.overlay(), props.ui?.overlay)" />
         </DialogOverlay>
 
         <DialogContent v-bind="{ ...contentProps, ...$attrs }" v-on="contentEvents" as-child>
-          <Motion
-            v-bind="morph.dialog"
-            data-slot="modal"
-            :transition="morph.transition"
-            :class="cn(ui.base(), props.ui?.base)"
-          >
+          <Motion v-bind="morph" data-slot="modal" :class="cn(ui.base(), props.ui?.base)">
             <header v-if="hasTitle || hasDescription" :class="cn(ui.header(), props.ui?.header)">
               <slot v-if="!!loading || !!$slots.icon || !!icon" name="icon">
                 <Icon
