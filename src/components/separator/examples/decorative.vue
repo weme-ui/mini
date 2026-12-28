@@ -4,8 +4,8 @@ import Separator from '../separator.vue'
 
 <template>
   <div class="flex flex-col gap-3 w-64">
-    <span class="text-sm">Workspace</span>
+    <span class="text-sm">工作区</span>
     <Separator decorative />
-    <span class="text-sm text-muted">Billing contacts</span>
+    <span class="text-sm text-muted">结算联系人</span>
   </div>
 </template>

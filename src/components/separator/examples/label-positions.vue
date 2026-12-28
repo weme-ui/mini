@@ -9,7 +9,7 @@ const positions = ['start', 'center', 'end'] as const
     <Separator
       v-for="labelPosition in positions"
       :key="labelPosition"
-      label="Payment methods"
+      label="付款方式"
       :label-position="labelPosition"
     />
   </div>
