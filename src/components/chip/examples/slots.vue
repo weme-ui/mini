@@ -4,6 +4,6 @@ import Chip from '../chip.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Chip variant="warning">3 张发票待审核</Chip>
+    <Chip color="warning">3 张发票待审核</Chip>
   </div>
 </template>

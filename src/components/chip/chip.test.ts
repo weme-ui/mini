@@ -5,7 +5,7 @@ import { useChipStyle } from './chip.style'
 import Chip from './chip.vue'
 
 describe('chip', () => {
-  it('applies the default variant and md size', () => {
+  it('applies the default color and md size', () => {
     const ui = useChipStyle({})
     expect(ui.root()).toContain('flex-(inline y-center)')
     expect(ui.indicator()).toContain('rounded-full')
@@ -26,14 +26,14 @@ describe('chip', () => {
     expect(lg.label()).toContain('text-sm')
   })
 
-  it('applies color variants on the indicator', () => {
-    expect(useChipStyle({ variant: 'default' }).indicator()).toContain('bg-inverted')
-    expect(useChipStyle({ variant: 'accent' }).indicator()).toContain('bg-accent')
-    expect(useChipStyle({ variant: 'neutral' }).indicator()).toContain('bg-neutral')
-    expect(useChipStyle({ variant: 'info' }).indicator()).toContain('bg-info')
-    expect(useChipStyle({ variant: 'success' }).indicator()).toContain('bg-success')
-    expect(useChipStyle({ variant: 'warning' }).indicator()).toContain('bg-warning')
-    expect(useChipStyle({ variant: 'error' }).indicator()).toContain('bg-error')
+  it('applies colors on the indicator', () => {
+    expect(useChipStyle({ color: 'default' }).indicator()).toContain('bg-inverted')
+    expect(useChipStyle({ color: 'accent' }).indicator()).toContain('bg-accent')
+    expect(useChipStyle({ color: 'neutral' }).indicator()).toContain('bg-neutral')
+    expect(useChipStyle({ color: 'info' }).indicator()).toContain('bg-info')
+    expect(useChipStyle({ color: 'success' }).indicator()).toContain('bg-success')
+    expect(useChipStyle({ color: 'warning' }).indicator()).toContain('bg-warning')
+    expect(useChipStyle({ color: 'error' }).indicator()).toContain('bg-error')
   })
 
   it('applies the ping wrapper when animate is true', () => {

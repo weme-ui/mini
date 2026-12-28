@@ -10,7 +10,7 @@ export const useChipStyle = createVariants({
   },
 
   variants: {
-    variant: {
+    color: {
       default: { wrapper: 'before:bg-inverted/60', indicator: 'bg-inverted' },
       accent: { wrapper: 'before:bg-accent/60', indicator: 'bg-accent' },
       neutral: { wrapper: 'before:bg-neutral/60', indicator: 'bg-neutral' },
@@ -32,7 +32,7 @@ export const useChipStyle = createVariants({
   },
 
   defaultVariants: {
-    variant: 'default',
+    color: 'default',
     size: 'md',
   },
 })

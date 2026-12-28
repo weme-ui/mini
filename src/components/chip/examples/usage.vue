@@ -4,6 +4,6 @@ import Chip from '../chip.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Chip label="在线" variant="success" />
+    <Chip label="在线" color="success" />
   </div>
 </template>

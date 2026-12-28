@@ -8,13 +8,13 @@ import { useChipStyle } from './chip.style'
 
 const props = withDefaults(defineProps<ChipProps>(), {
   as: 'span',
-  variant: 'default',
+  color: 'default',
   size: 'md',
 })
 
 const ui = computed(() =>
   useChipStyle({
-    variant: props.variant,
+    color: props.color,
     size: props.size,
     animate: toBoolValue(props.animate),
   }),
