@@ -3,7 +3,7 @@ import { createVariants } from '~/utils/styles'
 
 export const useBadgeStyle = createVariants({
   slots: {
-    root: 'flex-(inline center) rounded-md w-fit text-nowrap font-medium select-none focus-visible:outline-none',
+    root: 'flex-(inline center) rounded-xl w-fit text-nowrap font-medium select-none focus-visible:outline-none',
     icon: '',
   },
 
