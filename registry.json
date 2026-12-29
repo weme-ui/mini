@@ -1031,6 +1031,71 @@
       }
     },
     {
+      "name": "item-card-group",
+      "title": "Item Card Group",
+      "description": "Groups item cards in a list or two-column grid.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/item-card-group/item-card-group.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/item-card-group/item-card-group.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/item-card-group/item-card-group.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/item-card-group/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card-group/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card-group/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card-group/examples/to.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card-group/examples/slots.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/item-card-group/item-card-group.test.ts"
+        }
+      ],
+      "cssVars": {
+        "item-card-group": {
+          "bg": "neutral.2",
+          "opacity": "40%",
+          "border": "neutral.4",
+          "hover-color": "neutral.4"
+        }
+      },
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
       "name": "progress-bar",
       "title": "Progress Bar",
       "description": "Shows how far a task has gone, with optional label, value, and help.",

@@ -30,6 +30,12 @@ export default defineConfig<Theme>({
           soft: 'neutral.2',
           opacity: '40%',
         },
+        'item-card-group': {
+          bg: 'neutral.2',
+          opacity: '40%',
+          border: 'neutral.4',
+          'hover-color': 'neutral.4',
+        },
         modal: {
           bg: 'neutral.3',
           content: 'neutral.2',
