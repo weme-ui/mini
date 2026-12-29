@@ -25,6 +25,11 @@ export default defineConfig<Theme>({
           content: 'neutral.2',
           border: 'neutral.5',
         },
+        'item-card': {
+          bg: 'neutral.1',
+          soft: 'neutral.2',
+          opacity: '40%',
+        },
         modal: {
           bg: 'neutral.3',
           content: 'neutral.2',

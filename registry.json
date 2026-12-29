@@ -956,6 +956,81 @@
       }
     },
     {
+      "name": "item-card",
+      "title": "Item Card",
+      "description": "Shows one record with optional icon, title, description, and action.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/item-card/item-card.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/item-card/item-card.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/item-card/item-card.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/item-card/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card/examples/to.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card/examples/overlay.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/item-card/examples/slots.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/item-card/item-card.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon-tile", "link", "link-overlay"],
+      "cssVars": {
+        "item-card": {
+          "bg": "neutral.1",
+          "soft": "neutral.2",
+          "opacity": "40%"
+        }
+      },
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
       "name": "progress-bar",
       "title": "Progress Bar",
       "description": "Shows how far a task has gone, with optional label, value, and help.",
