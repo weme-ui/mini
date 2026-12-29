@@ -8,9 +8,9 @@ export default defineConfig<Theme>({
     presetWemeUI({
       cssVars: {
         'action-bar': {
-          bg: 'neutral.3',
+          bg: 'neutral.2',
           offset: '1.5rem',
-          border: 'neutral.5',
+          border: 'neutral.4',
         },
         'alert-dialog': {
           bg: 'neutral.3',
@@ -19,12 +19,12 @@ export default defineConfig<Theme>({
           border: 'neutral.5',
         },
         card: {
-          bg: 'neutral.3',
+          bg: 'neutral.2',
         },
         drawer: {
-          bg: 'neutral.3',
-          content: 'neutral.2',
-          border: 'neutral.5',
+          bg: 'neutral.2',
+          content: 'neutral.1',
+          border: 'neutral.4',
         },
         'item-card': {
           bg: 'neutral.1',

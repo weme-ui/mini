@@ -947,7 +947,7 @@
       "registryDependencies": ["icon"],
       "cssVars": {
         "card": {
-          "bg": "neutral.3"
+          "bg": "neutral.2"
         }
       },
       "meta": {
@@ -2566,9 +2566,9 @@
       "dependencies": ["motion-v"],
       "cssVars": {
         "action-bar": {
-          "bg": "neutral.3",
+          "bg": "neutral.2",
           "offset": "1.5rem",
-          "border": "neutral.5"
+          "border": "neutral.4"
         }
       },
       "meta": {
@@ -2816,9 +2816,9 @@
       "registryDependencies": ["icon", "overlay"],
       "cssVars": {
         "drawer": {
-          "bg": "neutral.3",
-          "content": "neutral.2",
-          "border": "neutral.5"
+          "bg": "neutral.2",
+          "content": "neutral.1",
+          "border": "neutral.4"
         }
       },
       "meta": {
