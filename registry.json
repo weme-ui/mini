@@ -2359,6 +2359,76 @@
       }
     },
     {
+      "name": "action-bar",
+      "title": "Action Bar",
+      "description": "Shows a floating bar of actions for the current selection.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/action-bar/action-bar.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/action-bar/action-bar.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/action-bar/action-bar.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/action-bar/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/action-bar/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/action-bar/examples/selection.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/action-bar/examples/actions.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/action-bar/examples/close.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/action-bar/examples/safe-area.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/action-bar/action-bar.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon", "use-portal"],
+      "dependencies": ["motion-v"],
+      "cssVars": {
+        "action-bar": {
+          "bg": "neutral.3",
+          "border": "neutral.5"
+        }
+      },
+      "meta": {
+        "docs.category": "overlay",
+        "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
       "name": "alert-dialog",
       "title": "Alert Dialog",
       "description": "Asks for confirmation before a destructive or irreversible action.",
@@ -2686,6 +2756,33 @@
         }
       ],
       "dependencies": ["motion-v"],
+      "meta": {
+        "docs.category": "composables",
+        "docs.categoryLabel": "Composables"
+      }
+    },
+    {
+      "name": "use-portal",
+      "title": "usePortal",
+      "description": "Resolves the Teleport target from a portal ref or Config Provider.",
+      "type": "composable",
+      "files": [
+        {
+          "type": "composable",
+          "kind": "file",
+          "path": "src/composables/use-portal.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-portal.md"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-portal.test.ts"
+        }
+      ],
       "meta": {
         "docs.category": "composables",
         "docs.categoryLabel": "Composables"

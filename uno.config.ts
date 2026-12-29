@@ -6,6 +6,11 @@ export default defineConfig<Theme>({
   presets: [
     presetWemeUI({
       cssVars: {
+        'action-bar': {
+          bg: 'neutral.3',
+          offset: '1.5rem',
+          border: 'neutral.5',
+        },
         'alert-dialog': {
           bg: 'neutral.3',
           content: 'neutral.2',
