@@ -55,6 +55,11 @@ export default defineConfig<Theme>({
           'thumb-color': 'neutral.8',
           'thumb-hover-color': 'neutral.9',
         },
+        surface: {
+          bg: 'neutral.2',
+          'elevated-bg': 'neutral.4',
+          'muted-bg': 'neutral.6',
+        },
         tooltip: {
           bg: 'neutral.5',
           color: 'neutral.12',

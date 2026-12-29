@@ -1636,6 +1636,13 @@
           "path": "src/components/surface/surface.test.ts"
         }
       ],
+      "cssVars": {
+        "surface": {
+          "bg": "neutral.2",
+          "elevated-bg": "neutral.4",
+          "muted-bg": "neutral.6"
+        }
+      },
       "meta": {
         "docs.category": "layout",
         "docs.categoryLabel": "Layout"

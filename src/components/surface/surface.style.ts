@@ -6,9 +6,9 @@ export const useSurfaceStyle = createVariants({
 
   variants: {
     variant: {
-      default: 'bg-default',
-      elevated: 'bg-elevated',
-      muted: 'bg-muted',
+      default: 'bg-surface',
+      elevated: 'bg-surface-elevated',
+      muted: 'bg-surface-muted',
       inverted: 'bg-inverted',
       none: '',
     },

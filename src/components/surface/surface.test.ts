@@ -8,17 +8,17 @@ describe('surface', () => {
   it('applies base text and default background', () => {
     const classes = useSurfaceStyle({})
     expect(classes).toContain('text-default')
-    expect(classes).toContain('bg-default')
+    expect(classes).toContain('bg-surface')
   })
 
   it('applies variant backgrounds', () => {
-    expect(useSurfaceStyle({ variant: 'elevated' })).toContain('bg-elevated')
-    expect(useSurfaceStyle({ variant: 'muted' })).toContain('bg-muted')
+    expect(useSurfaceStyle({ variant: 'elevated' })).toContain('bg-surface-elevated')
+    expect(useSurfaceStyle({ variant: 'muted' })).toContain('bg-surface-muted')
     expect(useSurfaceStyle({ variant: 'inverted' })).toContain('bg-inverted')
     expect(useSurfaceStyle({ variant: 'none' })).toContain('text-default')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-default')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-elevated')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-muted')
+    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-surface')
+    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-surface-elevated')
+    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-surface-muted')
     expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-inverted')
   })
 
@@ -32,7 +32,7 @@ describe('surface', () => {
       expect(wrapper.element.tagName).toBe('DIV')
       expect(wrapper.text()).toContain('Surface')
       expect(wrapper.classes()).toContain('text-default')
-      expect(wrapper.classes()).toContain('bg-default')
+      expect(wrapper.classes()).toContain('bg-surface')
       expect(await axe(wrapper.element)).toHaveNoViolations()
       wrapper.unmount()
     })
@@ -53,7 +53,7 @@ describe('surface', () => {
         slots: { default: 'Surface' },
       })
 
-      expect(wrapper.classes()).toContain('bg-elevated')
+      expect(wrapper.classes()).toContain('bg-surface-elevated')
       wrapper.unmount()
     })
 
@@ -64,7 +64,7 @@ describe('surface', () => {
       })
 
       expect(wrapper.classes()).toContain('text-default')
-      expect(wrapper.classes()).not.toContain('bg-default')
+      expect(wrapper.classes()).not.toContain('bg-surface')
       wrapper.unmount()
     })
   })
