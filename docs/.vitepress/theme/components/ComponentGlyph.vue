@@ -363,6 +363,30 @@ defineProps<{
       </div>
     </div>
 
+    <div v-else-if="name === 'item-card-group'" class="g-root g-mini g-item-card-group">
+      <div class="g-row">
+        <i class="g-bar is-md" />
+      </div>
+      <div class="g-row">
+        <span class="g-pill is-ghost is-sq">
+          <i class="g-spark is-sm" />
+        </span>
+        <span class="g-item-card-copy">
+          <i class="g-bar is-60" />
+          <i class="g-bar is-soft is-80" />
+        </span>
+      </div>
+      <div class="g-row">
+        <span class="g-pill is-ghost is-sq">
+          <i class="g-spark is-sm" />
+        </span>
+        <span class="g-item-card-copy">
+          <i class="g-bar is-60" />
+          <i class="g-bar is-soft is-80" />
+        </span>
+      </div>
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1262,6 +1286,10 @@ defineProps<{
 
 .g-item-card .g-pill:not(.is-sq) {
   width: 2.4rem;
+}
+
+.g-item-card-group .g-row {
+  width: 100%;
 }
 
 .g-scrim {
