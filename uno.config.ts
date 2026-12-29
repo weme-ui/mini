@@ -37,6 +37,10 @@ export default defineConfig<Theme>({
           border: 'neutral.4',
           'hover-color': 'neutral.4',
         },
+        metrics: {
+          bg: 'neutral.1',
+          opacity: '40%',
+        },
         modal: {
           bg: 'neutral.3',
           content: 'neutral.2',

@@ -1096,6 +1096,80 @@
       }
     },
     {
+      "name": "metrics",
+      "title": "Metrics",
+      "description": "Shows a metric with optional title, value, trend, and chart.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/metrics/metrics.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/metrics/metrics.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/metrics/metrics.style.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/metrics/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/metrics/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/metrics/examples/orientation.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/metrics/examples/format.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/metrics/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/metrics/examples/with-action.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/metrics/examples/with-footer.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/metrics/metrics.test.ts"
+        }
+      ],
+      "registryDependencies": ["icon", "use-number-formatter"],
+      "cssVars": {
+        "metrics": {
+          "bg": "neutral.1",
+          "opacity": "40%"
+        }
+      },
+      "meta": {
+        "docs.category": "data",
+        "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
       "name": "progress-bar",
       "title": "Progress Bar",
       "description": "Shows how far a task has gone, with optional label, value, and help.",
