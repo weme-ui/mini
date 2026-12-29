@@ -474,6 +474,20 @@ defineProps<{
       </div>
     </div>
 
+    <div v-else-if="name === 'action-bar'" class="g-root g-mini g-action-bar">
+      <div class="g-row is-stack">
+        <i class="g-bar is-soft is-80" />
+        <i class="g-bar is-soft is-60" />
+      </div>
+      <div class="g-action-bar-bar">
+        <i class="g-bar is-sm" />
+        <span class="g-pill is-fill">
+          <i class="g-bar is-sm" />
+        </span>
+        <i class="g-modal-close" />
+      </div>
+    </div>
+
     <div v-else-if="name === 'alert-dialog'" class="g-root g-mini g-alert-dialog">
       <div class="g-row is-stack">
         <i class="g-bar is-60" />
@@ -1236,6 +1250,28 @@ defineProps<{
   border: 1px solid var(--edge);
   border-radius: 0.7rem;
   background: var(--shell);
+}
+
+.g-action-bar {
+  min-height: 7.5rem;
+}
+
+.g-action-bar-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--edge);
+}
+
+.g-action-bar-bar .g-pill {
+  width: 3.1rem;
+  height: 1.35rem;
+}
+
+.g-action-bar-bar .g-modal-close {
+  margin-left: auto;
 }
 
 .g-alert-dialog-actions {
