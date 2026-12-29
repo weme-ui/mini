@@ -49,7 +49,7 @@ const items = getComponentItems()
   max-width: 38rem;
   padding-bottom: 2.5rem;
   margin-bottom: 2rem;
-  border-bottom: 1px solid var(--docs-line);
+  border-bottom: 1px solid var(--border);
 }
 
 .index-kicker {
@@ -63,7 +63,7 @@ const items = getComponentItems()
 
 .index-hero h1 {
   margin: 0;
-  color: var(--vp-c-text-1);
+  color: var(--text-highlighted);
   font-size: clamp(2rem, 4.4vw, 3.15rem);
   font-weight: 720;
   line-height: 1.08;
@@ -73,7 +73,7 @@ const items = getComponentItems()
 .index-lead {
   margin: 0.9rem 0 1.35rem;
   max-width: 32rem;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 1.05rem;
   line-height: 1.55;
 }
@@ -84,8 +84,8 @@ const items = getComponentItems()
   height: 2.15rem;
   padding: 0 0.95rem;
   border-radius: 999px;
-  background: var(--vp-c-text-1);
-  color: var(--vp-c-bg);
+  background: var(--bg-inverted);
+  color: var(--text-inverted);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
@@ -97,7 +97,7 @@ const items = getComponentItems()
 
 .index-cta:hover {
   background: var(--accent-11);
-  color: var(--neutral-1);
+  color: var(--text-inverted);
 }
 
 .index-cta:focus-visible {
@@ -129,25 +129,14 @@ const items = getComponentItems()
   position: relative;
   display: flex;
   flex-direction: column;
-  isolation: isolate;
-  overflow: visible;
-  border: 1px solid var(--docs-line);
-  border-radius: var(--docs-radius);
-  background: var(--docs-card);
-  box-shadow: var(--docs-ring);
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-3xl);
+  background: var(--card-bg);
   animation: index-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--i, 0) * 45ms);
   transition: transform 0.2s ease;
-}
-
-.index-card::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -5px;
-  border: 1px solid var(--docs-ring-line);
-  border-radius: calc(var(--docs-radius) + 5px);
-  pointer-events: none;
 }
 
 .index-card:hover {
@@ -167,7 +156,7 @@ const items = getComponentItems()
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding: 1.15rem 1.25rem 0.95rem;
+  padding: 0.7rem 0.75rem 0.85rem;
 }
 
 .index-card h2 {
@@ -179,7 +168,7 @@ const items = getComponentItems()
 }
 
 .index-card h2 a {
-  color: var(--vp-c-text-1);
+  color: var(--text-highlighted);
   text-decoration: none;
 }
 
@@ -198,7 +187,7 @@ const items = getComponentItems()
   margin: 0;
   display: -webkit-box;
   overflow: hidden;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 0.875rem;
   line-height: 1.45;
   -webkit-box-orient: vertical;
@@ -210,12 +199,11 @@ const items = getComponentItems()
   flex: 1;
   place-items: center;
   min-height: 12.75rem;
-  margin: 0 -1px -1px;
   padding: 2rem;
   overflow: hidden;
-  border: 1px solid var(--docs-line);
-  border-radius: 0 0 var(--docs-radius) var(--docs-radius);
-  background: var(--docs-well);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--bg);
 }
 
 .index-card-well :deep(.glyph) {

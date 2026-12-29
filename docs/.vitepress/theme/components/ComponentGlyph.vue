@@ -593,12 +593,12 @@ defineProps<{
 
 <style scoped>
 .glyph {
-  --ink: color-mix(in oklch, var(--neutral-12) 40%, transparent);
-  --ink-soft: color-mix(in oklch, var(--neutral-12) 20%, transparent);
-  --edge: var(--docs-line);
-  --shell: var(--docs-card);
-  --fill: var(--vp-c-text-1);
-  --mini-radius: 1rem;
+  --ink: color-mix(in oklch, var(--text-highlighted) 40%, transparent);
+  --ink-soft: color-mix(in oklch, var(--text-highlighted) 20%, transparent);
+  --edge: var(--border);
+  --shell: var(--card-bg);
+  --fill: var(--text-highlighted);
+  --mini-radius: var(--radius-lg);
   display: grid;
   place-items: center;
   width: 100%;
@@ -685,7 +685,7 @@ defineProps<{
   height: 2.1rem;
   border: 1px solid var(--edge);
   border-radius: 0.45rem;
-  background: var(--docs-well);
+  background: var(--popover-bg);
 }
 
 .g-pill {
@@ -709,7 +709,7 @@ defineProps<{
 }
 
 .g-pill.is-fill .g-spark {
-  background: var(--docs-well);
+  background: var(--popover-bg);
 }
 
 .g-pill.is-fill {
@@ -717,7 +717,7 @@ defineProps<{
 }
 
 .g-pill.is-fill .g-bar {
-  background: var(--docs-well);
+  background: var(--popover-bg);
 }
 
 .g-pill.is-ghost {
@@ -797,7 +797,7 @@ defineProps<{
   padding: 0 0.5rem;
   border: 1px solid var(--edge);
   border-radius: 0.45rem;
-  background: var(--docs-well);
+  background: var(--popover-bg);
 }
 
 .g-input {
@@ -1049,7 +1049,7 @@ defineProps<{
 }
 
 .g-row.is-fill-row .g-bar {
-  background: var(--docs-well);
+  background: var(--popover-bg);
 }
 
 .g-checks {
@@ -1130,7 +1130,7 @@ defineProps<{
 }
 
 .g-group .is-on .g-bar {
-  background: var(--docs-well);
+  background: var(--popover-bg);
 }
 
 .g-segment {
@@ -1522,7 +1522,7 @@ defineProps<{
   place-items: center;
   overflow: hidden;
   border-radius: 999px;
-  box-shadow: 0 0 0 2px var(--docs-well);
+  box-shadow: 0 0 0 2px var(--popover-bg);
 }
 
 .g-avatars .g-root + .g-root {

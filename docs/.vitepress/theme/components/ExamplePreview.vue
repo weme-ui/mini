@@ -99,30 +99,25 @@ async function copySource() {
 <style scoped>
 .example-preview {
   margin: 0.85rem 0 2.25rem;
-  overflow: visible;
-  border: 1px solid var(--docs-line);
-  border-radius: var(--docs-radius);
-  background: var(--docs-card);
-  box-shadow: var(--docs-ring);
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-3xl);
+  background: var(--card-bg);
 }
 
 .example-stage {
-  margin: -1px -1px 0;
-  border: 1px solid var(--docs-line);
-  border-radius: var(--docs-radius) var(--docs-radius) 0 0;
-  background: var(--docs-well);
-}
-
-.example-preview:not(:has(.example-code)) .example-stage {
-  margin: -1px;
-  border-radius: var(--docs-radius);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--bg);
 }
 
 .example-stage-body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 9.5rem;
+  min-height: 13.75rem;
   padding: 2.75rem 1.75rem;
 }
 
@@ -133,12 +128,11 @@ async function copySource() {
 
 .example-missing {
   margin: 0;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 0.9rem;
 }
 
 .example-code {
-  border-top: 1px solid var(--docs-line);
   background: transparent;
 }
 
@@ -147,11 +141,11 @@ async function copySource() {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.55rem 0.85rem;
+  padding: 0.65rem 0.7rem 0.2rem;
   list-style: none;
   cursor: pointer;
   user-select: none;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 0.75rem;
   font-weight: 500;
   background: transparent;
@@ -170,7 +164,7 @@ async function copySource() {
 }
 
 .example-lang {
-  color: var(--vp-c-text-3);
+  color: var(--text-subtle);
   font-family: var(--vp-font-family-mono);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
@@ -199,17 +193,17 @@ async function copySource() {
 
 .example-copy:hover,
 .example-code > summary:hover {
-  color: var(--vp-c-text-1);
+  color: var(--text-highlighted);
 }
 
 .example-copy:hover {
-  border-color: var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  border-color: var(--border);
+  background: var(--bg-elevated);
 }
 
 .example-toggle-closed,
 .example-toggle-open {
-  color: var(--vp-c-text-2);
+  color: var(--text);
 }
 
 .example-toggle-open {
@@ -218,7 +212,7 @@ async function copySource() {
 
 .example-code[open] .example-toggle-open {
   display: inline;
-  color: var(--vp-c-brand-1);
+  color: var(--accent-11);
 }
 
 .example-code[open] .example-toggle-closed {

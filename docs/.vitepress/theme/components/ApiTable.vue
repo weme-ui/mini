@@ -164,7 +164,7 @@ function highlight(value?: string) {
 }
 
 .api-table-head {
-  color: var(--vp-c-text-3);
+  color: var(--text-subtle);
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -178,7 +178,7 @@ function highlight(value?: string) {
   padding: 0;
   background: transparent;
   border: 0;
-  border-top: 1px solid var(--vp-c-divider);
+  border-top: 1px solid var(--border);
   border-radius: 0;
 }
 
@@ -194,7 +194,7 @@ function highlight(value?: string) {
 
 .api-table-row:hover,
 .api-table-row[open] {
-  background: var(--docs-row-hover);
+  background: var(--bg-elevated);
 }
 
 .api-cell {
@@ -205,7 +205,7 @@ function highlight(value?: string) {
 }
 
 .api-name {
-  color: var(--vp-c-text-1);
+  color: var(--text-highlighted);
   font-size: 0.9rem;
   line-height: 1.4;
 }
@@ -218,7 +218,7 @@ function highlight(value?: string) {
 }
 
 .api-desc-inline {
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 0.8125rem;
 }
 
@@ -226,7 +226,7 @@ function highlight(value?: string) {
   justify-self: end;
   width: 0.9rem;
   height: 0.9rem;
-  fill: var(--vp-c-text-3);
+  fill: var(--text-subtle);
   transition: transform 0.18s ease;
 }
 
@@ -248,7 +248,7 @@ function highlight(value?: string) {
 
 .api-detail-desc {
   min-width: 0;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 0.84rem;
   line-height: 1.65;
 }

@@ -22,31 +22,26 @@ async function copyCommand() {
 
 const features = [
   {
-    place: 'a',
     icon: 'layers',
     title: '源码在项目里',
     body: '现成的组件库改起来像拔河。Slim 把文件写进项目，你改的就是自己的代码。',
   },
   {
-    place: 'b',
     icon: 'dial',
     title: 'UnoCSS',
     body: '没用 Tailwind。我觉得它更可控，定制空间也大一点。',
   },
   {
-    place: 'c',
     icon: 'sliders',
     title: '约定自己定',
     body: '颜色、圆角、间距是项目里的事。组件跟着走就行，不用先拆主题。',
   },
   {
-    place: 'd',
     icon: 'nodes',
     title: 'Reka UI',
     body: '焦点、键盘这些已经有人做好了。看起来怎样你定，我没再包一层主题。',
   },
   {
-    place: 'e',
     icon: 'mark',
     title: '还早',
     body: '我尽力了，但现在别用在生产上。先翻翻源码，有哪里不对告诉我。',
@@ -84,61 +79,61 @@ const features = [
             v-for="(feature, index) in features"
             :key="feature.title"
             class="feature"
-            :data-place="feature.place"
             :style="{ '--i': String(index) }"
           >
-            <span class="feature-mesh" aria-hidden="true" />
-            <svg class="feature-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <g
-                v-if="feature.icon === 'layers'"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linejoin="round"
-              >
-                <rect x="6" y="10" width="15" height="15" rx="3" />
-                <rect x="11" y="6" width="15" height="15" rx="3" />
-              </g>
-              <g
-                v-else-if="feature.icon === 'dial'"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              >
-                <circle cx="16" cy="16" r="10" />
-                <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none" />
-                <path d="M16 16 22 11" />
-              </g>
-              <g
-                v-else-if="feature.icon === 'sliders'"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              >
-                <path d="M10 8v16M16 8v16M22 8v16" />
-                <circle cx="10" cy="14" r="2.3" fill="currentColor" stroke="none" />
-                <circle cx="16" cy="20" r="2.3" fill="currentColor" stroke="none" />
-                <circle cx="22" cy="12" r="2.3" fill="currentColor" stroke="none" />
-              </g>
-              <g
-                v-else-if="feature.icon === 'nodes'"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              >
-                <circle cx="8.5" cy="10" r="3" />
-                <circle cx="23.5" cy="10" r="3" />
-                <circle cx="16" cy="22.5" r="3" />
-                <path d="m11 12.2 3.2 7.2M21 12.2l-3.2 7.2" />
-              </g>
-              <g v-else stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <circle cx="16" cy="16" r="10" />
-                <path d="M16 11v6" />
-                <circle cx="16" cy="21.2" r="1.15" fill="currentColor" stroke="none" />
-              </g>
-            </svg>
-            <div class="feature-copy">
+            <div class="feature-head">
               <h3>{{ feature.title }}</h3>
               <p>{{ feature.body }}</p>
+            </div>
+            <div class="feature-well">
+              <svg class="feature-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <g
+                  v-if="feature.icon === 'layers'"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                >
+                  <rect x="6" y="10" width="15" height="15" rx="3" />
+                  <rect x="11" y="6" width="15" height="15" rx="3" />
+                </g>
+                <g
+                  v-else-if="feature.icon === 'dial'"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <circle cx="16" cy="16" r="10" />
+                  <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none" />
+                  <path d="M16 16 22 11" />
+                </g>
+                <g
+                  v-else-if="feature.icon === 'sliders'"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M10 8v16M16 8v16M22 8v16" />
+                  <circle cx="10" cy="14" r="2.3" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="20" r="2.3" fill="currentColor" stroke="none" />
+                  <circle cx="22" cy="12" r="2.3" fill="currentColor" stroke="none" />
+                </g>
+                <g
+                  v-else-if="feature.icon === 'nodes'"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <circle cx="8.5" cy="10" r="3" />
+                  <circle cx="23.5" cy="10" r="3" />
+                  <circle cx="16" cy="22.5" r="3" />
+                  <path d="m11 12.2 3.2 7.2M21 12.2l-3.2 7.2" />
+                </g>
+                <g v-else stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <circle cx="16" cy="16" r="10" />
+                  <path d="M16 11v6" />
+                  <circle cx="16" cy="21.2" r="1.15" fill="currentColor" stroke="none" />
+                </g>
+              </svg>
             </div>
           </article>
         </div>
@@ -187,7 +182,7 @@ const features = [
 
 .hero h1 {
   margin: 0;
-  color: var(--neutral-12);
+  color: var(--text-highlighted);
   font-size: clamp(2.15rem, 5.5vw, 3.15rem);
   font-weight: 670;
   letter-spacing: -0.035em;
@@ -196,7 +191,7 @@ const features = [
 
 .lede {
   margin: 1rem 0 1.6rem;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 1.05rem;
   line-height: 1.7;
 }
@@ -224,19 +219,19 @@ const features = [
   height: 2.15rem;
   padding: 0 0.95rem;
   border-radius: 999px;
-  background: var(--neutral-12);
-  color: var(--neutral-1);
+  background: var(--bg-inverted);
+  color: var(--text-inverted);
   transition: background-color 0.18s ease;
 }
 
 .cta:hover {
   background: var(--accent-11);
-  color: var(--neutral-1);
+  color: var(--text-inverted);
 }
 
 .ghost {
-  color: var(--neutral-12);
-  border-bottom: 1px solid color-mix(in oklch, var(--neutral-12) 28%, transparent);
+  color: var(--text-highlighted);
+  border-bottom: 1px solid color-mix(in oklch, var(--text-highlighted) 28%, transparent);
   padding-bottom: 0.12rem;
 }
 
@@ -254,20 +249,7 @@ const features = [
 }
 
 .command {
-  position: relative;
-  isolation: isolate;
   max-width: 36rem;
-  overflow: visible;
-}
-
-.command::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -5px;
-  border: 1px solid var(--docs-ring-line);
-  border-radius: calc(var(--docs-radius) + 5px);
-  pointer-events: none;
 }
 
 .command-bar {
@@ -277,17 +259,16 @@ const features = [
   min-width: 0;
   padding: 0.85rem 0.95rem 0.85rem 1.1rem;
   overflow: hidden;
-  border: 1px solid var(--docs-line);
-  border-radius: var(--docs-radius);
-  background: var(--docs-card);
-  box-shadow: var(--docs-ring);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--card-bg);
 }
 
 .command code {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: var(--neutral-12);
+  color: var(--text-highlighted);
   font-size: 0.82rem;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -298,15 +279,15 @@ const features = [
   flex: none;
   height: 1.75rem;
   padding: 0 0.65rem;
-  border: 1px solid var(--docs-line);
-  border-radius: 0.375rem;
-  background: var(--neutral-3);
-  color: var(--neutral-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  color: var(--text-highlighted);
   cursor: pointer;
 }
 
 .copy:hover {
-  background: var(--neutral-4);
+  background: var(--bg-elevated);
 }
 
 .features {
@@ -320,7 +301,7 @@ const features = [
 
 .features-head h2 {
   margin: 0 0 0.7rem;
-  color: var(--neutral-12);
+  color: var(--text-highlighted);
   font-size: clamp(1.65rem, 3.2vw, 2.2rem);
   font-weight: 670;
   letter-spacing: -0.03em;
@@ -329,7 +310,7 @@ const features = [
 
 .features-head p {
   margin: 0;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -345,80 +326,53 @@ const features = [
   position: relative;
   display: flex;
   flex-direction: column;
-  isolation: isolate;
-  overflow: visible;
-  border: 1px solid var(--docs-line);
-  border-radius: var(--docs-radius);
-  box-shadow: var(--docs-ring);
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-3xl);
+  background: var(--card-bg);
   animation: home-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--i, 0) * 40ms);
 }
 
-.feature {
-  gap: 0.9rem;
-  padding: 1.15rem 1.2rem 1.2rem;
-  background: var(--docs-well);
+.feature-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.7rem 0.75rem 0.85rem;
 }
 
-.specimen {
-  background: var(--docs-card);
+.feature-head h3 {
+  margin: 0;
+  color: var(--text-highlighted);
+  font-size: 1rem;
+  font-weight: 670;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
-.feature::after,
-.specimen::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -5px;
-  border: 1px solid var(--docs-ring-line);
-  border-radius: calc(var(--docs-radius) + 5px);
-  pointer-events: none;
+.feature-head p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  min-height: 2.55em;
 }
 
-.feature-mesh {
-  position: absolute;
-  z-index: 0;
-  inset: 1.2rem 1.2rem auto 3.5rem;
-  height: 1.75rem;
-  pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklch, var(--neutral-12) 34%, transparent) 1.05px,
-    transparent 1.15px
-  );
-  background-size: 9px 9px;
-  mask-image: linear-gradient(90deg, black 6%, transparent 92%);
-  -webkit-mask-image: linear-gradient(90deg, black 6%, transparent 92%);
+.feature-well {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 6.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--bg);
 }
 
 .feature-icon {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--neutral-12);
-}
-
-.feature-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 34rem;
-}
-
-.feature-copy h3 {
-  margin: 0 0 0.35rem;
-  color: var(--neutral-12);
-  font-size: 0.92rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-.feature-copy p {
-  margin: 0;
-  color: var(--vp-c-text-2);
-  font-size: 0.86rem;
-  line-height: 1.65;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--text-highlighted);
 }
 
 .specimens-head {
@@ -431,7 +385,7 @@ const features = [
 
 .specimens-head h2 {
   margin: 0;
-  color: var(--neutral-12);
+  color: var(--text-highlighted);
   font-size: 1.35rem;
   font-weight: 670;
 }
@@ -443,7 +397,7 @@ const features = [
 }
 
 .specimen {
-  color: var(--neutral-12);
+  color: var(--text-highlighted);
   text-decoration: none;
   transition: transform 0.2s ease;
 }
@@ -457,9 +411,8 @@ const features = [
   place-items: center;
   height: 7.25rem;
   overflow: hidden;
-  border-bottom: 1px solid var(--docs-line);
-  border-radius: calc(var(--docs-radius) - 1px) calc(var(--docs-radius) - 1px) 0 0;
-  background: var(--docs-well);
+  border-radius: var(--radius-2xl);
+  background: var(--bg);
 }
 
 .specimen-well :deep(.glyph) {
@@ -473,7 +426,7 @@ const features = [
 }
 
 .specimen span {
-  padding: 0.7rem 0.9rem 0.8rem;
+  padding: 0.7rem 0.55rem 0.35rem;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -514,12 +467,6 @@ const features = [
     gap: 1.25rem;
   }
 
-  .feature[data-place='a'],
-  .feature[data-place='d'],
-  .feature[data-place='e'] {
-    grid-column: span 2;
-  }
-
   .specimen-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
@@ -532,19 +479,8 @@ const features = [
   }
 
   .feature-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
-  }
-
-  .feature[data-place='a'],
-  .feature[data-place='d'],
-  .feature[data-place='e'] {
-    grid-column: span 2;
-  }
-
-  .feature[data-place='b'],
-  .feature[data-place='c'] {
-    grid-column: span 1;
   }
 
   .specimen-grid {
@@ -559,7 +495,8 @@ const features = [
   .specimen,
   .specimen:hover,
   .specimen:hover :deep(.glyph),
-  .specimen-well :deep(.glyph) {
+  .specimen-well :deep(.glyph),
+  .feature-icon {
     animation: none;
     transform: none;
     transition: none;

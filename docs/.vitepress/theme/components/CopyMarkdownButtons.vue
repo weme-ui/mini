@@ -179,10 +179,10 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
   align-items: stretch;
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--vp-c-text-1);
+  color: var(--text-highlighted);
   font-size: 0.75rem;
   line-height: 1;
 }
@@ -207,7 +207,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
   align-self: center;
   width: 1px;
   height: 0.875rem;
-  background: var(--vp-c-divider);
+  background: var(--border);
   opacity: 0.6;
 }
 
@@ -230,9 +230,9 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
   z-index: 100;
   min-width: 13.75rem;
   padding: 0.25rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.5rem;
-  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
   box-shadow: 0 8px 16px rgb(0 0 0 / 0.15);
   opacity: 0;
   transform: translateY(-6px) scale(0.96);
@@ -253,9 +253,9 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
   width: 100%;
   padding: 0.5rem 0.625rem;
   border: none;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--vp-c-text-1);
+  color: var(--text-highlighted);
   font-size: 0.8125rem;
   line-height: 1.25;
   text-align: left;
@@ -288,7 +288,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
 }
 
 .dropdown-item:hover {
-  background: var(--vp-c-bg-soft);
+  background: var(--bg-elevated);
 }
 
 .dropdown-item:hover .icon.external {
@@ -297,7 +297,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
 
 .copy-page:hover,
 .chevron-wrapper:hover {
-  background: var(--vp-c-bg-soft);
+  background: var(--bg-elevated);
 }
 
 @media (prefers-reduced-motion: no-preference) {

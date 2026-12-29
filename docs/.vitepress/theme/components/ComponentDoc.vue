@@ -258,7 +258,7 @@ function html(source: string) {
 
 .component-lead {
   margin: 0.75rem 0 0;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -277,10 +277,10 @@ function html(source: string) {
   box-sizing: border-box;
   height: 1.5rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--docs-line);
-  border-radius: 0.375rem;
-  background: var(--neutral-3);
-  color: var(--vp-c-text-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  color: var(--text-highlighted);
   font-family: var(--vp-font-family-mono);
   font-size: 0.75rem;
   font-weight: 500;
@@ -289,8 +289,8 @@ function html(source: string) {
 }
 
 .doc-dependency:hover {
-  color: var(--vp-c-text-1);
-  background: var(--neutral-4);
+  color: var(--text-highlighted);
+  background: var(--bg-elevated);
   text-decoration: none;
 }
 
@@ -305,7 +305,7 @@ function html(source: string) {
 
 .doc-source-path {
   margin: 0 0 0.5rem;
-  color: var(--vp-c-text-2);
+  color: var(--text);
   font-size: 0.8125rem;
 }
 
