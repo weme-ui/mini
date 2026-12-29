@@ -15,7 +15,7 @@ Slim 是一套 Vue 组件，用 Reka UI 和 UnoCSS 做的。源码会写进你�
 在项目根目录跑这条：
 
 ```bash
-pnpm dlx @weme-ui/weme-ui init
+pnpm dlx @weme-ui/weme-ui init --registry weme-ui/mini
 ```
 
 CLI 会把约定写进去，UnoCSS preset 也在里头。项目里要是已经有 `uno.config.ts`，确认开了 `@weme-ui/unocss-preset`：

@@ -84,6 +84,9 @@
     "vue-router": "^5.7.7",
     "vue-tsc": "^3.4.5"
   },
+  "overrides": {
+    "vite": "$vite"
+  },
   "simple-git-hooks": {
     "pre-commit": "bun lint-staged"
   },

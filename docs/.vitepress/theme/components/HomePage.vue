@@ -4,7 +4,7 @@ import { ref } from 'vue'
 import { componentHref, getComponentItems } from '../../lib/registry'
 import ComponentGlyph from './ComponentGlyph.vue'
 
-const INIT_COMMAND = 'pnpm dlx @weme-ui/weme-ui init'
+const INIT_COMMAND = 'pnpm dlx @weme-ui/weme-ui init --registry weme-ui/mini'
 const items = getComponentItems()
 const copied = ref(false)
 
