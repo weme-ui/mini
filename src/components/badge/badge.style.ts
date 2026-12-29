@@ -3,7 +3,7 @@ import { createVariants } from '~/utils/styles'
 
 export const useBadgeStyle = createVariants({
   slots: {
-    root: 'flex-(inline center) rounded-md w-fit text-nowrap font-medium select-none',
+    root: 'flex-(inline center) rounded-md w-fit text-nowrap font-medium select-none focus-visible:outline-none',
     icon: '',
   },
 
@@ -11,10 +11,10 @@ export const useBadgeStyle = createVariants({
     variant: { solid: '', soft: '', outline: '', inverted: '' },
     color: { default: '', accent: '', neutral: '', info: '', success: '', warning: '', error: '' },
     size: {
-      xs: { root: 'h-4 text-xs px-1', icon: 'size-3' },
-      sm: { root: 'h-5 text-xs px-1.25', icon: 'size-3.5' },
-      md: { root: 'h-6 text-xs px-1.5', icon: 'size-4' },
-      lg: { root: 'h-7 text-sm px-2', icon: 'size-4.5' },
+      xs: { root: 'h-4 text-xs px-1 gap-xs', icon: 'size-3' },
+      sm: { root: 'h-5 text-xs px-1.25 gap-xs', icon: 'size-3.5' },
+      md: { root: 'h-6 text-xs px-1.5 gap-sm', icon: 'size-4' },
+      lg: { root: 'h-7 text-sm px-2 gap-sm', icon: 'size-4.5' },
     },
     clickable: {
       true: {
