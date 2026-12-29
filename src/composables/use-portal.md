@@ -31,14 +31,3 @@ const target = usePortal(portal)
 | 字段 | 类型                    | 说明                                                                |
 | ---- | ----------------------- | ------------------------------------------------------------------- |
 | `to` | `string \| HTMLElement` | 实际传送目标。`portal` 有值用它，否则 `teleportTo`，再否则 `'body'` |
-
-## Types
-
-### `UsePortalOptions`
-
-| 字段         | 类型                    | 说明             |
-| ------------ | ----------------------- | ---------------- |
-| `to`         | `string \| HTMLElement` | 传送目标         |
-| `disabled`   | `boolean`               | 是否禁用传送     |
-| `defer`      | `boolean`               | 是否推迟传送     |
-| `forceMount` | `boolean`               | 是否强制挂载内容 |
