@@ -387,6 +387,17 @@ defineProps<{
       </div>
     </div>
 
+    <div v-else-if="name === 'metrics'" class="g-root g-mini g-metrics">
+      <div class="g-row is-stack">
+        <i class="g-bar is-60" />
+        <i class="g-bar is-soft is-80" />
+      </div>
+      <div class="g-row">
+        <i class="g-metrics-value" />
+        <i class="g-bar is-soft is-sm" />
+      </div>
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1269,6 +1280,18 @@ defineProps<{
 
 .g-card-action {
   width: 40%;
+  background: var(--fill);
+}
+
+.g-metrics .g-row {
+  width: 100%;
+}
+
+.g-metrics-value {
+  display: block;
+  width: 45%;
+  height: 1rem;
+  border-radius: 0.25rem;
   background: var(--fill);
 }
 
