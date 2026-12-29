@@ -2420,6 +2420,7 @@
       "cssVars": {
         "action-bar": {
           "bg": "neutral.3",
+          "offset": "1.5rem",
           "border": "neutral.5"
         }
       },

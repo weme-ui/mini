@@ -55,7 +55,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/action-bar
 
 ## Accessibility
 
-根节点是 Reka UI `Primitive`，默认 `div`，`role="dialog"`，`tabindex="-1"`，`data-slot` 默认是 `action-bar`。打开时 `data-state` 为 `open`，离场过程中为 `closed`。关闭按钮是原生 `button`，`aria-label="Close"`。分隔线 `aria-hidden="true"`。
+根节点是 Reka UI `Primitive`，默认 `div`，`role="dialog"`，`tabindex="-1"`，`data-slot` 默认是 `action-bar`。打开时 `data-state` 为 `open`。关闭按钮是原生 `button`，`aria-label="Close"`。分隔线 `aria-hidden="true"`。
 
 ### Keyboard Interactions
 
