@@ -1,0 +1,75 @@
+import { mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import { axe } from 'vitest-axe'
+import { nextTick } from 'vue'
+import ChartConfigProvider from './chart-config-provider.vue'
+
+const html = document.documentElement
+
+const defaultThemeKeys = [
+  'font-family',
+  'color0',
+  'color1',
+  'color2',
+  'color3',
+  'color4',
+  'color5',
+  'axis-tick-color',
+  'axis-tick-label-color',
+  'axis-grid-color',
+] as const
+
+function clearChartThemeVars() {
+  for (const key of defaultThemeKeys) {
+    html.style.removeProperty(`--vis-${key}`)
+  }
+}
+
+describe('chart-config-provider', () => {
+  afterEach(() => {
+    clearChartThemeVars()
+  })
+
+  describe('given a default chart config provider', () => {
+    it('renders the default slot and has no accessibility violations', async () => {
+      const wrapper = mount(ChartConfigProvider, {
+        attachTo: document.body,
+        slots: { default: '<button type="button">Save</button>' },
+      })
+
+      expect(wrapper.text()).toContain('Save')
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+      wrapper.unmount()
+    })
+
+    it('writes default Unovis theme variables onto html', async () => {
+      const wrapper = mount(ChartConfigProvider, {
+        slots: { default: '<span>Chart</span>' },
+      })
+      await nextTick()
+
+      expect(html.style.getPropertyValue('--vis-font-family')).toBe('var(--font-sans)')
+      expect(html.style.getPropertyValue('--vis-color0')).toBe('var(--accent-9)')
+      expect(html.style.getPropertyValue('--vis-color1')).toBe('var(--info-9)')
+      expect(html.style.getPropertyValue('--vis-color5')).toBe('var(--neutral-9)')
+      expect(html.style.getPropertyValue('--vis-axis-tick-color')).toBe('var(--neutral-4)')
+      expect(html.style.getPropertyValue('--vis-axis-tick-label-color')).toBe('var(--text-muted)')
+      expect(html.style.getPropertyValue('--vis-axis-grid-color')).toBe('var(--neutral-3)')
+      wrapper.unmount()
+    })
+  })
+
+  describe('given a chart config provider with theme', () => {
+    it('lets theme override a default and keeps the rest', async () => {
+      const wrapper = mount(ChartConfigProvider, {
+        props: { theme: { color0: 'var(--info-9)' } },
+        slots: { default: '<span>Chart</span>' },
+      })
+      await nextTick()
+
+      expect(html.style.getPropertyValue('--vis-color0')).toBe('var(--info-9)')
+      expect(html.style.getPropertyValue('--vis-color1')).toBe('var(--info-9)')
+      wrapper.unmount()
+    })
+  })
+})
