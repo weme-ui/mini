@@ -262,6 +262,15 @@ defineProps<{
       <div class="g-row g-cells"><span /><span /><span /></div>
     </div>
 
+    <div v-else-if="name === 'theme-provider'" class="g-root g-mini g-theme-provider">
+      <div class="g-row">
+        <span class="g-theme-swatch is-light" />
+        <span class="g-theme-swatch is-dark" />
+        <i class="g-bar is-md" />
+      </div>
+      <div class="g-row g-cells"><span /><span /><span /></div>
+    </div>
+
     <div v-else-if="name === 'avatar'" class="g-root g-avatar">
       <span class="g-avatar-person" />
     </div>
@@ -396,6 +405,17 @@ defineProps<{
         <i class="g-metrics-value" />
         <i class="g-bar is-soft is-sm" />
       </div>
+    </div>
+
+    <div v-else-if="name === 'chart'" class="g-root g-mini g-chart">
+      <span class="g-chart-bars">
+        <i class="is-2" />
+        <i class="is-4" />
+        <i class="is-3" />
+        <i class="is-5 is-on" />
+        <i class="is-4" />
+        <i class="is-6 is-on" />
+      </span>
     </div>
 
     <div v-else-if="name === 'progress-bar'" class="g-progress">
@@ -689,6 +709,18 @@ defineProps<{
 
 .g-cells {
   gap: 0.45rem;
+}
+
+.g-theme-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--ink-soft);
+}
+
+.g-theme-swatch.is-dark {
+  background: var(--fill);
 }
 
 .g-cells span {
@@ -1293,6 +1325,48 @@ defineProps<{
   height: 1rem;
   border-radius: 0.25rem;
   background: var(--fill);
+}
+
+.g-chart {
+  padding: 0.75rem;
+}
+
+.g-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  width: 100%;
+  height: 3rem;
+}
+
+.g-chart-bars i {
+  flex: 1;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background: var(--ink);
+}
+
+.g-chart-bars .is-on {
+  background: var(--fill);
+}
+
+.g-chart-bars .is-2 {
+  height: 32%;
+}
+
+.g-chart-bars .is-3 {
+  height: 46%;
+}
+
+.g-chart-bars .is-4 {
+  height: 62%;
+}
+
+.g-chart-bars .is-5 {
+  height: 78%;
+}
+
+.g-chart-bars .is-6 {
+  height: 100%;
 }
 
 .g-item-card .g-row {
