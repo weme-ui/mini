@@ -7,16 +7,13 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<ThemeProviderProps>(), {
-  theme: 'mini',
-})
-
+const props = defineProps<ThemeProviderProps>()
 const theme = useTheme()
 
 watch(
   () => ({ ...props }),
   (updated, val) => {
-    if (updated.theme !== val.theme) theme.setTheme(updated.theme)
+    if (updated.theme !== val.theme) theme.setTheme(updated.theme ?? 'default')
     if (updated.mode !== val.mode) theme.setMode(updated.mode ?? 'auto')
     if (updated.radius !== val.radius) theme.setRadius(updated.radius ?? 'default')
     if (updated.scaling !== val.scaling) theme.setScaling(updated.scaling ?? 'default')

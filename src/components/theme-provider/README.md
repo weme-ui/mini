@@ -57,16 +57,16 @@ import ThemeProvider from '../theme-provider.vue'
 
 ## Props
 
-| 属性      | 说明                  | 类型                | 默认值   |
-| --------- | --------------------- | ------------------- | -------- |
-| `theme`   | 主题名                | `ThemeValue`        | `'mini'` |
-| `mode`    | 明暗。`'auto'` 跟系统 | `ThemeModeValue`    | —        |
-| `radius`  | 圆角                  | `ThemeRadiusValue`  | —        |
-| `scaling` | 缩放                  | `ThemeScalingValue` | —        |
-| `accent`  | 强调色                | `ThemeAccentValue`  | —        |
-| `neutral` | 中性色                | `ThemeNeutralValue` | —        |
+| 属性      | 说明                                       | 类型                | 默认值 |
+| --------- | ------------------------------------------ | ------------------- | ------ |
+| `theme`   | 主题名。清掉时落到 `'default'`             | `ThemeValue`        | —      |
+| `mode`    | 明暗。`'auto'` 跟系统。清掉时落到 `'auto'` | `ThemeModeValue`    | —      |
+| `radius`  | 圆角。清掉时落到 `'default'`               | `ThemeRadiusValue`  | —      |
+| `scaling` | 缩放。清掉时落到 `'default'`               | `ThemeScalingValue` | —      |
+| `accent`  | 强调色。清掉时落到 `'default'`             | `ThemeAccentValue`  | —      |
+| `neutral` | 中性色。清掉时落到 `'default'`             | `ThemeNeutralValue` | —      |
 
-属性变化时，会调用 `useTheme` 的对应 setter。`mode` 被清掉时落到 `'auto'`，其余被清掉时落到 `'default'`。当前主题写到 `html` 的 `data-theme`、`data-radius`、`data-scaling`。`mode` 为 `'dark'`，或 `'auto'` 且系统是深色时，给 `html` 加上 `dark`。`accent`、`neutral` 不是 `'default'` 时，写入 `--custom-accent-1` 到 `--custom-accent-12`、`--custom-neutral-1` 到 `--custom-neutral-12`。
+属性变化时，会调用 `useTheme` 的对应 setter。`mode` 被清掉时落到 `'auto'`，`theme`、`radius`、`scaling`、`accent`、`neutral` 被清掉时落到 `'default'`。当前主题写到 `html` 的 `data-theme`、`data-radius`、`data-scaling`。`mode` 为 `'dark'`，或 `'auto'` 且系统是深色时，给 `html` 加上 `dark`。`accent`、`neutral` 不是 `'default'` 时，写入 `--custom-accent-1` 到 `--custom-accent-12`、`--custom-neutral-1` 到 `--custom-neutral-12`。
 
 ## Slots
 

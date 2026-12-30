@@ -86,27 +86,34 @@ describe('theme-provider', () => {
       wrapper.unmount()
     })
 
-    it('falls back when mode, radius, scaling, accent, and neutral are cleared', async () => {
+    it('falls back when theme, mode, radius, scaling, accent, and neutral are cleared', async () => {
       const wrapper = mount(ThemeProvider, {
         props: {
-          mode: 'dark',
-          radius: 'lg',
-          scaling: '110%',
-          accent: 'puerto',
-          neutral: 'iron',
+          theme: 'default',
+          mode: 'light',
+          radius: 'md',
+          scaling: '100%',
+          accent: 'default',
+          neutral: 'default',
         },
         slots: { default: '<span>Save</span>' },
       })
       await nextTick()
 
       await wrapper.setProps({
+        theme: 'mini',
         mode: 'dark',
         radius: 'lg',
         scaling: '110%',
         accent: 'puerto',
         neutral: 'iron',
       })
+      await nextTick()
+
+      expect(html.getAttribute('data-theme')).toBe('mini')
+
       await wrapper.setProps({
+        theme: undefined,
         mode: undefined,
         radius: undefined,
         scaling: undefined,
@@ -115,6 +122,7 @@ describe('theme-provider', () => {
       })
       await nextTick()
 
+      expect(html.getAttribute('data-theme')).toBe('default')
       expect(html.getAttribute('data-radius')).toBe('default')
       expect(html.getAttribute('data-scaling')).toBe('default')
       wrapper.unmount()
