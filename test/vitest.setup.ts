@@ -22,4 +22,22 @@ if (typeof window !== 'undefined') {
       return cancelAnimation.call(this)
     }
   }
+
+  // happy-dom can fire Animation.finish after motion-v has already cleared
+  // the pooled animation's `tracks`. onNativeFinish then reads undefined.
+  // oxlint-disable-next-line typescript/unbound-method
+  const finishAnimation = window.Animation?.prototype.finish
+  if (finishAnimation) {
+    window.Animation.prototype.finish = function (this: Animation & { tracks?: unknown }) {
+      if ('tracks' in this && this.tracks == null) return
+      try {
+        return finishAnimation.call(this)
+      } catch (error) {
+        if (error instanceof TypeError && String(error.message).includes("reading 'tracks'")) {
+          return
+        }
+        throw error
+      }
+    }
+  }
 }
