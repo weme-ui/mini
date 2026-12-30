@@ -183,8 +183,41 @@
         }
       ],
       "meta": {
-        "docs.category": "utilities",
-        "docs.categoryLabel": "Utilities"
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
+      }
+    },
+    {
+      "name": "theme-provider",
+      "title": "Theme Provider",
+      "description": "Applies theme, mode, radius, scaling, and color preferences to the document.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/theme-provider/theme-provider.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/theme-provider/theme-provider.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/theme-provider/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/theme-provider/theme-provider.test.ts"
+        }
+      ],
+      "registryDependencies": ["use-theme"],
+      "meta": {
+        "docs.category": "general",
+        "docs.categoryLabel": "General"
       }
     },
     {
@@ -1167,6 +1200,86 @@
       "meta": {
         "docs.category": "data",
         "docs.categoryLabel": "Data Display"
+      }
+    },
+    {
+      "name": "chart-config-provider",
+      "title": "Chart Config Provider",
+      "description": "Writes Unovis chart theme variables onto the document.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chart-config-provider/chart-config-provider.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chart-config-provider/chart-config-provider.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/chart-config-provider/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chart-config-provider/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/chart-config-provider/chart-config-provider.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
+      }
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "description": "Wraps Unovis XY and single containers for chart data and child series.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chart/chart.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/chart/chart.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/chart/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chart/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/chart/examples/single.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/chart/chart.test.ts"
+        }
+      ],
+      "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
       }
     },
     {
@@ -3003,6 +3116,33 @@
           "type": "composable",
           "kind": "test",
           "path": "src/composables/use-portal.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "composables",
+        "docs.categoryLabel": "Composables"
+      }
+    },
+    {
+      "name": "use-theme",
+      "title": "useTheme",
+      "description": "Reads and writes persisted theme, mode, radius, scaling, and color preferences.",
+      "type": "composable",
+      "files": [
+        {
+          "type": "composable",
+          "kind": "file",
+          "path": "src/composables/use-theme.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-theme.md"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-theme.test.ts"
         }
       ],
       "meta": {
