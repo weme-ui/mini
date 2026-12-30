@@ -25,34 +25,17 @@ import ThemeProvider from '../theme-provider.vue'
 </template>
 ```
 
-```vue
-<script lang="ts" setup>
-import Button from '~/components/button/button.vue'
-import ThemeProvider from '../theme-provider.vue'
+刷新时闪烁的原因是 color-scheme 的 class 加载太迟，将 script 放入 <head> 即可解决。
+
+```html
+<script>
+  ;(() => {
+    let e = localStorage.getItem('weme-theme-preferences'),
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches
+    ;(!e || e.mode === 'auto' ? t : e.mode === 'dark') &&
+      document.documentElement.classList.add('dark')
+  })()
 </script>
-
-<template>
-  <div class="flex items-center gap-3">
-    <ThemeProvider mode="dark">
-      <Button label="深色" />
-    </ThemeProvider>
-  </div>
-</template>
-```
-
-```vue
-<script lang="ts" setup>
-import Button from '~/components/button/button.vue'
-import ThemeProvider from '../theme-provider.vue'
-</script>
-
-<template>
-  <div class="flex items-center gap-3">
-    <ThemeProvider radius="lg">
-      <Button label="圆角" />
-    </ThemeProvider>
-  </div>
-</template>
 ```
 
 ## Props
