@@ -12,20 +12,22 @@ const theme = useTheme()
 
 watch(
   () => ({ ...props }),
-  (updated, val) => {
-    if (updated.theme !== val.theme) theme.setTheme(updated.theme ?? 'default')
-    if (updated.mode !== val.mode) theme.setMode(updated.mode ?? 'auto')
-    if (updated.radius !== val.radius) theme.setRadius(updated.radius ?? 'default')
-    if (updated.scaling !== val.scaling) theme.setScaling(updated.scaling ?? 'default')
-    if (updated.accent !== val.accent) theme.setAccent(updated.accent ?? 'default')
-    if (updated.neutral !== val.neutral) theme.setNeutral(updated.neutral ?? 'default')
+  (updated, previous) => {
+    if (updated.theme !== previous?.theme) theme.setTheme(updated.theme ?? 'default')
+    if (updated.mode !== previous?.mode) theme.setMode(updated.mode ?? 'auto')
+    if (updated.radius !== previous?.radius) theme.setRadius(updated.radius ?? 'default')
+    if (updated.scaling !== previous?.scaling) theme.setScaling(updated.scaling ?? 'default')
+    if (updated.accent !== previous?.accent) theme.setAccent(updated.accent ?? 'default')
+    if (updated.neutral !== previous?.neutral) theme.setNeutral(updated.neutral ?? 'default')
   },
-  { deep: true },
+  { deep: true, immediate: true },
 )
 
-const html = document.documentElement
-
 watchEffect(() => {
+  if (typeof document === 'undefined') return
+
+  const html = document.documentElement
+
   if (theme.mode.value === 'auto') {
     html.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches)
   } else {

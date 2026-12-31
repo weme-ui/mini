@@ -50,6 +50,17 @@ describe('theme-provider', () => {
       expect(html.getAttribute('data-scaling')).toBe('100%')
       wrapper.unmount()
     })
+
+    it('applies theme from props on mount', async () => {
+      const wrapper = mount(ThemeProvider, {
+        props: { theme: 'mini' },
+        slots: { default: '<span>Save</span>' },
+      })
+      await nextTick()
+
+      expect(html.getAttribute('data-theme')).toBe('mini')
+      wrapper.unmount()
+    })
   })
 
   describe('given a theme provider whose props change', () => {

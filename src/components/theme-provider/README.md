@@ -8,23 +8,6 @@
 pnpm dlx @weme-ui/weme-ui add weme-ui/mini/theme-provider
 ```
 
-## Usage
-
-```vue
-<script lang="ts" setup>
-import Button from '../../button/button.vue'
-import ThemeProvider from '../theme-provider.vue'
-</script>
-
-<template>
-  <div class="flex items-center gap-3">
-    <ThemeProvider>
-      <Button label="保存发票" />
-    </ThemeProvider>
-  </div>
-</template>
-```
-
 刷新时闪烁的原因是 color-scheme 的 class 加载太迟，将 script 放入 <head> 即可解决。
 
 ```html
@@ -38,6 +21,8 @@ import ThemeProvider from '../theme-provider.vue'
 </script>
 ```
 
+## Usage
+
 ## Props
 
 | 属性      | 说明                                       | 类型                | 默认值 |
@@ -49,7 +34,7 @@ import ThemeProvider from '../theme-provider.vue'
 | `accent`  | 强调色。清掉时落到 `'default'`             | `ThemeAccentValue`  | —      |
 | `neutral` | 中性色。清掉时落到 `'default'`             | `ThemeNeutralValue` | —      |
 
-属性变化时，会调用 `useTheme` 的对应 setter。`mode` 被清掉时落到 `'auto'`，`theme`、`radius`、`scaling`、`accent`、`neutral` 被清掉时落到 `'default'`。当前主题写到 `html` 的 `data-theme`、`data-radius`、`data-scaling`。`mode` 为 `'dark'`，或 `'auto'` 且系统是深色时，给 `html` 加上 `dark`。`accent`、`neutral` 不是 `'default'` 时，写入 `--custom-accent-1` 到 `--custom-accent-12`、`--custom-neutral-1` 到 `--custom-neutral-12`。
+挂载时和属性变化时，会调用 `useTheme` 的对应 setter。未传入的属性不改当前值。`mode` 被清掉时落到 `'auto'`，`theme`、`radius`、`scaling`、`accent`、`neutral` 被清掉时落到 `'default'`。当前主题写到 `html` 的 `data-theme`、`data-radius`、`data-scaling`。`mode` 为 `'dark'`，或 `'auto'` 且系统是深色时，给 `html` 加上 `dark`。`accent`、`neutral` 不是 `'default'` 时，写入 `--custom-accent-1` 到 `--custom-accent-12`、`--custom-neutral-1` 到 `--custom-neutral-12`。
 
 ## Slots
 
