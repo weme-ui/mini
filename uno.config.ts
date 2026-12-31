@@ -3,7 +3,21 @@ import { presetWemeUI } from '@weme-ui/unocss-preset'
 import { defineConfig } from 'unocss'
 
 export default defineConfig<Theme>({
-  safelist: ['rounded-sm', 'rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-2xl', 'rounded-3xl'],
+  safelist: [
+    'rounded-sm',
+    'rounded-md',
+    'rounded-lg',
+    'rounded-xl',
+    'rounded-2xl',
+    'rounded-3xl',
+    'bg-accent-9',
+    'bg-accent-10',
+    'bg-accent-11',
+    'bg-info-9',
+    'bg-success-9',
+    'bg-warning-9',
+    'bg-error-9',
+  ],
   presets: [
     presetWemeUI({
       cssVars: {

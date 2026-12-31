@@ -1240,40 +1240,55 @@
       }
     },
     {
-      "name": "chart",
-      "title": "Chart",
-      "description": "Wraps Unovis XY and single containers for chart data and child series.",
+      "name": "area-chart",
+      "title": "Area Chart",
+      "description": "Draws an area series from chart data on an Unovis XY container.",
       "type": "component",
       "files": [
         {
           "type": "component",
           "kind": "file",
-          "path": "src/components/chart/chart.vue"
+          "path": "src/components/area-chart/area-chart.vue"
         },
         {
           "type": "component",
           "kind": "file",
-          "path": "src/components/chart/chart.props.ts"
+          "path": "src/components/area-chart/area-chart.props.ts"
         },
         {
           "type": "component",
           "kind": "doc",
-          "path": "src/components/chart/README.md"
+          "path": "src/components/area-chart/README.md"
         },
         {
           "type": "component",
           "kind": "example",
-          "path": "src/components/chart/examples/usage.vue"
+          "path": "src/components/area-chart/examples/usage.vue"
         },
         {
           "type": "component",
           "kind": "example",
-          "path": "src/components/chart/examples/single.vue"
+          "path": "src/components/area-chart/examples/axis.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/area-chart/examples/with-line.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/area-chart/examples/gradient.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/area-chart/examples/linear.vue"
         },
         {
           "type": "component",
           "kind": "test",
-          "path": "src/components/chart/chart.test.ts"
+          "path": "src/components/area-chart/area-chart.test.ts"
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],

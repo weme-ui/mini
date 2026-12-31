@@ -26,11 +26,11 @@
         "@vitejs/plugin-vue-jsx": "^5.1.8",
         "@vue/server-renderer": "^3.5.48",
         "@vue/test-utils": "^2.6.0",
-        "@weme-ui/colors": "^6.3.6",
-        "@weme-ui/config": "^6.3.6",
-        "@weme-ui/schema": "^6.3.6",
-        "@weme-ui/unocss-preset": "^6.3.6",
-        "@weme-ui/utilities": "^6.3.6",
+        "@weme-ui/colors": "^6.3.7",
+        "@weme-ui/config": "^6.3.7",
+        "@weme-ui/schema": "^6.3.7",
+        "@weme-ui/unocss-preset": "^6.3.7",
+        "@weme-ui/utilities": "^6.3.7",
         "happy-dom": "^21.0.4",
         "lint-staged": "^17.7.1",
         "magic-string": "^1.5.4",
@@ -653,15 +653,15 @@
 
     "@vueuse/shared": ["@vueuse/shared@15.1.0", "", { "peerDependencies": { "vue": "^3.5.0" } }, "sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ=="],
 
-    "@weme-ui/colors": ["@weme-ui/colors@6.3.6", "", { "dependencies": { "bezier-easing": "^3.2.0", "colorjs.io": "^0.7.1" }, "peerDependencies": { "@radix-ui/colors": "^3.0.0" } }, "sha512-VeLDBDMMjTWIaPWdZOkTVkVOkLmBTDT/KGBwgZjD+gYLfu3qcYayEQxurJiq+g3NS6gJwnAjfayXGbH2piYq2g=="],
+    "@weme-ui/colors": ["@weme-ui/colors@6.3.7", "", { "dependencies": { "bezier-easing": "^3.2.0", "colorjs.io": "^0.7.1" }, "peerDependencies": { "@radix-ui/colors": "^3.0.0" } }, "sha512-4jOT93OvXPbXpt+pq6ndwIabA3pzvu5G7FyftEaNJd19SMWL/rj4NK7I44lbKL9PsKQrYyzxbEodaPyuy6XYeQ=="],
 
-    "@weme-ui/config": ["@weme-ui/config@6.3.6", "", { "dependencies": { "@weme-ui/schema": "^6.3.6", "@weme-ui/utilities": "^6.3.6", "jiti": "^1.11.0", "tinyglobby": "^0.2.17", "valibot": "^1.5.0", "vite": "^8.3.8" } }, "sha512-E4nHwMZut1GBYotnTFTrxcT8vtQQzZ1A+j/uFcbN2j+5ZhNLURj5xNQUNZbFI1BC+5Yzm+SIpbzrzCpSPffWjw=="],
+    "@weme-ui/config": ["@weme-ui/config@6.3.7", "", { "dependencies": { "@weme-ui/schema": "^6.3.7", "@weme-ui/utilities": "^6.3.7", "jiti": "^1.11.0", "tinyglobby": "^0.2.17", "valibot": "^1.5.0", "vite": "^8.3.8" } }, "sha512-/CSvaP4ginmGjmNiogoACVEgHZHGVwDOsESz/zbXIepdTF5Mic0jk/oAu24aTBkiuvmoMPB5sZjh0/i/OjqSYQ=="],
 
-    "@weme-ui/schema": ["@weme-ui/schema@6.3.6", "", { "peerDependencies": { "valibot": "^1.5.0" } }, "sha512-yPjsykgBD4sDW2sU9TzI7+rhrlyIt0RzeRZZOj4BF6sEw9m8kISY/+sNL/IP9cU4YTPZiejINT8d7Onlfudirw=="],
+    "@weme-ui/schema": ["@weme-ui/schema@6.3.7", "", { "peerDependencies": { "valibot": "^1.5.0" } }, "sha512-WBxXwxdfmapDk7kmnwTKj7eh1FBxL1zY5ciopaKJSpwiWQmzMousewffkhghlImMzM6YPZ8jMoelPmVRE1VbbQ=="],
 
-    "@weme-ui/unocss-preset": ["@weme-ui/unocss-preset@6.3.6", "", { "dependencies": { "@unocss/core": "^66.14.0", "@unocss/extractor-arbitrary-variants": "^66.14.0", "@unocss/rule-utils": "^66.14.0", "@unocss/transformer-variant-group": "^66.14.0", "@weme-ui/colors": "^6.3.6", "@weme-ui/schema": "^6.3.6", "@weme-ui/utilities": "^6.3.6", "valibot": "^1.5.0" }, "peerDependencies": { "unocss": "^66.13.0" } }, "sha512-IMil3EfaKjREVog8qMF5e9IlyZBmNAgzmiaqLkjOXNaOGjvdEzNa6vDP7SRpqVlFKWsRmlEdu9b7q466uRrYnQ=="],
+    "@weme-ui/unocss-preset": ["@weme-ui/unocss-preset@6.3.7", "", { "dependencies": { "@unocss/core": "^66.14.0", "@unocss/extractor-arbitrary-variants": "^66.14.0", "@unocss/rule-utils": "^66.14.0", "@unocss/transformer-variant-group": "^66.14.0", "@weme-ui/colors": "^6.3.7", "@weme-ui/schema": "^6.3.7", "@weme-ui/utilities": "^6.3.7", "valibot": "^1.5.0" }, "peerDependencies": { "unocss": "^66.13.0" } }, "sha512-/WcvHrYuyCwzXLYblTzTgncs8O1AXVGPmr7wW2IOVNIASz7iqas/uiYQw84QubAEIz+IQO+qOuZXhYD0QdPi+Q=="],
 
-    "@weme-ui/utilities": ["@weme-ui/utilities@6.3.6", "", { "dependencies": { "@weme-ui/colors": "^6.3.6", "defu": "^6.1.7", "unocss": "^66.14.0" } }, "sha512-5AZWGbc+Eo533rwNZmAZHfS40dHhad9ptKRlTrO7lE9tbDGs04DakI97oDdq1SnsQY1YDjW4Rl4TG+3vbXVtow=="],
+    "@weme-ui/utilities": ["@weme-ui/utilities@6.3.7", "", { "dependencies": { "@weme-ui/colors": "^6.3.7", "defu": "^6.1.7", "unocss": "^66.14.0" } }, "sha512-gLoaI8TmV289KxgvpKWm0OZv2W23ZZRmrv/D63kxTJg7t+g4Ez3ofvjNejVJhqCw3n8uJXgThTF/zP4LVPP1JQ=="],
 
     "abbrev": ["abbrev@5.0.0", "", {}, "sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w=="],
 
