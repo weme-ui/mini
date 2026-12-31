@@ -439,6 +439,12 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'line-chart'" class="g-root g-mini g-chart">
+      <span class="g-line-chart">
+        <i class="g-line-chart-line" />
+      </span>
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1409,6 +1415,33 @@ defineProps<{
 }
 
 .g-area-chart-line {
+  background: var(--fill);
+  clip-path: polygon(
+    0 74%,
+    18% 48%,
+    36% 60%,
+    54% 24%,
+    72% 36%,
+    100% 8%,
+    100% 16%,
+    72% 44%,
+    54% 32%,
+    36% 68%,
+    18% 56%,
+    0 82%
+  );
+}
+
+.g-line-chart {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3rem;
+}
+
+.g-line-chart-line {
+  position: absolute;
+  inset: 0;
   background: var(--fill);
   clip-path: polygon(
     0 74%,
