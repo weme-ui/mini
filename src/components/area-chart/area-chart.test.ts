@@ -174,4 +174,47 @@ describe('area-chart', () => {
       wrapper.unmount()
     })
   })
+
+  describe('given crosshairTemplate', () => {
+    it('hides tooltip and crosshair by default', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelector('[data-vis-tooltip]')).toBeNull()
+      expect(wrapper.element.querySelector('[class*=crosshair]')).toBeNull()
+      wrapper.unmount()
+    })
+
+    it('renders tooltip and crosshair when crosshairTemplate is set', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelector('[data-vis-tooltip]')).not.toBeNull()
+      expect(wrapper.element.querySelector('[class*=crosshair]')).not.toBeNull()
+      wrapper.unmount()
+    })
+  })
 })

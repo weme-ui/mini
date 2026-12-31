@@ -1,7 +1,7 @@
 <script lang="ts" setup generic="D extends AreaChartData">
 import type { XYContainerConfigInterface } from '@unovis/ts'
 import type { AreaChartData, AreaChartProps } from './area-chart.props'
-import { VisXYContainer, VisAxis, VisCrosshair, VisArea } from '@unovis/vue'
+import { VisXYContainer, VisAxis, VisCrosshair, VisArea, VisTooltip } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { computed } from 'vue'
 
@@ -54,6 +54,9 @@ const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === t
       />
     </template>
 
-    <VisCrosshair v-if="crosshairTemplate" :template="crosshairTemplate" />
+    <template v-if="crosshairTemplate">
+      <VisTooltip class-name="text-xs" />
+      <VisCrosshair v-if="crosshairTemplate" :template="crosshairTemplate" />
+    </template>
   </VisXYContainer>
 </template>

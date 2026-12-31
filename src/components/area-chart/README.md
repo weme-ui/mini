@@ -26,7 +26,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/area-chart
 | `xKey`              | 横轴字段                                                    | `keyof D`                         | `'x'`                                         |
 | `yKey`              | 纵轴字段                                                    | `keyof D`                         | `'value'`                                     |
 | `config`            | 传给 Unovis `VisArea` 的配置                                | `Partial<AreaConfigInterface<D>>` | `{ gradient: true, line: true }`              |
-| `crosshairTemplate` | 十字准星提示内容。有值才渲染 `VisCrosshair`                 | `(d: D) => string`                | —                                             |
+| `crosshairTemplate` | 十字准星提示内容。有值才渲染 `VisTooltip` 和 `VisCrosshair` | `(d: D) => string`                | —                                             |
 | `duration`          | 容器内组件的动画时长                                        | `number`                          | —                                             |
 | `margin`            | 外边距                                                      | `Spacing`                         | `{ top: 0, right: 16, bottom: 32, left: 32 }` |
 | `padding`           | 内边距                                                      | `Spacing`                         | `{ top: 0, bottom: 0, left: 0, right: 0 }`    |
