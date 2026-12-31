@@ -49,6 +49,26 @@ describe('area-chart', () => {
       wrapper.unmount()
     })
 
+    it('renders default slot content inside the container', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+        } as any,
+        slots: { default: '<span>extra</span>' },
+      })
+
+      await flushRender()
+
+      expect(wrapper.text()).toContain('extra')
+      wrapper.unmount()
+    })
+
     it('lets data-slot override the default', () => {
       const wrapper = mount(AreaChart, {
         props: {
@@ -171,6 +191,50 @@ describe('area-chart', () => {
 
       const grid = wrapper.element.querySelector('[class*=grid]')
       expect(grid?.querySelectorAll('line').length ?? 0).toBeGreaterThan(0)
+      wrapper.unmount()
+    })
+  })
+
+  describe('given scatter', () => {
+    it('hides scatter points by default', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelector('[class*=scatter]')).toBeNull()
+      wrapper.unmount()
+    })
+
+    it('renders scatter points when scatter is true', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+          scatter: true,
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelector('[class*=scatter]')).not.toBeNull()
+      expect(wrapper.element.querySelectorAll('[class*=point]').length).toBeGreaterThan(0)
       wrapper.unmount()
     })
   })

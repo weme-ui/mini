@@ -1,4 +1,8 @@
-import type { AreaConfigInterface, XYContainerConfigInterface } from '@unovis/ts'
+import type {
+  AreaConfigInterface,
+  ScatterConfigInterface,
+  XYContainerConfigInterface,
+} from '@unovis/ts'
 
 export interface AreaChartData {
   x?: number
@@ -14,5 +18,6 @@ export interface AreaChartProps<D extends AreaChartData> extends XYContainerConf
   xKey?: keyof D
   yKey?: keyof D
   config?: Partial<AreaConfigInterface<D>>
+  scatter?: boolean | ScatterConfigInterface<D>
   crosshairTemplate?: (d: D) => string
 }

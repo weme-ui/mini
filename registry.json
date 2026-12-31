@@ -1287,6 +1287,16 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/area-chart/examples/scatter.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/area-chart/examples/colors.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/area-chart/area-chart.test.ts"
         }

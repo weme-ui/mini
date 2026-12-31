@@ -1,7 +1,7 @@
 <script lang="ts" setup generic="D extends AreaChartData">
 import type { XYContainerConfigInterface } from '@unovis/ts'
 import type { AreaChartData, AreaChartProps } from './area-chart.props'
-import { VisXYContainer, VisAxis, VisCrosshair, VisArea, VisTooltip } from '@unovis/vue'
+import { VisXYContainer, VisAxis, VisCrosshair, VisArea, VisTooltip, VisScatter } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { computed } from 'vue'
 
@@ -28,6 +28,11 @@ const data = computed(() =>
   })),
 )
 
+const scatterConfig = computed(() => {
+  if (typeof props.scatter === 'boolean') return {}
+  return props.scatter
+})
+
 const x = (d: D) => d[props.xKey]
 const y = (d: D) => d[props.yKey]
 
@@ -37,6 +42,9 @@ const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === t
 <template>
   <VisXYContainer v-bind="delegated" :data="data" :data-slot="$attrs['data-slot'] ?? 'area-chart'">
     <VisArea v-bind="config" :x="x" :y="y" />
+    <VisScatter v-if="scatter" v-bind="scatterConfig" :x="x" :y="y" />
+
+    <slot />
 
     <template v-if="!!axis">
       <VisAxis
