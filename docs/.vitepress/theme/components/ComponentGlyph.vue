@@ -445,6 +445,17 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'bar-chart'" class="g-root g-mini g-chart">
+      <span class="g-chart-bars g-bar-chart">
+        <i class="is-2" />
+        <i class="is-4" />
+        <i class="is-3" />
+        <i class="is-5" />
+        <i class="is-4" />
+        <i class="is-6" />
+      </span>
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1394,6 +1405,10 @@ defineProps<{
 
 .g-chart-bars .is-6 {
   height: 100%;
+}
+
+.g-bar-chart i {
+  background: var(--fill);
 }
 
 .g-area-chart {
