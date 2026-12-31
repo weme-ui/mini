@@ -220,6 +220,11 @@
         },
         {
           "type": "component",
+          "kind": "example",
+          "path": "src/components/theme-provider/examples/usage.vue"
+        },
+        {
+          "type": "component",
           "kind": "test",
           "path": "src/components/theme-provider/theme-provider.test.ts"
         }
@@ -1435,6 +1440,112 @@
           "type": "component",
           "kind": "test",
           "path": "src/components/bar-chart/bar-chart.test.ts"
+        }
+      ],
+      "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
+      }
+    },
+    {
+      "name": "heatmap-chart",
+      "title": "Heatmap Chart",
+      "description": "Draws a heatmap grid from chart data on an Unovis Single container.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/heatmap-chart/heatmap-chart.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/heatmap-chart/heatmap-chart.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/heatmap-chart/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/heatmap-chart/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/heatmap-chart/examples/labels.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/heatmap-chart/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/heatmap-chart/examples/empty.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/heatmap-chart/heatmap-chart.test.ts"
+        }
+      ],
+      "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
+      }
+    },
+    {
+      "name": "donut-chart",
+      "title": "Donut Chart",
+      "description": "Draws a donut chart from chart data on an Unovis Single container.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/donut-chart/donut-chart.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/donut-chart/donut-chart.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/donut-chart/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/donut-chart/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/donut-chart/examples/labels.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/donut-chart/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/donut-chart/examples/pie.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/donut-chart/donut-chart.test.ts"
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
