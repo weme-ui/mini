@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Icon from '~/components/icon/icon.vue'
 import Avatar from '../../avatar/avatar.vue'
+import Icon from '../../icon/icon.vue'
 import AvatarGroup from '../avatar-group.vue'
 </script>
 
