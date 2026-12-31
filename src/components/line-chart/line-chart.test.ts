@@ -36,7 +36,7 @@ describe('line-chart', () => {
       await flushRender()
 
       expect(wrapper.attributes('data-vis-xy-container')).toBe('')
-      expect(wrapper.attributes('data-slot')).toBe('area-chart')
+      expect(wrapper.attributes('data-slot')).toBe('line-chart')
       expect(wrapper.classes()).toContain('unovis-xy-container')
       expect(wrapper.attributes('aria-label')).toBe('近两个月回款')
       const line = wrapper.element.querySelector('path[class*=linePath]')
@@ -47,6 +47,59 @@ describe('line-chart', () => {
       expect(clip?.getAttribute('height')).not.toBe('NaN')
       expect(Number(clip?.getAttribute('height'))).toBeGreaterThan(0)
       expect(await axe(wrapper.element)).toHaveNoViolations()
+      wrapper.unmount()
+    })
+
+    it('renders one line per series when value is an array', async () => {
+      const multi = [
+        { id: '1月', label: '1月', x: 1, value: [42, 43] },
+        { id: '2月', label: '2月', x: 2, value: [58, 59] },
+      ]
+      const wrapper = mount(LineChart, {
+        attachTo: document.body,
+        props: {
+          data: multi,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+        } as any,
+      })
+
+      await flushRender()
+
+      const lines = wrapper.element.querySelectorAll('path[class*=linePath]')
+      expect(lines.length).toBe(2)
+      for (const line of lines) {
+        expect(line.getAttribute('d')).toBeTruthy()
+        expect(line.getAttribute('d')).not.toContain('NaN')
+      }
+      wrapper.unmount()
+    })
+
+    it('applies a partial config without dropping the line', async () => {
+      const wrapper = mount(LineChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+          config: { lineWidth: 3 },
+        } as any,
+      })
+
+      await flushRender()
+
+      const line = wrapper.element.querySelector('path[class*=linePath]')
+      expect(line).not.toBeNull()
+      expect(line?.getAttribute('d')).toBeTruthy()
+      expect(line?.getAttribute('d')).not.toContain('NaN')
       wrapper.unmount()
     })
 
@@ -236,6 +289,35 @@ describe('line-chart', () => {
 
       expect(wrapper.element.querySelector('[class*=scatter]')).not.toBeNull()
       expect(wrapper.element.querySelectorAll('[class*=point]').length).toBeGreaterThan(0)
+      wrapper.unmount()
+    })
+
+    it('renders one scatter point per series when value is an array', async () => {
+      const multi = [
+        { id: '1月', label: '1月', x: 1, value: [42, 43] },
+        { id: '2月', label: '2月', x: 2, value: [58, 59] },
+      ]
+      const wrapper = mount(LineChart, {
+        attachTo: document.body,
+        props: {
+          data: multi,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+          scatter: true,
+        } as any,
+      })
+
+      await flushRender()
+
+      const points = [...wrapper.element.querySelectorAll('[class*=point]')].filter((node) => {
+        const cls = node.getAttribute('class') ?? ''
+        return !cls.includes('point-group')
+      })
+      expect(points.length).toBe(4)
       wrapper.unmount()
     })
   })

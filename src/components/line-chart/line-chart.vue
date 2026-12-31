@@ -3,7 +3,9 @@ import type { XYContainerConfigInterface } from '@unovis/ts'
 import type { LineChartData, LineChartProps } from './line-chart.props'
 import { VisXYContainer, VisAxis, VisCrosshair, VisLine, VisTooltip, VisScatter } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
+import defu from 'defu'
 import { computed } from 'vue'
+import { chartYAccessors } from '~/utils/chart'
 
 const props = withDefaults(defineProps<LineChartProps<D>>(), {
   axis: false,
@@ -34,13 +36,14 @@ const scatterConfig = computed(() => {
 })
 
 const x = (d: D) => d[props.xKey]
-const y = (d: D) => d[props.yKey]
+const y = computed(() => chartYAccessors(data.value, props.yKey))
+const config = computed(() => defu(props.config, {}))
 
 const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === tick)?.label ?? tick
 </script>
 
 <template>
-  <VisXYContainer v-bind="delegated" :data="data" :data-slot="$attrs['data-slot'] ?? 'area-chart'">
+  <VisXYContainer v-bind="delegated" :data="data" :data-slot="$attrs['data-slot'] ?? 'line-chart'">
     <VisLine v-bind="config" :x="x" :y="y" />
     <VisScatter v-if="scatter" v-bind="scatterConfig" :x="x" :y="y" />
 
