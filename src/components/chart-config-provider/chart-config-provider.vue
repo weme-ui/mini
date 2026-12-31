@@ -33,6 +33,18 @@ const theme = toRef(
       'tooltip-text-color': 'var(--neutral-12)',
       'tooltip-border-color': 'var(--neutral-3)',
       'tooltip-padding': '4px 10px',
+
+      // donut
+      'donut-background-color': 'var(--bg-muted)',
+      'donut-central-label-text-color': 'var(--text-highlighted)',
+      'donut-central-sub-label-text-color': 'var(--text-subtle)',
+
+      // heatmap
+      'heatmap-label-color': 'var(--text-subtle)',
+      'heatmap-color-1': 'var(--success-4)',
+      'heatmap-color-2': 'var(--success-6)',
+      'heatmap-color-3': 'var(--success-9)',
+      'heatmap-color-4': 'var(--success-11)',
     }) as ChartConfigTheme,
 )
 

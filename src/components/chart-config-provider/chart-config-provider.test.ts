@@ -22,6 +22,14 @@ const defaultThemeKeys = [
   'tooltip-text-color',
   'tooltip-border-color',
   'tooltip-padding',
+  'donut-background-color',
+  'donut-central-label-text-color',
+  'donut-central-sub-label-text-color',
+  'heatmap-label-color',
+  'heatmap-color-1',
+  'heatmap-color-2',
+  'heatmap-color-3',
+  'heatmap-color-4',
 ] as const
 
 function clearChartThemeVars() {
@@ -56,6 +64,9 @@ describe('chart-config-provider', () => {
       expect(html.style.getPropertyValue('--vis-font-family')).toBe('var(--font-sans)')
       expect(html.style.getPropertyValue('--vis-color0')).toBe('var(--accent-9)')
       expect(html.style.getPropertyValue('--vis-color1')).toBe('var(--info-9)')
+      expect(html.style.getPropertyValue('--vis-color2')).toBe('var(--warning-9)')
+      expect(html.style.getPropertyValue('--vis-color3')).toBe('var(--error-9)')
+      expect(html.style.getPropertyValue('--vis-color4')).toBe('var(--success-9)')
       expect(html.style.getPropertyValue('--vis-color5')).toBe('var(--neutral-9)')
       expect(html.style.getPropertyValue('--vis-axis-tick-color')).toBe('var(--neutral-4)')
       expect(html.style.getPropertyValue('--vis-axis-tick-label-color')).toBe('var(--text-muted)')
@@ -67,6 +78,18 @@ describe('chart-config-provider', () => {
       expect(html.style.getPropertyValue('--vis-tooltip-text-color')).toBe('var(--neutral-12)')
       expect(html.style.getPropertyValue('--vis-tooltip-border-color')).toBe('var(--neutral-3)')
       expect(html.style.getPropertyValue('--vis-tooltip-padding')).toBe('4px 10px')
+      expect(html.style.getPropertyValue('--vis-donut-background-color')).toBe('var(--bg-muted)')
+      expect(html.style.getPropertyValue('--vis-donut-central-label-text-color')).toBe(
+        'var(--text-highlighted)',
+      )
+      expect(html.style.getPropertyValue('--vis-donut-central-sub-label-text-color')).toBe(
+        'var(--text-subtle)',
+      )
+      expect(html.style.getPropertyValue('--vis-heatmap-label-color')).toBe('var(--text-subtle)')
+      expect(html.style.getPropertyValue('--vis-heatmap-color-1')).toBe('var(--success-4)')
+      expect(html.style.getPropertyValue('--vis-heatmap-color-2')).toBe('var(--success-6)')
+      expect(html.style.getPropertyValue('--vis-heatmap-color-3')).toBe('var(--success-9)')
+      expect(html.style.getPropertyValue('--vis-heatmap-color-4')).toBe('var(--success-11)')
       wrapper.unmount()
     })
   })
