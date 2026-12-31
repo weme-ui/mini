@@ -11,13 +11,18 @@ export interface AreaChartData {
   [key: string]: any
 }
 
-export interface AreaChartProps<D extends AreaChartData> extends XYContainerConfigInterface<D> {
+export interface AreaChartProps<D extends AreaChartData> extends Omit<
+  AreaConfigInterface<D>,
+  'x' | 'y'
+> {
   data: D[]
   axis?: boolean | 'x' | 'y'
   grid?: boolean | 'x' | 'y'
   xKey?: keyof D
   yKey?: keyof D
-  config?: Partial<AreaConfigInterface<D>>
+  width?: number | string
+  height?: number | string
+  container?: Omit<XYContainerConfigInterface<D>, 'width' | 'height'>
   scatter?: boolean | ScatterConfigInterface<D>
   crosshairTemplate?: (d: D) => string
 }

@@ -26,9 +26,11 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          ariaLabel: '近两个月回款',
+          container: {
+            margin: spacing,
+            padding: spacing,
+            ariaLabel: '近两个月回款',
+          },
         } as any,
       })
 
@@ -49,18 +51,20 @@ describe('area-chart', () => {
       wrapper.unmount()
     })
 
-    it('keeps default line when config only sets opacity', async () => {
+    it('keeps default line when only opacity is set', async () => {
       const wrapper = mount(AreaChart, {
         attachTo: document.body,
         props: {
           data,
           xKey: 'x',
+          opacity: 0.5,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          config: { opacity: 0.5 },
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -82,9 +86,11 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -110,8 +116,10 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
         slots: { default: '<span>extra</span>' },
       })
@@ -129,8 +137,10 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
         attrs: { 'data-slot': 'revenue-area' },
       })
@@ -149,8 +159,10 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -166,11 +178,13 @@ describe('area-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -186,11 +200,13 @@ describe('area-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: 'x',
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -210,11 +226,13 @@ describe('area-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -231,12 +249,14 @@ describe('area-chart', () => {
         props: {
           data,
           xKey: 'x',
-          width: 320,
-          height: 180,
-          margin: spacing,
-          padding: spacing,
           axis: true,
           grid: true,
+          width: 320,
+          height: 180,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -257,9 +277,11 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -275,12 +297,14 @@ describe('area-chart', () => {
         props: {
           data,
           xKey: 'x',
+          scatter: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          scatter: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -301,12 +325,14 @@ describe('area-chart', () => {
         props: {
           data: multi,
           xKey: 'x',
+          scatter: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          scatter: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -330,8 +356,10 @@ describe('area-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -348,11 +376,13 @@ describe('area-chart', () => {
         props: {
           data,
           xKey: 'x',
+          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 

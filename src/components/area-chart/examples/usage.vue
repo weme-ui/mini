@@ -16,11 +16,10 @@ const data = [
   <div class="flex items-center gap-3 w-full">
     <ChartConfigProvider>
       <AreaChart
-        aria-label="近六个月回款"
         class="w-full"
         :data="data"
         :height="240"
-        :config="{ gradient: true, line: true }"
+        :container="{ ariaLabel: '近六个月回款' }"
         :crosshair-template="(d: (typeof data)[number]) => `${d.label}回款: ${d.value} 万元`"
         axis
       />
