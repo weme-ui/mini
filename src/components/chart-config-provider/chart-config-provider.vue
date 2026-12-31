@@ -5,11 +5,13 @@ import defu from 'defu'
 import { watchEffect } from 'vue'
 
 const props = defineProps<ChartConfigProviderProps>()
+
 const theme = toRef(
   () =>
     defu(props.theme, {
       // font
       'font-family': 'var(--font-sans)',
+
       // colors
       color0: 'var(--accent-9)',
       color1: 'var(--info-9)',
@@ -17,6 +19,7 @@ const theme = toRef(
       color3: 'var(--warning-9)',
       color4: 'var(--error-9)',
       color5: 'var(--neutral-9)',
+
       // axis
       'axis-tick-color': 'var(--neutral-4)',
       'axis-tick-label-color': 'var(--text-muted)',
