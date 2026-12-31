@@ -21,7 +21,7 @@ const data = [
         :data="data"
         :height="240"
         :config="{ gradient: true, line: true }"
-        :crosshair-template="(d: (typeof data)[number]) => `${d.value}`"
+        :crosshair-template="(d: (typeof data)[number]) => `${d.label}回款: ${d.value} 万元`"
         axis
       />
     </ChartConfigProvider>

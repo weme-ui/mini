@@ -5,10 +5,10 @@ import type {
 } from '@unovis/ts'
 
 export interface AreaChartData {
-  x?: number
   id?: string | number
   label?: string
   value: number
+  [key: string]: any
 }
 
 export interface AreaChartProps<D extends AreaChartData> extends XYContainerConfigInterface<D> {
