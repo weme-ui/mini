@@ -456,6 +456,36 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'heatmap-chart'" class="g-root g-mini g-chart">
+      <span class="g-heatmap-chart">
+        <i class="is-soft" />
+        <i />
+        <i class="is-on" />
+        <i class="is-soft" />
+        <i />
+        <i class="is-soft" />
+        <i class="is-on" />
+        <i />
+        <i class="is-soft" />
+        <i class="is-on" />
+        <i />
+        <i class="is-soft" />
+        <i />
+        <i class="is-on" />
+        <i class="is-soft" />
+        <i />
+        <i class="is-soft" />
+        <i class="is-on" />
+        <i />
+        <i class="is-soft" />
+        <i class="is-on" />
+      </span>
+    </div>
+
+    <div v-else-if="name === 'donut-chart'" class="g-root g-mini g-chart">
+      <span class="g-donut-chart" />
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1409,6 +1439,37 @@ defineProps<{
 
 .g-bar-chart i {
   background: var(--fill);
+}
+
+.g-heatmap-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.g-heatmap-chart i {
+  aspect-ratio: 1;
+  border-radius: 0.15rem;
+  background: var(--ink);
+}
+
+.g-heatmap-chart .is-soft {
+  background: var(--ink-soft);
+}
+
+.g-heatmap-chart .is-on {
+  background: var(--fill);
+}
+
+.g-donut-chart {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: conic-gradient(var(--fill) 0 42%, var(--ink) 42% 70%, var(--ink-soft) 70% 100%);
+  mask: radial-gradient(circle, transparent 52%, #000 53%);
 }
 
 .g-area-chart {

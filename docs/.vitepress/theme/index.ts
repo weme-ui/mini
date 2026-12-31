@@ -6,13 +6,17 @@ import ApiTable from './components/ApiTable.vue'
 import ComponentDoc from './components/ComponentDoc.vue'
 import ComponentIndex from './components/ComponentIndex.vue'
 import CopyMarkdownButtons from './components/CopyMarkdownButtons.vue'
+import DocsLayout from './components/DocsLayout.vue'
 import ExamplePreview from './components/ExamplePreview.vue'
 import HomePage from './components/HomePage.vue'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout),
+  Layout: () =>
+    h(DocsLayout, null, {
+      default: () => h(DefaultTheme.Layout),
+    }),
   enhanceApp({ app }) {
     app.component('ApiTable', ApiTable)
     app.component('ComponentDoc', ComponentDoc)
