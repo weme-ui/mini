@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
-import Button from '~/components/button/button.vue'
+import Button from '../../button/button.vue'
 import Drawer from '../drawer.vue'
 
 const open = ref(false)
