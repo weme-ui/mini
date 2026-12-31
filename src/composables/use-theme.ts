@@ -48,7 +48,7 @@ const DEFAULT_CONTEXT: ThemeContext = {
 }
 
 export function useTheme(): UseThemeReturn {
-  const context = useLocalStorage<ThemeContext>('weme-theme-preferences', DEFAULT_CONTEXT)
+  const context = useLocalStorage<ThemeContext>('weme-theme-preferences', { ...DEFAULT_CONTEXT })
 
   const theme = computed(() => context.value.theme)
   const mode = computed(() => context.value.mode)

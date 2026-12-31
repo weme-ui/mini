@@ -52,6 +52,28 @@ describe('useTheme', () => {
       wrapper.unmount()
     })
 
+    it('keeps module defaults after a previous consumer mutates preferences', async () => {
+      const first = mount(Probe, { attachTo: document.body })
+      await first.vm.$nextTick()
+      first.vm.setRadius('lg')
+      first.vm.setScaling('110%')
+      first.vm.setAccent('blue')
+      first.vm.setNeutral('slate')
+      await first.vm.$nextTick()
+      first.unmount()
+
+      localStorage.removeItem('weme-theme-preferences')
+
+      const second = mount(Probe, { attachTo: document.body })
+      await second.vm.$nextTick()
+
+      expect(second.vm.radius).toBe('md')
+      expect(second.vm.scaling).toBe('100%')
+      expect(second.vm.accent).toBe('puerto')
+      expect(second.vm.neutral).toBe('iron')
+      second.unmount()
+    })
+
     it('resolves theme colors', async () => {
       const wrapper = mount(Probe, { attachTo: document.body })
       await wrapper.vm.$nextTick()
