@@ -1,0 +1,18 @@
+import type { AreaConfigInterface, XYContainerConfigInterface } from '@unovis/ts'
+
+export interface AreaChartData {
+  x?: number
+  id?: string | number
+  label?: string
+  value: number
+}
+
+export interface AreaChartProps<D extends AreaChartData> extends XYContainerConfigInterface<D> {
+  data: D[]
+  axis?: boolean | 'x' | 'y'
+  grid?: boolean | 'x' | 'y'
+  xKey?: keyof D
+  yKey?: keyof D
+  config?: Partial<AreaConfigInterface<D>>
+  crosshairTemplate?: (d: D) => string
+}

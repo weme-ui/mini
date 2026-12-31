@@ -1,0 +1,177 @@
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { axe } from 'vitest-axe'
+import { nextTick } from 'vue'
+import AreaChart from './area-chart.vue'
+
+const data = [
+  { id: '1月', label: '1月', x: 1, value: 42 },
+  { id: '2月', label: '2月', x: 2, value: 58 },
+]
+
+const spacing = { top: 0, bottom: 0, left: 0, right: 0 }
+
+async function flushRender() {
+  await nextTick()
+  await new Promise((resolve) => setTimeout(resolve, 0))
+}
+
+describe('area-chart', () => {
+  describe('given an area chart', () => {
+    it('renders the xy container, area, and has no accessibility violations', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          ariaLabel: '近两个月回款',
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.attributes('data-vis-xy-container')).toBe('')
+      expect(wrapper.attributes('data-slot')).toBe('area-chart')
+      expect(wrapper.classes()).toContain('unovis-xy-container')
+      expect(wrapper.attributes('aria-label')).toBe('近两个月回款')
+      const area = wrapper.element.querySelector('path[class*=area]')
+      expect(area).not.toBeNull()
+      expect(area?.getAttribute('d')).toBeTruthy()
+      expect(area?.getAttribute('d')).not.toContain('NaN')
+      const clip = wrapper.element.querySelector('clipPath rect')
+      expect(clip?.getAttribute('height')).not.toBe('NaN')
+      expect(Number(clip?.getAttribute('height'))).toBeGreaterThan(0)
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+      wrapper.unmount()
+    })
+
+    it('lets data-slot override the default', () => {
+      const wrapper = mount(AreaChart, {
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+        } as any,
+        attrs: { 'data-slot': 'revenue-area' },
+      })
+
+      expect(wrapper.attributes('data-slot')).toBe('revenue-area')
+      wrapper.unmount()
+    })
+  })
+
+  describe('given axis', () => {
+    it('hides axes by default', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelector('[class*=axis]')).toBeNull()
+      wrapper.unmount()
+    })
+
+    it('renders axes when axis is true', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          axis: true,
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelectorAll('[class*=axis]').length).toBeGreaterThan(0)
+      wrapper.unmount()
+    })
+
+    it('formats x ticks with label', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          axis: 'x',
+        } as any,
+      })
+
+      await flushRender()
+
+      const labels = [...wrapper.element.querySelectorAll('text')].map((node) => node.textContent)
+      expect(labels).toContain('1月')
+      expect(labels).toContain('2月')
+      wrapper.unmount()
+    })
+  })
+
+  describe('given grid', () => {
+    it('hides grid lines by default', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          axis: true,
+        } as any,
+      })
+
+      await flushRender()
+
+      const grid = wrapper.element.querySelector('[class*=grid]')
+      expect(grid?.querySelectorAll('line').length ?? 0).toBe(0)
+      wrapper.unmount()
+    })
+
+    it('renders grid lines when grid is true', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          axis: true,
+          grid: true,
+        } as any,
+      })
+
+      await flushRender()
+
+      const grid = wrapper.element.querySelector('[class*=grid]')
+      expect(grid?.querySelectorAll('line').length ?? 0).toBeGreaterThan(0)
+      wrapper.unmount()
+    })
+  })
+})
