@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Badge from '~/components/badge/badge.vue'
-import Icon from '~/components/icon/icon.vue'
+import Badge from '../../badge/badge.vue'
+import Icon from '../../icon/icon.vue'
 import Breadcrumb from '../breadcrumb.vue'
 
 const items = [
