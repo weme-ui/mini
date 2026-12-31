@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Button from '~/components/button/button.vue'
+import Button from '../../button/button.vue'
 import AlertDialog from '../alert-dialog.vue'
 
 const statuses = ['info', 'success', 'warning', 'error'] as const
