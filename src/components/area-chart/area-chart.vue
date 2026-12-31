@@ -17,8 +17,9 @@ const props = withDefaults(defineProps<AreaChartProps<D>>(), {
 const delegated = reactiveOmit<XYContainerConfigInterface<D>>(
   props,
   (value, key) =>
-    ['axis', 'xKey', 'yKey', 'crosshairTemplate', 'grid', 'config', 'data'].includes(key) ||
-    value === undefined,
+    ['axis', 'xKey', 'yKey', 'crosshairTemplate', 'grid', 'config', 'data', 'scatter'].includes(
+      key,
+    ) || value === undefined,
 )
 
 const data = computed(() =>
