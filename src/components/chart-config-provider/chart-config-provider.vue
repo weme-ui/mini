@@ -27,9 +27,10 @@ const theme = toRef(
     }) as ChartConfigTheme,
 )
 
-const html = document.documentElement
-
 watchEffect(() => {
+  if (typeof document === 'undefined') return
+
+  const html = document.documentElement
   for (const key of Object.keys(theme.value)) {
     const value = theme.value[key]
     if (value === undefined) continue
