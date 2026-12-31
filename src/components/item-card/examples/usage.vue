@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Button from '~/components/button/button.vue'
+import Button from '../../button/button.vue'
 import ItemCard from '../item-card.vue'
 </script>
 

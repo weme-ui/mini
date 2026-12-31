@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Button from '~/components/button/button.vue'
-import IconTile from '~/components/icon-tile/icon-tile.vue'
+import Button from '../../button/button.vue'
+import IconTile from '../../icon-tile/icon-tile.vue'
 import ItemCard from '../item-card.vue'
 </script>
 
