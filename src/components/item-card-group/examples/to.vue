@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import ItemCard from '~/components/item-card/item-card.vue'
+import ItemCard from '../../item-card/item-card.vue'
 import ItemCardGroup from '../item-card-group.vue'
 
 const invoices = [
