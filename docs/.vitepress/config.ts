@@ -136,6 +136,8 @@ export default defineConfig<ThemeConfig>({
     optimizeDeps: {
       include: [
         '@iconify/vue',
+        '@internationalized/number',
+        '@unovis/ts',
         '@unovis/vue',
         '@weme-ui/utilities',
         'clsx',

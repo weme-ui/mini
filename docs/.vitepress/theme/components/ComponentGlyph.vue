@@ -486,6 +486,14 @@ defineProps<{
       <span class="g-donut-chart" />
     </div>
 
+    <div v-else-if="name === 'radial-bar-chart'" class="g-root g-mini g-chart">
+      <span class="g-radial-bar-chart">
+        <i class="is-on" />
+        <i />
+        <i class="is-soft" />
+      </span>
+    </div>
+
     <div v-else-if="name === 'progress-bar'" class="g-progress">
       <span class="g-progress-track">
         <i class="g-progress-fill" />
@@ -1470,6 +1478,41 @@ defineProps<{
   border-radius: 999px;
   background: conic-gradient(var(--fill) 0 42%, var(--ink) 42% 70%, var(--ink-soft) 70% 100%);
   mask: radial-gradient(circle, transparent 52%, #000 53%);
+}
+
+.g-radial-bar-chart {
+  position: relative;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 auto;
+}
+
+.g-radial-bar-chart i {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 0.28rem solid var(--ink-soft);
+  border-top-color: var(--ink);
+  border-right-color: var(--ink);
+}
+
+.g-radial-bar-chart i:nth-child(2) {
+  inset: 0.42rem;
+}
+
+.g-radial-bar-chart i:nth-child(3) {
+  inset: 0.84rem;
+}
+
+.g-radial-bar-chart .is-on {
+  border-top-color: var(--fill);
+  border-right-color: var(--fill);
+}
+
+.g-radial-bar-chart .is-soft {
+  border-top-color: var(--ink-soft);
+  border-right-color: var(--ink);
 }
 
 .g-area-chart {
