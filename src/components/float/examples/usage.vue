@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Avatar from '~/components/avatar/avatar.vue'
-import Badge from '~/components/badge/badge.vue'
+import Avatar from '../../avatar/avatar.vue'
+import Badge from '../../badge/badge.vue'
 import Float from '../float.vue'
 </script>
 

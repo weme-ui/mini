@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Avatar from '~/components/avatar/avatar.vue'
-import Chip from '~/components/chip/chip.vue'
+import Avatar from '../../avatar/avatar.vue'
+import Chip from '../../chip/chip.vue'
 import Float from '../float.vue'
 
 const placements = [
