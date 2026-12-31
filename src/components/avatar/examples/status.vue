@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Chip from '~/components/chip/chip.vue'
-import Float from '~/components/float/float.vue'
+import Chip from '../../chip/chip.vue'
+import Float from '../../float/float.vue'
 import Avatar from '../avatar.vue'
 </script>
 
