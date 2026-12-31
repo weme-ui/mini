@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { nextTick } from 'vue'
+import ChartConfigProvider from '../chart-config-provider/chart-config-provider.vue'
 import AreaChart from './area-chart.vue'
 
 const data = [
@@ -347,7 +348,7 @@ describe('area-chart', () => {
     })
   })
 
-  describe('given crosshairTemplate', () => {
+  describe('given tooltipTemplate', () => {
     it('hides tooltip and crosshair by default', async () => {
       const wrapper = mount(AreaChart, {
         attachTo: document.body,
@@ -370,13 +371,13 @@ describe('area-chart', () => {
       wrapper.unmount()
     })
 
-    it('renders tooltip and crosshair when crosshairTemplate is set', async () => {
+    it('renders tooltip and crosshair when tooltipTemplate is set', async () => {
       const wrapper = mount(AreaChart, {
         attachTo: document.body,
         props: {
           data,
           xKey: 'x',
-          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+          tooltipTemplate: (d: (typeof data)[number]) => `${d.value}`,
           width: 320,
           height: 180,
           container: {
@@ -390,6 +391,65 @@ describe('area-chart', () => {
 
       expect(wrapper.element.querySelector('[data-vis-tooltip]')).not.toBeNull()
       expect(wrapper.element.querySelector('[class*=crosshair]')).not.toBeNull()
+      wrapper.unmount()
+    })
+  })
+
+  describe('given theme', () => {
+    it('registers default area css vars onto html through the provider', async () => {
+      const wrapper = mount({
+        components: { ChartConfigProvider, AreaChart },
+        setup: () => ({ data, spacing }),
+        template: `
+          <ChartConfigProvider>
+            <AreaChart
+              :data="data"
+              x-key="x"
+              :width="320"
+              :height="180"
+              :container="{ margin: spacing, padding: spacing, duration: 0 }"
+            />
+          </ChartConfigProvider>
+        `,
+      })
+
+      await flushRender()
+
+      const html = document.documentElement
+      const root = wrapper.element.querySelector('[data-slot="area-chart"]') as HTMLElement
+      expect(html.style.getPropertyValue('--vis-area-fill-opacity')).toBe('1')
+      expect(html.style.getPropertyValue('--vis-area-stroke-color')).toBe('none')
+      expect(html.style.getPropertyValue('--vis-scatter-fill-opacity')).toBe('1')
+      expect(root.style.getPropertyValue('--vis-area-fill-opacity')).toBe('')
+      wrapper.unmount()
+    })
+
+    it('keeps scatter css vars on html and theme overrides on the root', async () => {
+      const wrapper = mount({
+        components: { ChartConfigProvider, AreaChart },
+        setup: () => ({ data, spacing }),
+        template: `
+          <ChartConfigProvider>
+            <AreaChart
+              :data="data"
+              x-key="x"
+              :scatter="true"
+              :theme="{ 'area-fill-opacity': '0.6' }"
+              :width="320"
+              :height="180"
+              :container="{ margin: spacing, padding: spacing, duration: 0 }"
+            />
+          </ChartConfigProvider>
+        `,
+      })
+
+      await flushRender()
+
+      const html = document.documentElement
+      const root = wrapper.element.querySelector('[data-slot="area-chart"]') as HTMLElement
+      expect(root.style.getPropertyValue('--vis-area-fill-opacity')).toBe('0.6')
+      expect(html.style.getPropertyValue('--vis-scatter-fill-opacity')).toBe('1')
+      expect(root.style.getPropertyValue('--vis-scatter-fill-opacity')).toBe('')
       wrapper.unmount()
     })
   })

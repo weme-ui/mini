@@ -23,7 +23,7 @@ const data = [
           ariaLabel: '近六个月回款',
           margin: { top: 0, bottom: 0, left: 0, right: 0 },
         }"
-        :crosshair-template="
+        :tooltipTemplate="
           (d: (typeof data)[number]) => `${d.label}回款: ${d.value.join(' / ')} 万元`
         "
         axis

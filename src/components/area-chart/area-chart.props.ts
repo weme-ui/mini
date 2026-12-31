@@ -3,6 +3,7 @@ import type {
   ScatterConfigInterface,
   XYContainerConfigInterface,
 } from '@unovis/ts'
+import type { ChartComponentTheme, ChartTheme } from '~/utils/chart'
 
 export interface AreaChartData {
   id?: string | number
@@ -10,6 +11,14 @@ export interface AreaChartData {
   value: number | number[]
   [key: string]: any
 }
+
+export const DefaultAreaChartTheme = {
+  'area-fill-opacity': '1',
+  'area-stroke-color': 'none',
+  'area-stroke-width': '0px',
+} as const satisfies ChartTheme
+
+export type AreaChartTheme = ChartComponentTheme<typeof DefaultAreaChartTheme>
 
 export interface AreaChartProps<D extends AreaChartData> extends Omit<
   AreaConfigInterface<D>,
@@ -24,5 +33,6 @@ export interface AreaChartProps<D extends AreaChartData> extends Omit<
   height?: number | string
   container?: Omit<XYContainerConfigInterface<D>, 'width' | 'height'>
   scatter?: boolean | ScatterConfigInterface<D>
-  crosshairTemplate?: (d: D) => string
+  tooltipTemplate?: (d: D) => string
+  theme?: AreaChartTheme
 }
