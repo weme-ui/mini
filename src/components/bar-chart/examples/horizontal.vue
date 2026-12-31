@@ -16,12 +16,14 @@ const data = [
   <div class="flex items-center gap-3 w-full">
     <ChartConfigProvider>
       <BarChart
-        aria-label="近六个月回款"
         class="w-full"
         :data="data"
         :height="220"
-        :margin="{ top: 0, bottom: 0, left: 0, right: 0 }"
-        :config="{ orientation: 'horizontal', barPadding: 0.25 }"
+        :container="{
+          ariaLabel: '近六个月回款',
+          margin: { top: 0, bottom: 0, left: 0, right: 0 },
+        }"
+        orientation="horizontal"
       />
     </ChartConfigProvider>
   </div>

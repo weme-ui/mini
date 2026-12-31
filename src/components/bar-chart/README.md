@@ -18,26 +18,22 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/bar-chart
 
 ## Props
 
-| 属性                | 说明                                                                                                                                 | 类型                                    | 默认值                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------ |
-| `data`              | 图表数据。每项至少有 `value`。`value` 是数字时画一根柱，是数字数组时按组画多根柱。有 `label` 时 X 轴刻度显示 `label`。其余字段可自定 | `D[]`                                   | —                                                            |
-| `axis`              | 是否画轴。`true` 画两轴，`'x'` / `'y'` 只画对应轴                                                                                    | `boolean \| 'x' \| 'y'`                 | `false`                                                      |
-| `grid`              | 是否画网格。`true` 两轴都画，`'x'` / `'y'` 只给对应轴加网格                                                                          | `boolean \| 'x' \| 'y'`                 | `false`                                                      |
-| `xKey`              | 横轴字段                                                                                                                             | `keyof D`                               | `'x'`                                                        |
-| `yKey`              | 纵轴字段                                                                                                                             | `keyof D`                               | `'value'`                                                    |
-| `config`            | 传给 Unovis `VisGroupedBar` 的配置。会和默认值合并，只写要改的字段即可                                                               | `Partial<GroupedBarConfigInterface<D>>` | `{ barPadding: 0.25, gradient: true, roundedCorners: true }` |
-| `crosshairTemplate` | 十字准星提示内容。有值才渲染 `VisTooltip` 和 `VisCrosshair`                                                                          | `(d: D) => string`                      | —                                                            |
-| `duration`          | 容器内组件的动画时长                                                                                                                 | `number`                                | —                                                            |
-| `margin`            | 外边距                                                                                                                               | `Spacing`                               | `{ top: 0, right: 16, bottom: 32, left: 32 }`                |
-| `padding`           | 内边距                                                                                                                               | `Spacing`                               | `{ top: 0, bottom: 0, left: 0, right: 0 }`                   |
-| `sizing`            | 组件适应容器，或容器跟着组件尺寸扩展                                                                                                 | `Sizing \| string`                      | `'fit'`                                                      |
-| `width`             | 宽度。像素或 CSS 单位。百分比请写在 `style` 或 `class` 上                                                                            | `number \| string`                      | —                                                            |
-| `height`            | 高度。像素或 CSS 单位。百分比请写在 `style` 或 `class` 上                                                                            | `number \| string`                      | —                                                            |
-| `svgDefs`           | 容器内组件共用的 SVG defs                                                                                                            | `string`                                | —                                                            |
-| `ariaLabel`         | 无障碍说明。渲染后写到容器的 `aria-label`                                                                                            | `string \| null`                        | —                                                            |
-| `colorFunction`     | 容器内组件共用的颜色函数                                                                                                             | `ColorFunction`                         | —                                                            |
+| 属性                | 说明                                                                                                                                 | 类型                                                       | 默认值    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | --------- |
+| `data`              | 图表数据。每项至少有 `value`。`value` 是数字时画一根柱，是数字数组时按组画多根柱。有 `label` 时 X 轴刻度显示 `label`。其余字段可自定 | `D[]`                                                      | —         |
+| `axis`              | 是否画轴。`true` 画两轴，`'x'` / `'y'` 只画对应轴                                                                                    | `boolean \| 'x' \| 'y'`                                    | `false`   |
+| `grid`              | 是否画网格。`true` 两轴都画，`'x'` / `'y'` 只给对应轴加网格                                                                          | `boolean \| 'x' \| 'y'`                                    | `false`   |
+| `xKey`              | 横轴字段                                                                                                                             | `keyof D`                                                  | `'x'`     |
+| `yKey`              | 纵轴字段                                                                                                                             | `keyof D`                                                  | `'value'` |
+| `barPadding`        | 组内柱间距，范围 `[0, 1)`                                                                                                            | `number`                                                   | `0.25`    |
+| `gradient`          | 柱填充渐变。`true` 用默认渐变                                                                                                        | `boolean \| Gradient`                                      | `true`    |
+| `roundedCorners`    | 柱圆角。`true` 用默认半径                                                                                                            | `number \| boolean`                                        | `true`    |
+| `crosshairTemplate` | 十字准星提示内容。有值才渲染 `VisTooltip` 和 `VisCrosshair`                                                                          | `(d: D) => string`                                         | —         |
+| `width`             | 图表宽度，单位 px 或 CSS 单位。百分比请用 `class` 或 `style`                                                                         | `number \| string`                                         | —         |
+| `height`            | 图表高度，单位 px 或 CSS 单位。百分比请用 `class` 或 `style`                                                                         | `number \| string`                                         | —         |
+| `container`         | 传给 `VisXYContainer` 的配置                                                                                                         | `Omit<XYContainerConfigInterface<D>, 'width' \| 'height'>` | —         |
 
-其余字段透传 Unovis `XYContainerConfigInterface`。`autoMargin` 默认 `true`，`yDirection` 默认 `'north'`，`preventEmptyDomain` 默认 `null`，`scaleByDomain` 默认 `false`，`clipPathExtend` 默认 `2`。`onRenderComplete` 是回调 prop。`config` 未写的字段用 Unovis 默认：`groupPadding` 为 `0.05`，`barPadding` 为 `0`，`roundedCorners` 为 `2`，`barMinHeight` 为 `2`，`orientation` 为 `'vertical'`。
+其余字段透传 Unovis `VisGroupedBar`。`x`、`y` 始终由 `xKey`、`yKey` 生成。未写的字段用 Unovis 默认：`groupPadding` 为 `0.05`，`barMinHeight` 为 `2`，`orientation` 为 `'vertical'`。`container` 未写的字段用 Unovis 默认：`autoMargin` 为 `true`，`sizing` 为 `'fit'`，`yDirection` 为 `'north'`，`preventEmptyDomain` 为 `null`，`scaleByDomain` 为 `false`，`clipPathExtend` 为 `2`，`margin` 和 `padding` 为 `{ top: 0, bottom: 0, left: 0, right: 0 }`。`ariaLabel` 写在 `container` 里。
 
 ## Slots
 
@@ -47,4 +43,4 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/bar-chart
 
 ## Accessibility
 
-根节点是 Unovis `VisXYContainer` 的 `div`，带 `data-vis-xy-container` 和 `data-slot="bar-chart"`。设置 `ariaLabel` 后，渲染时写到该节点的 `aria-label`。
+根节点是 Unovis `VisXYContainer` 的 `div`，带 `data-vis-xy-container` 和 `data-slot="bar-chart"`。设置 `container.ariaLabel` 后，渲染时写到该节点的 `aria-label`。

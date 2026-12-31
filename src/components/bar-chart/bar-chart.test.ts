@@ -26,10 +26,12 @@ describe('bar-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          ariaLabel: '近两个月回款',
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+            ariaLabel: '近两个月回款',
+          },
         } as any,
       })
 
@@ -50,18 +52,20 @@ describe('bar-chart', () => {
       wrapper.unmount()
     })
 
-    it('keeps default gradient when config only sets color', async () => {
+    it('keeps default gradient when only color is set', async () => {
       const wrapper = mount(BarChart, {
         attachTo: document.body,
         props: {
           data,
           xKey: 'x',
+          color: '#e11d48',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          config: { color: '#e11d48' },
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -85,9 +89,11 @@ describe('bar-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -112,8 +118,10 @@ describe('bar-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
         slots: { default: '<span>extra</span>' },
       })
@@ -131,8 +139,10 @@ describe('bar-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
         attrs: { 'data-slot': 'revenue-bar' },
       })
@@ -151,8 +161,10 @@ describe('bar-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -168,11 +180,13 @@ describe('bar-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -188,11 +202,13 @@ describe('bar-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: 'x',
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -212,11 +228,13 @@ describe('bar-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -233,12 +251,14 @@ describe('bar-chart', () => {
         props: {
           data,
           xKey: 'x',
-          width: 320,
-          height: 180,
-          margin: spacing,
-          padding: spacing,
           axis: true,
           grid: true,
+          width: 320,
+          height: 180,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -259,8 +279,10 @@ describe('bar-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -277,11 +299,13 @@ describe('bar-chart', () => {
         props: {
           data,
           xKey: 'x',
+          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 

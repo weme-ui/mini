@@ -21,7 +21,14 @@ const data = [
 <template>
   <div class="flex items-center gap-3 w-full">
     <ChartConfigProvider>
-      <BarChart aria-label="近六个月回款" class="w-full" :data="data" :height="220" axis grid />
+      <BarChart
+        class="w-full"
+        :data="data"
+        :height="220"
+        :container="{ ariaLabel: '近六个月回款' }"
+        axis
+        grid
+      />
     </ChartConfigProvider>
   </div>
 </template>

@@ -1,26 +1,42 @@
 <script lang="ts" setup generic="D extends BarChartData">
-import type { XYContainerConfigInterface } from '@unovis/ts'
+import type { GroupedBarConfigInterface } from '@unovis/ts'
 import type { BarChartData, BarChartProps } from './bar-chart.props'
 import { VisXYContainer, VisAxis, VisCrosshair, VisTooltip, VisGroupedBar } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
-import defu from 'defu'
 import { computed } from 'vue'
 import { chartYAccessors } from '~/utils/chart'
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 const props = withDefaults(defineProps<BarChartProps<D>>(), {
   axis: false,
   grid: false,
   xKey: 'x',
   yKey: 'value',
-  margin: () => ({ top: 0, right: 16, bottom: 32, left: 32 }),
+  barPadding: 0.25,
+  gradient: true,
+  roundedCorners: true,
 })
 
-const delegated = reactiveOmit<XYContainerConfigInterface<D>>(
+const delegated = reactiveOmit<Omit<GroupedBarConfigInterface<D>, 'x' | 'y'>>(
   props,
   (value, key) =>
-    ['axis', 'xKey', 'yKey', 'crosshairTemplate', 'grid', 'config', 'data'].includes(key) ||
-    value === undefined,
+    [
+      'axis',
+      'xKey',
+      'yKey',
+      'crosshairTemplate',
+      'grid',
+      'data',
+      'width',
+      'height',
+      'container',
+    ].includes(key) || value === undefined,
 )
+
+const containerProps = computed(() => props.container ?? {})
 
 const data = computed(() =>
   props.data.map((d, i) => ({
@@ -31,16 +47,19 @@ const data = computed(() =>
 
 const x = (d: D) => d[props.xKey]
 const y = computed(() => chartYAccessors(data.value, props.yKey))
-const config = computed(() =>
-  defu(props.config, { barPadding: 0.25, gradient: true, roundedCorners: true }),
-)
 
 const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === tick)?.label ?? tick
 </script>
 
 <template>
-  <VisXYContainer v-bind="delegated" :data="data" :data-slot="$attrs['data-slot'] ?? 'bar-chart'">
-    <VisGroupedBar v-bind="config" :x="x" :y="y" />
+  <VisXYContainer
+    v-bind="{ ...$attrs, ...containerProps }"
+    :data="data"
+    :width="width"
+    :height="height"
+    :data-slot="$attrs['data-slot'] ?? 'bar-chart'"
+  >
+    <VisGroupedBar v-bind="delegated" :x="x" :y="y" />
 
     <slot />
 
