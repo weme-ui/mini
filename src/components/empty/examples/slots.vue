@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import Button from '~/components/button/button.vue'
-import IconStack from '~/components/icon-stack/icon-stack.vue'
-import Link from '~/components/link/link.vue'
+import Button from '../../button/button.vue'
+import IconStack from '../../icon-stack/icon-stack.vue'
+import Link from '../../link/link.vue'
 import Empty from '../empty.vue'
 </script>
 
