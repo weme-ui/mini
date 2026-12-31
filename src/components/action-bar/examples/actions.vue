@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import Button from '~/components/button/button.vue'
+import Button from '../../button/button.vue'
 import ActionBar from '../action-bar.vue'
 
 const root = ref<HTMLElement>()
