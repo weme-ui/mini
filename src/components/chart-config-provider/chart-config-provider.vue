@@ -15,9 +15,9 @@ const theme = toRef(
       // colors
       color0: 'var(--accent-9)',
       color1: 'var(--info-9)',
-      color2: 'var(--success-9)',
-      color3: 'var(--warning-9)',
-      color4: 'var(--error-9)',
+      color2: 'var(--warning-9)',
+      color3: 'var(--error-9)',
+      color4: 'var(--success-9)',
       color5: 'var(--neutral-9)',
 
       // axis
