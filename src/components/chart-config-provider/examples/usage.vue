@@ -20,7 +20,7 @@ const data = [
         :data="data"
         :height="240"
         :container="{ ariaLabel: '近六个月回款' }"
-        :crosshair-template="(d: (typeof data)[number]) => `${d.value}`"
+        :tooltipTemplate="(d: (typeof data)[number]) => `${d.value}`"
         axis
       />
     </ChartConfigProvider>
