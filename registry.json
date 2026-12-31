@@ -1308,6 +1308,64 @@
       }
     },
     {
+      "name": "line-chart",
+      "title": "Line Chart",
+      "description": "Draws a line series from chart data on an Unovis XY container.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/line-chart/line-chart.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/line-chart/line-chart.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/line-chart/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/line-chart/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/line-chart/examples/axis.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/line-chart/examples/linear.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/line-chart/examples/scatter.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/line-chart/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/line-chart/line-chart.test.ts"
+        }
+      ],
+      "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
+      }
+    },
+    {
       "name": "progress-bar",
       "title": "Progress Bar",
       "description": "Shows how far a task has gone, with optional label, value, and help.",
