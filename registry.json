@@ -1249,6 +1249,7 @@
           "path": "src/components/chart-config-provider/chart-config-provider.test.ts"
         }
       ],
+      "registryDependencies": ["use-chart-theme"],
       "meta": {
         "docs.category": "chart",
         "docs.categoryLabel": "Chart"
@@ -1322,6 +1323,7 @@
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "registryDependencies": ["use-chart-theme"],
       "meta": {
         "docs.category": "chart",
         "docs.categoryLabel": "Chart"
@@ -1385,6 +1387,7 @@
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "registryDependencies": ["use-chart-theme"],
       "meta": {
         "docs.category": "chart",
         "docs.categoryLabel": "Chart"
@@ -1443,6 +1446,7 @@
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "registryDependencies": ["use-chart-theme"],
       "meta": {
         "docs.category": "chart",
         "docs.categoryLabel": "Chart"
@@ -1496,6 +1500,7 @@
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "registryDependencies": ["use-chart-theme"],
       "meta": {
         "docs.category": "chart",
         "docs.categoryLabel": "Chart"
@@ -1549,6 +1554,61 @@
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "registryDependencies": ["use-chart-theme"],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
+      }
+    },
+    {
+      "name": "radial-bar-chart",
+      "title": "Radial Bar Chart",
+      "description": "Draws a radial bar chart from chart data on an Unovis Single container.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/radial-bar-chart/radial-bar-chart.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/radial-bar-chart/radial-bar-chart.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/radial-bar-chart/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/radial-bar-chart/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/radial-bar-chart/examples/labels.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/radial-bar-chart/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/radial-bar-chart/examples/gauge.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/radial-bar-chart/radial-bar-chart.test.ts"
+        }
+      ],
+      "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "registryDependencies": ["use-chart-theme"],
       "meta": {
         "docs.category": "chart",
         "docs.categoryLabel": "Chart"
@@ -3283,6 +3343,33 @@
       "meta": {
         "docs.category": "overlay",
         "docs.categoryLabel": "Overlay"
+      }
+    },
+    {
+      "name": "use-chart-theme",
+      "title": "useChartTheme",
+      "description": "Merges chart theme defaults with provider and local overrides into Unovis CSS variables.",
+      "type": "composable",
+      "files": [
+        {
+          "type": "composable",
+          "kind": "file",
+          "path": "src/composables/use-chart-theme.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-chart-theme.md"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-chart-theme.test.ts"
+        }
+      ],
+      "meta": {
+        "docs.category": "composables",
+        "docs.categoryLabel": "Composables"
       }
     },
     {
