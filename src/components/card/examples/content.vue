@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Image from '~/components/image/image.vue'
+import Image from '../../image/image.vue'
 import Card from '../card.vue'
 
 const cover =

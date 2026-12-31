@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Avatar from '~/components/avatar/avatar.vue'
+import Avatar from '../../avatar/avatar.vue'
 import Card from '../card.vue'
 </script>
 

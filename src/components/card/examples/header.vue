@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Badge from '~/components/badge/badge.vue'
-import IconTile from '~/components/icon-tile/icon-tile.vue'
+import Badge from '../../badge/badge.vue'
+import IconTile from '../../icon-tile/icon-tile.vue'
 import Card from '../card.vue'
 </script>
 
