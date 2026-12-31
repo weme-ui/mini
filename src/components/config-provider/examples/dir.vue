@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import ButtonGroup from '~/components/button-group/button-group.vue'
-import Button from '~/components/button/button.vue'
+import ButtonGroup from '../../button-group/button-group.vue'
+import Button from '../../button/button.vue'
 import ConfigProvider from '../config-provider.vue'
 </script>
 
