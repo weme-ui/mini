@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Badge from '~/components/badge/badge.vue'
+import Badge from '../../badge/badge.vue'
 import ScrollArea from '../scroll-area.vue'
 
 const tags = ['已付', '逾期', '草稿', '已退款', '争议中', '已归档', '税务暂扣', '手工']
