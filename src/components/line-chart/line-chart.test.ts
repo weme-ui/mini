@@ -26,10 +26,12 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          ariaLabel: '近两个月回款',
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+            ariaLabel: '近两个月回款',
+          },
         } as any,
       })
 
@@ -62,9 +64,11 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -79,18 +83,20 @@ describe('line-chart', () => {
       wrapper.unmount()
     })
 
-    it('applies a partial config without dropping the line', async () => {
+    it('applies lineWidth without dropping the line', async () => {
       const wrapper = mount(LineChart, {
         attachTo: document.body,
         props: {
           data,
           xKey: 'x',
+          lineWidth: 3,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          config: { lineWidth: 3 },
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -111,8 +117,10 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
         slots: { default: '<span>extra</span>' },
       })
@@ -130,8 +138,10 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
         attrs: { 'data-slot': 'revenue-line' },
       })
@@ -150,8 +160,10 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -167,11 +179,13 @@ describe('line-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -187,11 +201,13 @@ describe('line-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: 'x',
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -211,11 +227,13 @@ describe('line-chart', () => {
         props: {
           data,
           xKey: 'x',
+          axis: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          axis: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -232,12 +250,14 @@ describe('line-chart', () => {
         props: {
           data,
           xKey: 'x',
-          width: 320,
-          height: 180,
-          margin: spacing,
-          padding: spacing,
           axis: true,
           grid: false,
+          width: 320,
+          height: 180,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -258,9 +278,11 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -276,12 +298,14 @@ describe('line-chart', () => {
         props: {
           data,
           xKey: 'x',
+          scatter: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          scatter: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -302,12 +326,14 @@ describe('line-chart', () => {
         props: {
           data: multi,
           xKey: 'x',
+          scatter: true,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          duration: 0,
-          scatter: true,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
         } as any,
       })
 
@@ -331,8 +357,10 @@ describe('line-chart', () => {
           xKey: 'x',
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 
@@ -349,11 +377,13 @@ describe('line-chart', () => {
         props: {
           data,
           xKey: 'x',
+          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
           width: 320,
           height: 180,
-          margin: spacing,
-          padding: spacing,
-          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+          container: {
+            margin: spacing,
+            padding: spacing,
+          },
         } as any,
       })
 

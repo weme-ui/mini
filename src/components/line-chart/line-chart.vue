@@ -1,27 +1,45 @@
 <script lang="ts" setup generic="D extends LineChartData">
-import type { XYContainerConfigInterface } from '@unovis/ts'
+import type { LineConfigInterface } from '@unovis/ts'
 import type { LineChartData, LineChartProps } from './line-chart.props'
 import { VisXYContainer, VisAxis, VisCrosshair, VisLine, VisTooltip, VisScatter } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
-import defu from 'defu'
 import { computed } from 'vue'
 import { chartYAccessors } from '~/utils/chart'
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 const props = withDefaults(defineProps<LineChartProps<D>>(), {
   axis: false,
   grid: true,
   xKey: 'x',
   yKey: 'value',
-  margin: () => ({ top: 0, right: 16, bottom: 32, left: 32 }),
 })
 
-const delegated = reactiveOmit<XYContainerConfigInterface<D>>(
+const delegated = reactiveOmit<Omit<LineConfigInterface<D>, 'x' | 'y'>>(
   props,
   (value, key) =>
-    ['axis', 'xKey', 'yKey', 'crosshairTemplate', 'grid', 'config', 'data', 'scatter'].includes(
-      key,
-    ) || value === undefined,
+    [
+      'axis',
+      'xKey',
+      'yKey',
+      'crosshairTemplate',
+      'grid',
+      'data',
+      'scatter',
+      'width',
+      'height',
+      'container',
+    ].includes(key) || value === undefined,
 )
+
+const containerProps = computed(() => props.container ?? {})
+
+const scatterProps = computed(() => {
+  if (typeof props.scatter === 'boolean') return {}
+  return props.scatter
+})
 
 const data = computed(() =>
   props.data.map((d, i) => ({
@@ -30,22 +48,22 @@ const data = computed(() =>
   })),
 )
 
-const scatterConfig = computed(() => {
-  if (typeof props.scatter === 'boolean') return {}
-  return props.scatter
-})
-
 const x = (d: D) => d[props.xKey]
 const y = computed(() => chartYAccessors(data.value, props.yKey))
-const config = computed(() => defu(props.config, {}))
 
 const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === tick)?.label ?? tick
 </script>
 
 <template>
-  <VisXYContainer v-bind="delegated" :data="data" :data-slot="$attrs['data-slot'] ?? 'line-chart'">
-    <VisLine v-bind="config" :x="x" :y="y" />
-    <VisScatter v-if="scatter" v-bind="scatterConfig" :x="x" :y="y" />
+  <VisXYContainer
+    v-bind="{ ...$attrs, ...containerProps }"
+    :data="data"
+    :width="width"
+    :height="height"
+    :data-slot="$attrs['data-slot'] ?? 'line-chart'"
+  >
+    <VisLine v-bind="delegated" :x="x" :y="y" />
+    <VisScatter v-if="scatter" v-bind="scatterProps" :x="x" :y="y" />
 
     <slot />
 

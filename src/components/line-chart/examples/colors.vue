@@ -16,20 +16,24 @@ const data = [
   <div class="flex flex-wrap items-center gap-3 w-full">
     <ChartConfigProvider>
       <LineChart
-        aria-label="近六个月回款，信息色"
         class="w-full"
         :data="data"
         :height="220"
-        :margin="{ top: 0, bottom: 0, left: 0, right: 0 }"
-        :config="{ color: 'var(--info-9)' }"
+        :container="{
+          ariaLabel: '近六个月回款，信息色',
+          margin: { top: 0, bottom: 0, left: 0, right: 0 },
+        }"
+        color="var(--info-9)"
       />
       <LineChart
-        aria-label="近六个月回款，自定义红色"
         class="w-full"
         :data="data"
         :height="220"
-        :margin="{ top: 0, bottom: 0, left: 0, right: 0 }"
-        :config="{ color: '#e11d48' }"
+        :container="{
+          ariaLabel: '近六个月回款，自定义红色',
+          margin: { top: 0, bottom: 0, left: 0, right: 0 },
+        }"
+        color="#e11d48"
       />
     </ChartConfigProvider>
   </div>
