@@ -49,6 +49,59 @@ describe('area-chart', () => {
       wrapper.unmount()
     })
 
+    it('keeps default line when config only sets opacity', async () => {
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+          config: { opacity: 0.5 },
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(wrapper.element.querySelector('path[class*=areaLinePath]')).not.toBeNull()
+      wrapper.unmount()
+    })
+
+    it('renders one stacked area per series when value is an array', async () => {
+      const multi = [
+        { id: '1月', label: '1月', x: 1, value: [42, 43] },
+        { id: '2月', label: '2月', x: 2, value: [58, 59] },
+      ]
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data: multi,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+        } as any,
+      })
+
+      await flushRender()
+
+      const areas = [...wrapper.element.querySelectorAll('path')].filter((node) => {
+        const cls = node.getAttribute('class') ?? ''
+        return cls.includes('area') && !cls.includes('areaLinePath')
+      })
+      expect(areas.length).toBe(2)
+      for (const area of areas) {
+        expect(area.getAttribute('d')).toBeTruthy()
+        expect(area.getAttribute('d')).not.toContain('NaN')
+      }
+      wrapper.unmount()
+    })
+
     it('renders default slot content inside the container', async () => {
       const wrapper = mount(AreaChart, {
         attachTo: document.body,
@@ -235,6 +288,35 @@ describe('area-chart', () => {
 
       expect(wrapper.element.querySelector('[class*=scatter]')).not.toBeNull()
       expect(wrapper.element.querySelectorAll('[class*=point]').length).toBeGreaterThan(0)
+      wrapper.unmount()
+    })
+
+    it('renders one scatter point per series when value is an array', async () => {
+      const multi = [
+        { id: '1月', label: '1月', x: 1, value: [42, 43] },
+        { id: '2月', label: '2月', x: 2, value: [58, 59] },
+      ]
+      const wrapper = mount(AreaChart, {
+        attachTo: document.body,
+        props: {
+          data: multi,
+          xKey: 'x',
+          width: 320,
+          height: 180,
+          margin: spacing,
+          padding: spacing,
+          duration: 0,
+          scatter: true,
+        } as any,
+      })
+
+      await flushRender()
+
+      const points = [...wrapper.element.querySelectorAll('[class*=point]')].filter((node) => {
+        const cls = node.getAttribute('class') ?? ''
+        return !cls.includes('point-group')
+      })
+      expect(points.length).toBe(4)
       wrapper.unmount()
     })
   })

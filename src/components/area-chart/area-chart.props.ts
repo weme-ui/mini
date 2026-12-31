@@ -7,7 +7,7 @@ import type {
 export interface AreaChartData {
   id?: string | number
   label?: string
-  value: number
+  value: number | number[]
   [key: string]: any
 }
 

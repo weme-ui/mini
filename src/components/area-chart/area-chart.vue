@@ -3,7 +3,9 @@ import type { XYContainerConfigInterface } from '@unovis/ts'
 import type { AreaChartData, AreaChartProps } from './area-chart.props'
 import { VisXYContainer, VisAxis, VisCrosshair, VisArea, VisTooltip, VisScatter } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
+import defu from 'defu'
 import { computed } from 'vue'
+import { chartYAccessors } from '~/utils/chart'
 
 const props = withDefaults(defineProps<AreaChartProps<D>>(), {
   axis: false,
@@ -11,7 +13,6 @@ const props = withDefaults(defineProps<AreaChartProps<D>>(), {
   xKey: 'x',
   yKey: 'value',
   margin: () => ({ top: 0, right: 16, bottom: 32, left: 32 }),
-  config: () => ({ gradient: true, line: true }),
 })
 
 const delegated = reactiveOmit<XYContainerConfigInterface<D>>(
@@ -35,7 +36,8 @@ const scatterConfig = computed(() => {
 })
 
 const x = (d: D) => d[props.xKey]
-const y = (d: D) => d[props.yKey]
+const y = computed(() => chartYAccessors(data.value, props.yKey))
+const config = computed(() => defu(props.config, { gradient: true, line: true }))
 
 const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === tick)?.label ?? tick
 </script>
