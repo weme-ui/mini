@@ -136,6 +136,7 @@ export default defineConfig<ThemeConfig>({
     optimizeDeps: {
       include: [
         '@iconify/vue',
+        '@unovis/vue',
         '@weme-ui/utilities',
         'clsx',
         'defu',
@@ -143,6 +144,7 @@ export default defineConfig<ThemeConfig>({
         'reka-ui',
         'tailwind-merge',
         'tailwind-variants/lite',
+        'vitepress-plugin-llms/vitepress-components',
       ],
       exclude: ['vitepress'],
     },
