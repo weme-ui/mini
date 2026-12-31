@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import Button from '~/components/button/button.vue'
-import ConfigProvider from '~/components/config-provider/config-provider.vue'
+import Button from '../../button/button.vue'
+import ConfigProvider from '../../config-provider/config-provider.vue'
 import Tooltip from '../tooltip.vue'
 </script>
 
