@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Icon from '~/components/icon/icon.vue'
+import Icon from '../../icon/icon.vue'
 import Button from '../button.vue'
 </script>
 
