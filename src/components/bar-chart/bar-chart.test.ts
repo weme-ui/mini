@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { nextTick } from 'vue'
+import ChartConfigProvider from '../chart-config-provider/chart-config-provider.vue'
 import BarChart from './bar-chart.vue'
 
 const data = [
@@ -270,7 +271,7 @@ describe('bar-chart', () => {
     })
   })
 
-  describe('given crosshairTemplate', () => {
+  describe('given tooltipTemplate', () => {
     it('hides tooltip and crosshair by default', async () => {
       const wrapper = mount(BarChart, {
         attachTo: document.body,
@@ -293,13 +294,13 @@ describe('bar-chart', () => {
       wrapper.unmount()
     })
 
-    it('renders tooltip and crosshair when crosshairTemplate is set', async () => {
+    it('renders tooltip and crosshair when tooltipTemplate is set', async () => {
       const wrapper = mount(BarChart, {
         attachTo: document.body,
         props: {
           data,
           xKey: 'x',
-          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+          tooltipTemplate: (d: (typeof data)[number]) => `${d.value}`,
           width: 320,
           height: 180,
           container: {
@@ -313,6 +314,62 @@ describe('bar-chart', () => {
 
       expect(wrapper.element.querySelector('[data-vis-tooltip]')).not.toBeNull()
       expect(wrapper.element.querySelector('[class*=crosshair]')).not.toBeNull()
+      wrapper.unmount()
+    })
+  })
+
+  describe('given theme', () => {
+    it('registers default bar css vars onto html through the provider', async () => {
+      const wrapper = mount({
+        components: { ChartConfigProvider, BarChart },
+        setup: () => ({ data, spacing }),
+        template: `
+          <ChartConfigProvider>
+            <BarChart
+              :data="data"
+              x-key="x"
+              :width="320"
+              :height="180"
+              :container="{ margin: spacing, padding: spacing, duration: 0 }"
+            />
+          </ChartConfigProvider>
+        `,
+      })
+
+      await flushRender()
+
+      const html = document.documentElement
+      const root = wrapper.element.querySelector('[data-slot="bar-chart"]') as HTMLElement
+      expect(html.style.getPropertyValue('--vis-grouped-bar-fill-color')).toBe(
+        'var(--vis-color-main)',
+      )
+      expect(html.style.getPropertyValue('--vis-grouped-bar-stroke-width')).toBe('0px')
+      expect(root.style.getPropertyValue('--vis-grouped-bar-fill-color')).toBe('')
+      wrapper.unmount()
+    })
+
+    it('lets theme override a default css var on the root', async () => {
+      const wrapper = mount(BarChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          xKey: 'x',
+          theme: { 'grouped-bar-stroke-width': '1px' },
+          width: 320,
+          height: 180,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
+        } as any,
+      })
+
+      await flushRender()
+
+      expect(
+        (wrapper.element as HTMLElement).style.getPropertyValue('--vis-grouped-bar-stroke-width'),
+      ).toBe('1px')
       wrapper.unmount()
     })
   })

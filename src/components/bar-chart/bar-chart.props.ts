@@ -1,4 +1,5 @@
 import type { GroupedBarConfigInterface, XYContainerConfigInterface } from '@unovis/ts'
+import type { ChartComponentTheme, ChartTheme } from '~/utils/chart'
 
 export interface BarChartData {
   id?: string | number
@@ -6,6 +7,14 @@ export interface BarChartData {
   value: number | number[]
   [key: string]: any
 }
+
+export const DefaultBarChartTheme = {
+  'grouped-bar-fill-color': 'var(--vis-color-main)',
+  'grouped-bar-stroke-color': 'none',
+  'grouped-bar-stroke-width': '0px',
+} as const satisfies ChartTheme
+
+export type BarChartTheme = ChartComponentTheme<typeof DefaultBarChartTheme>
 
 export interface BarChartProps<D extends BarChartData> extends Omit<
   GroupedBarConfigInterface<D>,
@@ -19,5 +28,6 @@ export interface BarChartProps<D extends BarChartData> extends Omit<
   width?: number | string
   height?: number | string
   container?: Omit<XYContainerConfigInterface<D>, 'width' | 'height'>
-  crosshairTemplate?: (d: D) => string
+  tooltipTemplate?: (d: D) => string
+  theme?: BarChartTheme
 }
