@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Kbd from '~/components/kbd/kbd.vue'
+import Kbd from '../../kbd/kbd.vue'
 import Alert from '../alert.vue'
 </script>
 

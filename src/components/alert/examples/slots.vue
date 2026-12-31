@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import Avatar from '~/components/avatar/avatar.vue'
-import Badge from '~/components/badge/badge.vue'
-import Link from '~/components/link/link.vue'
+import Avatar from '../../avatar/avatar.vue'
+import Badge from '../../badge/badge.vue'
+import Link from '../../link/link.vue'
 import Alert from '../alert.vue'
 </script>
 
