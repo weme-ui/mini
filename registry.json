@@ -40,8 +40,18 @@
         },
         {
           "type": "util",
+          "kind": "file",
+          "path": "src/utils/chart.ts"
+        },
+        {
+          "type": "util",
           "kind": "test",
           "path": "src/utils/styles.test.ts"
+        },
+        {
+          "type": "util",
+          "kind": "test",
+          "path": "src/utils/chart.test.ts"
         }
       ]
     },
@@ -1268,6 +1278,11 @@
         {
           "type": "component",
           "kind": "example",
+          "path": "src/components/area-chart/examples/multiple.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
           "path": "src/components/area-chart/examples/axis.vue"
         },
         {
@@ -1336,6 +1351,11 @@
         {
           "type": "component",
           "kind": "example",
+          "path": "src/components/line-chart/examples/multiple.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
           "path": "src/components/line-chart/examples/axis.vue"
         },
         {
@@ -1357,6 +1377,64 @@
           "type": "component",
           "kind": "test",
           "path": "src/components/line-chart/line-chart.test.ts"
+        }
+      ],
+      "dependencies": ["@unovis/ts", "@unovis/vue"],
+      "meta": {
+        "docs.category": "chart",
+        "docs.categoryLabel": "Chart"
+      }
+    },
+    {
+      "name": "bar-chart",
+      "title": "Bar Chart",
+      "description": "Draws a bar series from chart data on an Unovis XY container.",
+      "type": "component",
+      "files": [
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/bar-chart/bar-chart.vue"
+        },
+        {
+          "type": "component",
+          "kind": "file",
+          "path": "src/components/bar-chart/bar-chart.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/bar-chart/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/bar-chart/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/bar-chart/examples/multiple.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/bar-chart/examples/axis.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/bar-chart/examples/horizontal.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/bar-chart/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/bar-chart/bar-chart.test.ts"
         }
       ],
       "dependencies": ["@unovis/ts", "@unovis/vue"],
