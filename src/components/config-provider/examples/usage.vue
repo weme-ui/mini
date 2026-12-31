@@ -5,7 +5,7 @@ import ConfigProvider from '../config-provider.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <ConfigProvider locale="zh-CN">
+    <ConfigProvider>
       <Button label="保存发票" />
     </ConfigProvider>
   </div>
