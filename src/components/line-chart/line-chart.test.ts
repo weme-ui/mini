@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { nextTick } from 'vue'
+import ChartConfigProvider from '../chart-config-provider/chart-config-provider.vue'
 import LineChart from './line-chart.vue'
 
 const data = [
@@ -348,7 +349,7 @@ describe('line-chart', () => {
     })
   })
 
-  describe('given crosshairTemplate', () => {
+  describe('given tooltipTemplate', () => {
     it('hides tooltip and crosshair by default', async () => {
       const wrapper = mount(LineChart, {
         attachTo: document.body,
@@ -371,13 +372,13 @@ describe('line-chart', () => {
       wrapper.unmount()
     })
 
-    it('renders tooltip and crosshair when crosshairTemplate is set', async () => {
+    it('renders tooltip and crosshair when tooltipTemplate is set', async () => {
       const wrapper = mount(LineChart, {
         attachTo: document.body,
         props: {
           data,
           xKey: 'x',
-          crosshairTemplate: (d: (typeof data)[number]) => `${d.value}`,
+          tooltipTemplate: (d: (typeof data)[number]) => `${d.value}`,
           width: 320,
           height: 180,
           container: {
@@ -391,6 +392,64 @@ describe('line-chart', () => {
 
       expect(wrapper.element.querySelector('[data-vis-tooltip]')).not.toBeNull()
       expect(wrapper.element.querySelector('[class*=crosshair]')).not.toBeNull()
+      wrapper.unmount()
+    })
+  })
+
+  describe('given theme', () => {
+    it('registers default line css vars onto html through the provider', async () => {
+      const wrapper = mount({
+        components: { ChartConfigProvider, LineChart },
+        setup: () => ({ data, spacing }),
+        template: `
+          <ChartConfigProvider>
+            <LineChart
+              :data="data"
+              x-key="x"
+              :width="320"
+              :height="180"
+              :container="{ margin: spacing, padding: spacing, duration: 0 }"
+            />
+          </ChartConfigProvider>
+        `,
+      })
+
+      await flushRender()
+
+      const html = document.documentElement
+      const root = wrapper.element.querySelector('[data-slot="line-chart"]') as HTMLElement
+      expect(html.style.getPropertyValue('--vis-line-cursor')).toBe('default')
+      expect(html.style.getPropertyValue('--vis-line-stroke-dasharray')).toBe('none')
+      expect(root.style.getPropertyValue('--vis-line-cursor')).toBe('')
+      wrapper.unmount()
+    })
+
+    it('lets theme override a default css var on the root', async () => {
+      const wrapper = mount({
+        components: { ChartConfigProvider, LineChart },
+        setup: () => ({ data, spacing }),
+        template: `
+          <ChartConfigProvider>
+            <LineChart
+              :data="data"
+              x-key="x"
+              :scatter="true"
+              :theme="{ 'line-stroke-dasharray': '4 2' }"
+              :width="320"
+              :height="180"
+              :container="{ margin: spacing, padding: spacing, duration: 0 }"
+            />
+          </ChartConfigProvider>
+        `,
+      })
+
+      await flushRender()
+
+      const html = document.documentElement
+      const root = wrapper.element.querySelector('[data-slot="line-chart"]') as HTMLElement
+      expect(root.style.getPropertyValue('--vis-line-stroke-dasharray')).toBe('4 2')
+      expect(html.style.getPropertyValue('--vis-scatter-stroke-width')).toBe('1px')
+      expect(root.style.getPropertyValue('--vis-scatter-stroke-width')).toBe('')
       wrapper.unmount()
     })
   })

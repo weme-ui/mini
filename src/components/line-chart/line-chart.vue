@@ -3,8 +3,10 @@ import type { LineConfigInterface } from '@unovis/ts'
 import type { LineChartData, LineChartProps } from './line-chart.props'
 import { VisXYContainer, VisAxis, VisCrosshair, VisLine, VisTooltip, VisScatter } from '@unovis/vue'
 import { reactiveOmit } from '@vueuse/core'
-import { computed } from 'vue'
-import { chartYAccessors } from '~/utils/chart'
+import { computed, onBeforeMount } from 'vue'
+import { useChartTheme } from '~/composables/use-chart-theme'
+import { chartDataAccessors, chartThemeToStyle, createDefaultTickFormatter } from '~/utils/chart'
+import { DefaultLineChartTheme } from './line-chart.props'
 
 defineOptions({
   inheritAttrs: false,
@@ -22,20 +24,20 @@ const delegated = reactiveOmit<Omit<LineConfigInterface<D>, 'x' | 'y'>>(
   (value, key) =>
     [
       'axis',
+      'container',
+      'data',
+      'grid',
+      'height',
+      'scatter',
+      'theme',
+      'tooltipTemplate',
+      'width',
       'xKey',
       'yKey',
-      'crosshairTemplate',
-      'grid',
-      'data',
-      'scatter',
-      'width',
-      'height',
-      'container',
     ].includes(key) || value === undefined,
 )
 
 const containerProps = computed(() => props.container ?? {})
-
 const scatterProps = computed(() => {
   if (typeof props.scatter === 'boolean') return {}
   return props.scatter
@@ -49,9 +51,15 @@ const data = computed(() =>
 )
 
 const x = (d: D) => d[props.xKey]
-const y = computed(() => chartYAccessors(data.value, props.yKey))
+const y = computed(() => chartDataAccessors(data.value, props.yKey))
+const themeStyle = computed(() => chartThemeToStyle(props.theme))
 
-const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === tick)?.label ?? tick
+const tickFormatter = createDefaultTickFormatter(data.value, props.xKey)
+const { registerTheme } = useChartTheme()
+
+onBeforeMount(() => {
+  registerTheme(DefaultLineChartTheme)
+})
 </script>
 
 <template>
@@ -61,6 +69,7 @@ const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === t
     :width="width"
     :height="height"
     :data-slot="$attrs['data-slot'] ?? 'line-chart'"
+    :style="themeStyle"
   >
     <VisLine v-bind="delegated" :x="x" :y="y" />
     <VisScatter v-if="scatter" v-bind="scatterProps" :x="x" :y="y" />
@@ -73,7 +82,7 @@ const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === t
         type="x"
         :tickLine="undefined"
         :grid-line="grid === true || grid === 'x'"
-        :tick-format="trickFormat"
+        :tick-format="tickFormatter"
       />
       <VisAxis
         v-if="axis === true || axis === 'y'"
@@ -83,9 +92,9 @@ const trickFormat = (tick: number) => data.value.find((d) => d[props.xKey] === t
       />
     </template>
 
-    <template v-if="crosshairTemplate">
+    <template v-if="tooltipTemplate">
       <VisTooltip class-name="text-xs" />
-      <VisCrosshair v-if="crosshairTemplate" :template="crosshairTemplate" />
+      <VisCrosshair v-if="tooltipTemplate" :template="tooltipTemplate" />
     </template>
   </VisXYContainer>
 </template>
