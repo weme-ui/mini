@@ -17,6 +17,11 @@ const defaultThemeKeys = [
   'axis-tick-color',
   'axis-tick-label-color',
   'axis-grid-color',
+  'crosshair-line-stroke-color',
+  'tooltip-background-color',
+  'tooltip-text-color',
+  'tooltip-border-color',
+  'tooltip-padding',
 ] as const
 
 function clearChartThemeVars() {
@@ -55,6 +60,13 @@ describe('chart-config-provider', () => {
       expect(html.style.getPropertyValue('--vis-axis-tick-color')).toBe('var(--neutral-4)')
       expect(html.style.getPropertyValue('--vis-axis-tick-label-color')).toBe('var(--text-muted)')
       expect(html.style.getPropertyValue('--vis-axis-grid-color')).toBe('var(--neutral-3)')
+      expect(html.style.getPropertyValue('--vis-crosshair-line-stroke-color')).toBe(
+        'var(--accent-7)',
+      )
+      expect(html.style.getPropertyValue('--vis-tooltip-background-color')).toBe('var(--neutral-2)')
+      expect(html.style.getPropertyValue('--vis-tooltip-text-color')).toBe('var(--neutral-12)')
+      expect(html.style.getPropertyValue('--vis-tooltip-border-color')).toBe('var(--neutral-3)')
+      expect(html.style.getPropertyValue('--vis-tooltip-padding')).toBe('4px 10px')
       wrapper.unmount()
     })
   })

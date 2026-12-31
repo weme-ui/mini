@@ -16,7 +16,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/chart-config-provider
 | ------- | ------------------------------------------------ | ------------------ | ------ |
 | `theme` | 覆盖默认主题。键会写成 `html` 上的 `--vis-{key}` | `ChartConfigTheme` | —      |
 
-`theme` 是 `ChartConfigTheme`，也就是 `Record<string, string>`。未传的键用默认值：`font-family` 为 `var(--font-sans)`，`color0` 到 `color5` 依次为 `var(--accent-9)`、`var(--info-9)`、`var(--success-9)`、`var(--warning-9)`、`var(--error-9)`、`var(--neutral-9)`，`axis-tick-color` 为 `var(--neutral-4)`，`axis-tick-label-color` 为 `var(--text-muted)`，`axis-grid-color` 为 `var(--neutral-3)`。每个键写到 `html` 的 `--vis-{key}`。
+`theme` 是 `ChartConfigTheme`，也就是 `Record<string, string>`。未传的键用默认值：`font-family` 为 `var(--font-sans)`，`color0` 到 `color5` 依次为 `var(--accent-9)`、`var(--info-9)`、`var(--success-9)`、`var(--warning-9)`、`var(--error-9)`、`var(--neutral-9)`，`axis-tick-color` 为 `var(--neutral-4)`，`axis-tick-label-color` 为 `var(--text-muted)`，`axis-grid-color` 为 `var(--neutral-3)`，`crosshair-line-stroke-color` 为 `var(--accent-7)`，`tooltip-background-color` 为 `var(--neutral-2)`，`tooltip-text-color` 为 `var(--neutral-12)`，`tooltip-border-color` 为 `var(--neutral-3)`，`tooltip-padding` 为 `4px 10px`。每个键写到 `html` 的 `--vis-{key}`。
 
 ## Slots
 

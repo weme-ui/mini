@@ -24,6 +24,15 @@ const theme = toRef(
       'axis-tick-color': 'var(--neutral-4)',
       'axis-tick-label-color': 'var(--text-muted)',
       'axis-grid-color': 'var(--neutral-3)',
+
+      // crosshair
+      'crosshair-line-stroke-color': 'var(--accent-7)',
+
+      // tooltip
+      'tooltip-background-color': 'var(--neutral-2)',
+      'tooltip-text-color': 'var(--neutral-12)',
+      'tooltip-border-color': 'var(--neutral-3)',
+      'tooltip-padding': '4px 10px',
     }) as ChartConfigTheme,
 )
 
