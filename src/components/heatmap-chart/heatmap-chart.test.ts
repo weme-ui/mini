@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { nextTick } from 'vue'
+import ChartConfigProvider from '../chart-config-provider/chart-config-provider.vue'
 import HeatmapChart from './heatmap-chart.vue'
 
 const data = [
@@ -299,6 +300,59 @@ describe('heatmap-chart', () => {
       const labels = [...wrapper.element.querySelectorAll('text')].map((node) => node.textContent)
       expect(labels).toContain('一')
       expect(labels).toContain('日')
+      wrapper.unmount()
+    })
+  })
+
+  describe('given theme', () => {
+    it('registers default heatmap css vars onto html through the provider', async () => {
+      const wrapper = mount({
+        components: { ChartConfigProvider, HeatmapChart },
+        setup: () => ({ data, spacing }),
+        template: `
+          <ChartConfigProvider>
+            <HeatmapChart
+              :data="data"
+              :width="320"
+              :height="180"
+              :container="{ margin: spacing, padding: spacing, duration: 0 }"
+            />
+          </ChartConfigProvider>
+        `,
+      })
+
+      await flushRender()
+
+      const html = document.documentElement
+      const root = wrapper.element.querySelector('[data-slot="heatmap-chart"]') as HTMLElement
+      expect(html.style.getPropertyValue('--vis-heatmap-label-color')).toBe('var(--text-subtle)')
+      expect(html.style.getPropertyValue('--vis-heatmap-color-1')).toBe('var(--success-4)')
+      expect(html.style.getPropertyValue('--vis-heatmap-color-4')).toBe('var(--success-11)')
+      expect(root.style.getPropertyValue('--vis-heatmap-label-color')).toBe('')
+      wrapper.unmount()
+    })
+
+    it('lets theme override a default css var on the root', async () => {
+      const wrapper = mount(HeatmapChart, {
+        attachTo: document.body,
+        props: {
+          data,
+          theme: { 'heatmap-color-1': 'var(--info-3)' },
+          width: 320,
+          height: 180,
+          container: {
+            margin: spacing,
+            padding: spacing,
+            duration: 0,
+          },
+        } as any,
+      })
+
+      await flushRender()
+
+      expect((wrapper.element as HTMLElement).style.getPropertyValue('--vis-heatmap-color-1')).toBe(
+        'var(--info-3)',
+      )
       wrapper.unmount()
     })
   })

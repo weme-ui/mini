@@ -5,7 +5,10 @@ import { Heatmap } from '@unovis/ts'
 import { VisHeatmap, VisSingleContainer, VisTooltip } from '@unovis/vue'
 import { reactiveOmit, useElementSize } from '@vueuse/core'
 import defu from 'defu'
-import { computed, ref } from 'vue'
+import { computed, onBeforeMount, ref } from 'vue'
+import { useChartTheme } from '~/composables/use-chart-theme'
+import { chartThemeToStyle } from '~/utils/chart'
+import { DefaultHeatmapChartTheme } from './heatmap-chart.props'
 
 defineOptions({
   inheritAttrs: false,
@@ -18,23 +21,24 @@ const props = withDefaults(defineProps<HeatmapChartProps<D>>(), {
   cellCornerRadius: 3,
 })
 
-const containerRef = ref<HTMLElement>()
-const { width: observedWidth } = useElementSize(containerRef)
-
 const delegated = reactiveOmit<Omit<HeatmapConfigInterface<D>, 'value'>>(
   props,
   (value, key) =>
     [
-      'valueKey',
-      'data',
-      'tooltipTemplate',
-      'width',
-      'height',
       'container',
-      'numRows',
+      'data',
+      'height',
       'numColumns',
+      'numRows',
+      'theme',
+      'tooltipTemplate',
+      'valueKey',
+      'width',
     ].includes(key) || value === undefined,
 )
+
+const containerRef = ref<HTMLElement>()
+const { width: observedWidth } = useElementSize(containerRef)
 
 const containerProps = computed(() =>
   defu(props.container ?? {}, {
@@ -62,19 +66,23 @@ const columns = computed(() => {
   const cellWidth = Array.isArray(props.cellSize) ? props.cellSize[0] : props.cellSize
   return Math.max(1, Math.floor((avail + props.cellPadding) / (cellWidth + props.cellPadding)))
 })
-
 const rows = computed(() => {
   if (props.numRows != null) return props.numRows
   if (columns.value == null) return undefined
   const total = props.data.length + (props.offset ?? 0)
   return Math.max(1, Math.ceil(total / columns.value) || 1)
 })
-
 const triggers = computed(() => ({
   [Heatmap.selectors.cell]: (d: { datum: D }) => props.tooltipTemplate?.(d.datum),
 }))
+const themeStyle = computed(() => chartThemeToStyle(props.theme))
 
 const value = (d: D) => d[props.valueKey]
+const { registerTheme } = useChartTheme()
+
+onBeforeMount(() => {
+  registerTheme(DefaultHeatmapChartTheme)
+})
 </script>
 
 <template>
@@ -85,6 +93,7 @@ const value = (d: D) => d[props.valueKey]
     :width="width"
     :height="height"
     :data-slot="$attrs['data-slot'] ?? 'heatmap-chart'"
+    :style="themeStyle"
   >
     <VisHeatmap v-bind="delegated" :value="value" :num-rows="rows" :num-columns="columns" />
     <slot />
