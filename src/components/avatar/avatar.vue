@@ -4,6 +4,7 @@ import { reactivePick } from '@vueuse/core'
 import { AvatarFallback, AvatarImage, AvatarRoot, useForwardPropsEmits } from 'reka-ui'
 import { computed } from 'vue'
 import { cn } from '~/utils/styles'
+import Icon from '../icon/icon.vue'
 import { useAvatarStyle } from './avatar.style'
 
 const props = withDefaults(defineProps<AvatarProps>(), {
