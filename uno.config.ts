@@ -75,8 +75,8 @@ export default defineConfig<Theme>({
         },
         surface: {
           bg: 'neutral.2',
-          'elevated-bg': 'neutral.4',
-          'muted-bg': 'neutral.6',
+          'soft-bg': 'color-mix(in oklab, var(--surface-bg) 60%, transparent)',
+          opacity: '100%',
         },
         tooltip: {
           bg: 'neutral.5',

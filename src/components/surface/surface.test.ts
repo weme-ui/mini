@@ -12,14 +12,11 @@ describe('surface', () => {
   })
 
   it('applies variant backgrounds', () => {
-    expect(useSurfaceStyle({ variant: 'elevated' })).toContain('bg-surface-elevated')
-    expect(useSurfaceStyle({ variant: 'muted' })).toContain('bg-surface-muted')
-    expect(useSurfaceStyle({ variant: 'inverted' })).toContain('bg-inverted')
-    expect(useSurfaceStyle({ variant: 'none' })).toContain('text-default')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-surface')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-surface-elevated')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-surface-muted')
-    expect(useSurfaceStyle({ variant: 'none' })).not.toContain('bg-inverted')
+    expect(useSurfaceStyle({ variant: 'soft' })).toContain('bg-surface-soft')
+    expect(useSurfaceStyle({ variant: 'outline' })).toContain('gradient-border-vertical')
+    expect(useSurfaceStyle({ variant: 'outline' })).toContain(
+      'gradient-content-(surface-bg surface-opacity)',
+    )
   })
 
   describe('given a default surface', () => {
@@ -49,22 +46,22 @@ describe('surface', () => {
 
     it('applies variant on the root', () => {
       const wrapper = mount(Surface, {
-        props: { variant: 'elevated' },
+        props: { variant: 'soft' },
         slots: { default: 'Surface' },
       })
 
-      expect(wrapper.classes()).toContain('bg-surface-elevated')
+      expect(wrapper.classes()).toContain('bg-surface-soft')
       wrapper.unmount()
     })
 
-    it('skips background when variant is none', () => {
+    it('applies outline classes when variant is outline', () => {
       const wrapper = mount(Surface, {
-        props: { variant: 'none' },
+        props: { variant: 'outline' },
         slots: { default: 'Surface' },
       })
 
       expect(wrapper.classes()).toContain('text-default')
-      expect(wrapper.classes()).not.toContain('bg-surface')
+      expect(wrapper.classes()).toContain('gradient-border-vertical')
       wrapper.unmount()
     })
   })
