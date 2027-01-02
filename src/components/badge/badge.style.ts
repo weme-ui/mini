@@ -12,8 +12,8 @@ export const useBadgeStyle = createVariants({
     color: { default: '', accent: '', neutral: '', info: '', success: '', warning: '', error: '' },
     size: {
       xs: { root: 'h-4 text-xs px-1 gap-xs', icon: 'size-3' },
-      sm: { root: 'h-4.5 text-xs px-1.5 gap-xs', icon: 'size-3.5' },
-      md: { root: 'h-5.5 text-xs px-2 gap-sm', icon: 'size-4' },
+      sm: { root: 'h-4.5 text-xs px-1.5 gap-xs', icon: 'size-3.25' },
+      md: { root: 'h-5.5 text-3.25 px-2 gap-xs', icon: 'size-3.5' },
       lg: { root: 'h-7 text-sm px-2.5 gap-sm', icon: 'size-4.5' },
     },
     clickable: {
