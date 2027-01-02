@@ -144,6 +144,7 @@ export default defineConfig<ThemeConfig>({
         'defu',
         'motion-v',
         'reka-ui',
+        'reka-ui/namespaced',
         'tailwind-merge',
         'tailwind-variants/lite',
         'vitepress-plugin-llms/vitepress-components',
