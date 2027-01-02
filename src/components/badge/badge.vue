@@ -55,6 +55,6 @@ const ui = computed(() =>
       {{ label }}
     </slot>
 
-    <LinkOverlay v-if="!!to" :to="to" :target="target" :rel="rel" />
+    <LinkOverlay v-if="!!to" :to="to" :target="target" :rel="rel" class="absolute" />
   </Primitive>
 </template>
