@@ -27,7 +27,8 @@ describe('alert-dialog', () => {
     expect(ui.icon()).toContain('size-4')
     expect(ui.icon()).toContain('text-highlighted')
     expect(ui.title()).toContain('text-(base highlighted)')
-    expect(ui.description()).toContain('text-(xs subtle)')
+    expect(ui.description()).toContain('text-(sm default)')
+    expect(ui.description()).toContain('leading-normal')
     expect(ui.actions()).toContain('justify-end')
   })
 
