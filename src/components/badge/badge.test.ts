@@ -33,24 +33,24 @@ describe('badge', () => {
     const ui = useBadgeStyle({})
     expect(ui.root()).toContain('flex-(inline center)')
     expect(ui.root()).toContain('rounded')
-    expect(ui.root()).toContain('h-6')
-    expect(ui.root()).toContain('text-xs')
-    expect(ui.root()).toContain('px-1.5')
+    expect(ui.root()).toContain('h-5.5')
+    expect(ui.root()).toContain('text-3.25')
+    expect(ui.root()).toContain('px-2')
     expect(ui.root()).toContain('bg-inverted')
     expect(ui.root()).toContain('text-inverted')
-    expect(ui.icon()).toContain('size-4')
+    expect(ui.icon()).toContain('size-3.5')
   })
 
   it('applies size variants', () => {
     expect(useBadgeStyle({ size: 'xs' }).root()).toContain('h-4')
     expect(useBadgeStyle({ size: 'xs' }).root()).toContain('px-1')
     expect(useBadgeStyle({ size: 'xs' }).icon()).toContain('size-3')
-    expect(useBadgeStyle({ size: 'sm' }).root()).toContain('h-5')
-    expect(useBadgeStyle({ size: 'sm' }).root()).toContain('px-1.25')
-    expect(useBadgeStyle({ size: 'sm' }).icon()).toContain('size-3.5')
+    expect(useBadgeStyle({ size: 'sm' }).root()).toContain('h-4.5')
+    expect(useBadgeStyle({ size: 'sm' }).root()).toContain('px-1.5')
+    expect(useBadgeStyle({ size: 'sm' }).icon()).toContain('size-3.25')
     expect(useBadgeStyle({ size: 'lg' }).root()).toContain('h-7')
     expect(useBadgeStyle({ size: 'lg' }).root()).toContain('text-sm')
-    expect(useBadgeStyle({ size: 'lg' }).root()).toContain('px-2')
+    expect(useBadgeStyle({ size: 'lg' }).root()).toContain('px-2.5')
     expect(useBadgeStyle({ size: 'lg' }).icon()).toContain('size-4.5')
   })
 
@@ -88,7 +88,7 @@ describe('badge', () => {
       expect(wrapper.attributes('aria-label')).toBe('New')
       expect(wrapper.attributes('tabindex')).toBe('0')
       expect(wrapper.text()).toContain('New')
-      expect(wrapper.classes()).toContain('h-6')
+      expect(wrapper.classes()).toContain('h-5.5')
       // 源码在默认 span 上写了 aria-pressed，axe 不允许这个组合
       expect(
         await axe(wrapper.element, { rules: { 'aria-allowed-attr': { enabled: false } } }),
@@ -125,7 +125,7 @@ describe('badge', () => {
       })
 
       expect(wrapper.find('[data-slot="icon"]').attributes('data-icon')).toBe('ri:add-line')
-      expect(wrapper.find('[data-slot="icon"]').classes()).toContain('size-4')
+      expect(wrapper.find('[data-slot="icon"]').classes()).toContain('size-3.5')
       expect(wrapper.text()).toContain('Add')
       wrapper.unmount()
     })
