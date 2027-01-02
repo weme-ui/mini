@@ -29,22 +29,51 @@ async function mountAlert(options: Parameters<typeof mount<typeof Alert>>[1] = {
 }
 
 describe('alert', () => {
-  it('applies default variant and color', () => {
+  it('applies default slots', () => {
     const ui = useAlertStyle({})
     expect(ui.root()).toContain('relative')
+    expect(ui.root()).toContain('p-lg')
     expect(ui.root()).toContain('rounded-md')
-    expect(ui.root()).toBe(useAlertStyle({ variant: 'solid', color: 'default' }).root())
+    expect(ui.wrapper()).toContain('flex')
+    expect(ui.wrapper()).toContain('items-start')
+    expect(ui.wrapper()).toContain('gap-sm')
+    expect(ui.icon()).toContain('my-0.5')
+    expect(ui.content()).toContain('gap-xs')
+    expect(ui.title()).toContain('font-medium')
+    expect(ui.title()).toContain('text-sm')
+    expect(ui.description()).toContain('text-xs')
+    expect(ui.description()).toContain('op-70')
+    expect(ui.closeIcon()).toContain('size-4')
+    expect(ui.external()).toContain('size-4')
   })
 
-  it('applies variant, color, and clickable axes', () => {
-    expect(useAlertStyle({ variant: 'soft' }).root()).toContain('bg-muted')
-    expect(useAlertStyle({ variant: 'outline' }).root()).toContain('gradient-border-vertical')
-    expect(useAlertStyle({ variant: 'inverted' }).root()).toContain('bg-text-inverted')
-    expect(useAlertStyle({ color: 'accent' }).root()).toContain('box-accent')
-    expect(useAlertStyle({ color: 'success' }).root()).toContain('box-success')
-    expect(
-      useAlertStyle({ variant: 'solid', color: 'default', clickable: true }).close(),
-    ).toContain('hover:bg-inverted/80')
+  it('applies variant and color axes', () => {
+    expect(useAlertStyle({ variant: 'soft', color: 'default' }).root()).toContain('bg-muted')
+    expect(useAlertStyle({ variant: 'soft', color: 'default' }).root()).toContain(
+      'text-highlighted',
+    )
+    expect(useAlertStyle({ variant: 'outline', color: 'default' }).root()).toContain(
+      'b-(~ default)',
+    )
+    expect(useAlertStyle({ variant: 'inverted', color: 'default' }).root()).toContain(
+      'bg-text-inverted',
+    )
+    expect(useAlertStyle({ variant: 'soft', color: 'accent' }).root()).toContain('box-accent-soft')
+    expect(useAlertStyle({ variant: 'outline', color: 'neutral' }).root()).toContain(
+      'box-neutral-outline',
+    )
+    expect(useAlertStyle({ variant: 'inverted', color: 'info' }).root()).toContain(
+      'box-info-inverted',
+    )
+    expect(useAlertStyle({ variant: 'soft', color: 'success' }).root()).toContain(
+      'box-success-soft',
+    )
+    expect(useAlertStyle({ variant: 'outline', color: 'warning' }).root()).toContain(
+      'box-warning-outline',
+    )
+    expect(useAlertStyle({ variant: 'inverted', color: 'error' }).root()).toContain(
+      'box-error-inverted',
+    )
   })
 
   describe('given an alert with title and description', () => {
@@ -55,6 +84,7 @@ describe('alert', () => {
       })
 
       expect(wrapper.element.tagName).toBe('DIV')
+      expect(wrapper.attributes('role')).toBe('alert')
       expect(wrapper.attributes('data-slot')).toBe('alert')
       expect(wrapper.get('h3').text()).toBe('Heads up')
       expect(wrapper.get('p').text()).toBe('Something happened.')
@@ -62,6 +92,8 @@ describe('alert', () => {
       expect(wrapper.attributes('aria-describedby')).toBe(wrapper.get('p').attributes('id'))
       expect(wrapper.classes()).toContain('relative')
       expect(wrapper.classes()).toContain('rounded-md')
+      expect(wrapper.classes()).toContain('bg-muted')
+      expect(wrapper.classes()).toContain('text-highlighted')
       expect(await axe(wrapper.element)).toHaveNoViolations()
       wrapper.unmount()
     })
@@ -104,8 +136,8 @@ describe('alert', () => {
         props: { status: 'success', color: 'accent', title: 'Saved' },
       })
 
-      expect(wrapper.classes()).toContain('box-success')
-      expect(wrapper.classes()).not.toContain('box-accent')
+      expect(wrapper.classes()).toContain('box-success-soft')
+      expect(wrapper.classes()).not.toContain('box-accent-soft')
       wrapper.unmount()
     })
   })

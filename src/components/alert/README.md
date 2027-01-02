@@ -16,7 +16,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/alert
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------- |
 | `as`           | 渲染为的元素或组件（Reka UI `Primitive`）                                                                                             | `AsTag \| Component`                                                                | `'div'`                   |
 | `asChild`      | 合并到子元素上渲染（Reka UI composition）                                                                                             | `boolean`                                                                           | `false`                   |
-| `variant`      | 外观变体                                                                                                                              | `'solid' \| 'soft' \| 'outline' \| 'inverted'`                                      | `'solid'`                 |
+| `variant`      | 外观变体                                                                                                                              | `'soft' \| 'outline' \| 'inverted'`                                                 | `'soft'`                  |
 | `color`        | 语义色                                                                                                                                | `'default' \| 'accent' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'`               |
 | `status`       | 状态。有值时用对应默认图标，并把 `color` 设成同名语义色。有 `status` 时不用 `icon` 和 `color`                                         | `'info' \| 'success' \| 'warning' \| 'error'`                                       | —                         |
 | `icon`         | 图标（Iconify）。有 `status` 时不用这个值。提供 `icon` 插槽时，插槽优先                                                               | `IconName`                                                                          | —                         |
@@ -56,7 +56,7 @@ pnpm dlx @weme-ui/weme-ui add weme-ui/mini/alert
 
 ## Accessibility
 
-默认是 `div`（Reka UI `Primitive`），`data-slot="alert"`。有标题时根节点 `aria-labelledby` 指向标题，有说明时 `aria-describedby` 指向说明。标题是 `h3`，说明是 `p`。字符串图标走 `Icon`，默认 `aria-hidden="true"`。有 `to` 时内部是 `LinkOverlay`，默认渲染 `Link`。根节点带 `relative`。`dismissible` 时关闭节点带 `aria-label="Close"`。没有 `close` 插槽时关闭节点是 `div`；有 `close` 插槽时是 `button`。
+默认是 `div`（Reka UI `Primitive`），`role="alert"`，`data-slot="alert"`。有标题时根节点 `aria-labelledby` 指向标题，有说明时 `aria-describedby` 指向说明。标题是 `h3`，说明是 `p`。字符串图标走 `Icon`，默认 `aria-hidden="true"`。有 `to` 时内部是 `LinkOverlay`，默认渲染 `Link`。根节点带 `relative`。`dismissible` 时关闭节点带 `aria-label="Close"`。没有 `close` 插槽时关闭节点是 `div`；有 `close` 插槽时是 `button`。
 
 ### Keyboard Interactions
 

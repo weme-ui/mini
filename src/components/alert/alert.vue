@@ -9,7 +9,7 @@ import LinkOverlay from '../link-overlay/link-overlay.vue'
 import { useAlertStyle } from './alert.style'
 
 const props = withDefaults(defineProps<AlertProps>(), {
-  variant: 'solid',
+  variant: 'soft',
   color: 'default',
   closeIcon: 'ri:close-line',
   externalIcon: 'ri:external-link-line',
@@ -85,6 +85,7 @@ function handleClose() {
   <Presence :present="visible">
     <Primitive
       v-bind="forwarded"
+      role="alert"
       :id="id"
       :aria-labelledby="titleId"
       :aria-describedby="descriptionId"

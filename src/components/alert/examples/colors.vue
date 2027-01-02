@@ -47,7 +47,7 @@ const alerts = [
   },
 ] as const
 
-const variants = ['solid', 'soft', 'outline', 'inverted'] as const
+const variants = ['soft', 'outline', 'inverted'] as const
 </script>
 
 <template>
